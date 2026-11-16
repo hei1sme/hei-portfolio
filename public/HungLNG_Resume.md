@@ -50,7 +50,7 @@ Trustworthy Multimodal Anomaly Detection Jan 2026 – Present Second Author; ACM
 
 Aug–Oct 2026 · Scale AI platform
 
-- Compared two conversational voice models through live Vietnamese interactions, rating naturalness, engagement, audio quality, helpfulness and conversational dynamics; wrote rationales in English.
+- Compared two voice models in live Vietnamese interactions; rated naturalness, engagement, audio quality, helpfulness and conversational dynamics; wrote rationales in English.
 
 First Cloud AI Journey — NutriTrack Jan – May 2026 FCAJ Cloud Intern, Team NeuraX AWS Vietnam program
 
@@ -59,6 +59,13 @@ First Cloud AI Journey — NutriTrack Jan – May 2026 FCAJ Cloud Intern, Team N
 • Lead a 10-member undergraduate group through technical workshops, paper reading and shared research and submission workflows.
 
 ## Hackathon Projects & Competitions
+
+### AgroTwin — NASA Space Apps Challenge 2026
+
+Nov 2026 · Team Lead · NeuraX · Participant, 14–15 November 2026
+
+- Led product scope and core data/AI integration for a NASA POWER crop-rotation prototype with cited evidence and visible uncertainty.
+- [Code](https://github.com/NeuraX-Lab/AgroTwin) · [Demo](https://agrotwin-fieldshift.vercel.app/)
 
 BioListen VN — Vietnam AI Innovation Challenge Jul 2026 UI & LLM; placed 6th in Round 1 Team NeuraX.ai
 

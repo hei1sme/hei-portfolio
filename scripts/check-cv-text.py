@@ -24,7 +24,7 @@ KEYWORDS = [
     "PyTorch", "TensorFlow/Keras", "Scikit-learn", "OpenCV",
     "Education", "0.7470", "0.9545", "35.9%", "8.62",
     "Bedrock", "Lambda", "DynamoDB", "AppSync", "BioListen", "CosmicOptic",
-    "6th in Round 1", "Outlier", "AI Evaluation Contributor", "Vietnamese interactions", "rationales in English",
+    "AgroTwin", "NASA POWER", "Team Lead", "6th in Round 1", "Outlier", "AI Evaluation Contributor", "Vietnamese interactions", "rationales in English",
 ]
 RESEARCH_KEYWORDS = [
     "WavLM + Compact Conformer", "BERT/RoBERTa", "33.09%", "15.28%",
@@ -64,6 +64,8 @@ def check(path, expected_pages, keywords=None):
         for page in reader.pages for annotation in page.get("/Annots", [])
     }
     assert "https://doi.org/10.1007/978-981-95-4969-6_34" in uris, "Paper DOI link missing"
+    assert "https://github.com/NeuraX-Lab/AgroTwin" in uris, "AgroTwin source link missing"
+    assert "https://agrotwin-fieldshift.vercel.app/" in uris, "AgroTwin demo link missing"
     return {"file": path.name, "pages": expected_pages, "readers": list(texts),
             "keyword_checks": len(expected_keywords), "status": "passed"}
 

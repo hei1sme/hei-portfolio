@@ -50,3 +50,5 @@ Selected certifications stay on the website rather than extending the research C
 See [CV design and print notes](../design/cv-digital-and-print.md) and
 [pending owner inputs](../notes/portfolio-backlog.md). Role-specific applications
 belong in ignored `docs/career/`, separate from these base documents.
+
+November 2026 update: AgroTwin adds NASA Space Apps participation and the owner-confirmed NeuraX team-lead role. All four editions retain 11pt type, 18mm margins and the 2-page research / 1-page AI/ML limits. The AI/ML publication note is now in the header to avoid repeating it below the projects. See `../design/agrotwin-update.md`.

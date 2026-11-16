@@ -1,10 +1,10 @@
 \documentclass[11pt,a4paper]{article}
 \newcommand{\CvKind}{AI/ML resume}
 \input{cv-style.tex}
-\titlespacing{\section}{0pt}{3pt}{3pt}
+\titlespacing{\section}{0pt}{2pt}{2pt}
 \begin{document}
 \cvHeader{AI undergraduate\enspace|\enspace Applied machine learning \& AI systems}
-{First \& corresponding author of a published AJCAI 2025 paper.}
+{First \& corresponding author, AJCAI 2025 (Springer LNAI). \href{https://doi.org/10.1007/978-981-95-4969-6_34}{Paper}.\\ Four additional manuscripts under review.}
 
 \section{Education}
 \textbf{FPT University} --- B.Eng. in Artificial Intelligence \hfill Expected Dec 2027\\
@@ -14,13 +14,13 @@ GPA: \textbf{8.62/10.0}. Certificate of Merit: semesters 3, 4, 5 and 6.
 \resumeEntry{Outlier}{Scale AI platform}
 {AI Evaluation Contributor}{Aug -- Oct 2026}
 \begin{highlights}
-\item Compared two conversational voice models through live Vietnamese interactions, rating naturalness, engagement, audio quality, helpfulness and conversational dynamics; wrote rationales in English.
+\item Compared two voice models in live Vietnamese interactions; rated naturalness, engagement, audio quality, helpfulness and conversational dynamics; wrote rationales in English.
 \end{highlights}
 \resumeEntry{First Cloud AI Journey --- NutriTrack}{AWS Vietnam program}
 {FCAJ Cloud Intern, Team NeuraX}{Jan -- May 2026}
 \begin{highlights}
 \item Developed recipe-generation and coaching workflows with \textbf{Amazon Bedrock, AWS Lambda} and DynamoDB user context; returned structured JSON for the application.
-\item Collaborated on AppSync integration, timeout handling and workshop documentation. \href{https://hei1sme.github.io/hei-FCAJ-intership-report/}{Report}.
+\item Collaborated on AppSync integration and timeouts; documented workshops. \href{https://hei1sme.github.io/hei-FCAJ-intership-report/}{Report}.
 \end{highlights}
 
 \section{Selected Research \& Projects}
@@ -30,6 +30,11 @@ GPA: \textbf{8.62/10.0}. Certificate of Merit: semesters 3, 4, 5 and 6.
 \item Designed a Transformer for next-day mean PM\textsubscript{2.5} from 48 hours of history; used chronological evaluation and SHAP/Integrated Gradients/DiCE.
 \item Reported \textbf{MAE 0.7470} $\mu$g/m$^3$, $R^2$ \textbf{0.9545} and \textbf{35.9\% lower MAE than XGBoost} on the held-out 2024 test year. \href{https://github.com/SpeedyLabX/melbourne-air-quality-forecast}{Code}.
 \end{highlights}
+\resumeEntry{AgroTwin --- NASA Space Apps Challenge 2026}{NeuraX}
+{Team Lead; hackathon participant}{Nov 2026}
+\begin{highlights}
+\item Led product scope and core data/AI integration for a \textbf{NASA POWER} crop-rotation prototype with cited evidence and visible uncertainty. \href{https://github.com/NeuraX-Lab/AgroTwin}{Code} \textbar{} \href{https://agrotwin-fieldshift.vercel.app/}{Demo}.
+\end{highlights}
 \resumeEntry{BioListen VN --- Vietnam AI Innovation Challenge}{Team NeuraX.ai}
 {UI \& LLM; placed 6th in Round 1}{Jul 2026}
 \begin{highlights}
@@ -38,7 +43,7 @@ GPA: \textbf{8.62/10.0}. Certificate of Merit: semesters 3, 4, 5 and 6.
 \resumeEntry{CosmicOptic --- NASA Space Apps Challenge}{}
 {Frontend \& Backend Developer}{Oct 2025}
 \begin{highlights}
-\item Built a \textbf{React/D3} interface for stellar light curves and a \textbf{FastAPI} backend with a replaceable inference service; demonstrated the prototype on synthetic signals. \href{https://github.com/hei1sme/cosmicoptic-webapp}{Code}.
+\item Built \textbf{React/D3} light-curve views and a \textbf{FastAPI} backend; demonstrated replaceable inference on synthetic signals. \href{https://github.com/hei1sme/cosmicoptic-webapp}{Code}.
 \end{highlights}
 
 \section{Leadership}
@@ -52,8 +57,4 @@ GPA: \textbf{8.62/10.0}. Certificate of Merit: semesters 3, 4, 5 and 6.
 \textbf{Machine learning:} PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV; SHAP, Integrated Gradients, chronological evaluation.\\
 \textbf{Cloud \& tools:} Bedrock, Lambda, DynamoDB, AppSync; Git, Docker, Linux, Pandas, NumPy.
 
-\section{Publication}
-First \& corresponding author, \textit{AJCAI 2025, Springer LNAI}.
-\href{https://doi.org/10.1007/978-981-95-4969-6_34}{DOI: 10.1007/978-981-95-4969-6\_34}.
-Four additional manuscripts under review.
 \end{document}

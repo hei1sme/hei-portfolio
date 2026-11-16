@@ -185,7 +185,7 @@ export const projectRecords = [
   },
 ];
 
-export type ResearchProject = (typeof projectRecords)[number] & { visualCaption?: string };
+export type ResearchProject = (typeof projectRecords)[number] & { visualCaption?: string; visualLabel?: string; demo?: string };
 export const skillGroups = [
   {
     title: "Models & methods",

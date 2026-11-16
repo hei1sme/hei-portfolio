@@ -43,14 +43,14 @@ export default function GardenExperience() {
       </div>
     </article>
 
-    <div className="portfolio-builds-heading"><h3>Built with a team.</h3><p>Acoustic monitoring and stellar light curves.</p></div>
+    <div className="portfolio-builds-heading"><h3>Built with a team.</h3><p>Crop rotations, acoustic monitoring and stellar light curves.</p></div>
     <div className="portfolio-builds">
       {builds.map(project => <article key={project.id} className={`portfolio-build portfolio-build-${project.id}`}>
         <Link href={project.href} className="portfolio-build-visual" aria-label={`Explore ${project.name}`}>
           <Image src={project.image} alt={project.visualCaption!} fill sizes="(max-width: 760px) 90vw, 46vw" />
-          <span>{project.id === "biolisten" ? "Hackathon demo interface" : "Synthetic light-curve illustration"}<Icon name="external" size={18} /></span>
+          <span>{project.visualLabel || (project.id === "biolisten" ? "Hackathon demo interface" : "Synthetic light-curve illustration")}<Icon name="external" size={18} /></span>
         </Link>
-        <div className="portfolio-build-copy"><p className="portfolio-build-status">{project.status}</p><h4><Link href={project.href}>{project.name}</Link></h4><p className="portfolio-work-role">{project.role}</p><p>{project.description}</p><ul className="portfolio-build-tools" aria-label={`${project.name} tools`}>{project.stack.map(tool => <li key={tool}>{tool}</li>)}</ul><div className="portfolio-work-actions"><Link href={project.href}>Inside {project.name} <Icon name="external" /></Link><a href={project.source} target="_blank" rel="noreferrer">Code <Icon name="external" size={18} /></a></div></div>
+        <div className="portfolio-build-copy"><p className="portfolio-build-status">{project.status}</p><h4><Link href={project.href}>{project.name}</Link></h4><p className="portfolio-work-role">{project.role}</p><p>{project.description}</p><ul className="portfolio-build-tools" aria-label={`${project.name} tools`}>{project.stack.map(tool => <li key={tool}>{tool}</li>)}</ul><div className="portfolio-work-actions"><Link href={project.href}>Inside {project.name} <Icon name="external" /></Link><a href={project.source} target="_blank" rel="noreferrer">Code <Icon name="external" size={18} /></a>{project.demo ? <a href={project.demo} target="_blank" rel="noreferrer">Live demo <Icon name="external" size={18} /></a> : null}</div></div>
       </article>)}
     </div>
     <div className="portfolio-more-competitions"><h3>Also on the starting line.</h3><dl><div><dt>FPT Hackathon 2025</dt><dd>Algorithmic programming competition · Participant</dd></div><div><dt>AI Hackathon · FPT University</dt><dd>TeamFinder · A website for finding course teammates</dd></div></dl></div>

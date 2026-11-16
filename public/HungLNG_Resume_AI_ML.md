@@ -2,7 +2,7 @@
 
 AI undergraduate | Applied machine learning & AI systems
 
-First & corresponding author of a published AJCAI 2025 paper.
+First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). Four additional manuscripts under review.
 
 heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam github.com/hei1sme | hei-portfolio.vercel.app | linkedin.com/in/le-nguyen-gia-hung
 
@@ -16,21 +16,28 @@ FPT University — B.Eng. in Artificial Intelligence Expected Dec 2027 GPA: 8.62
 
 Aug–Oct 2026 · Scale AI platform
 
-- Compared two conversational voice models through live Vietnamese interactions, rating naturalness, engagement, audio quality, helpfulness and conversational dynamics; wrote rationales in English.
+- Compared two voice models in live Vietnamese interactions; rated naturalness, engagement, audio quality, helpfulness and conversational dynamics; wrote rationales in English.
 
 First Cloud AI Journey — NutriTrack Jan – May 2026 FCAJ Cloud Intern, Team NeuraX AWS Vietnam program
 
-• Developed recipe-generation and coaching workflows with Amazon Bedrock, AWS Lambda and DynamoDB user context; returned structured JSON for the application. • Collaborated on AppSync integration, timeout handling and workshop documentation. Report.
+• Developed recipe-generation and coaching workflows with Amazon Bedrock, AWS Lambda and DynamoDB user context; returned structured JSON for the application. • Collaborated on AppSync integration and timeouts; documented workshops. Report.
 
 ## Selected Research & Projects
 
 SmokeNet: Air Quality Forecasting Jun – Nov 2025 First & Corresponding Author; published at AJCAI 2025
 
+### AgroTwin — NASA Space Apps Challenge 2026
+
+Nov 2026 · Team Lead · NeuraX · Participant, 14–15 November 2026
+
+- Led product scope and core data/AI integration for a NASA POWER crop-rotation prototype with cited evidence and visible uncertainty.
+- [Code](https://github.com/NeuraX-Lab/AgroTwin) · [Demo](https://agrotwin-fieldshift.vercel.app/)
+
 • Designed a Transformer for next-day mean PM2.5 from 48 hours of history; used chronological evaluation and SHAP/Integrated Gradients/DiCE. • Reported MAE 0.7470 µg/m3, R2 0.9545 and 35.9% lower MAE than XGBoost on the held-out 2024 test year. Code. BioListen VN — Vietnam AI Innovation Challenge Jul 2026 UI & LLM; placed 6th in Round 1 Team NeuraX.ai
 
 • Built audio-input, spectrogram and alert views with Next.js/TypeScript; integrated API data and Vietnamese ranger-report prompts with the Groq LLM layer. Code. CosmicOptic — NASA Space Apps Challenge Oct 2025 Frontend & Backend Developer
 
-• Built a React/D3 interface for stellar light curves and a FastAPI backend with a replaceable inference service; demonstrated the prototype on synthetic signals. Code.
+• Built React/D3 light-curve views and a FastAPI backend; demonstrated replaceable inference on synthetic signals. Code.
 
 ## Leadership
 
@@ -41,10 +48,6 @@ SpeedyLabX, FPT University Jan 2025 – Present Founder & Student Lead
 ## Technical Skills
 
 Languages & frameworks: Python, SQL/PostgreSQL, TypeScript, React, FastAPI. Machine learning: PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV; SHAP, Integrated Gradients, chronological evaluation. Cloud & tools: Bedrock, Lambda, DynamoDB, AppSync; Git, Docker, Linux, Pandas, NumPy.
-
-## Publication
-
-First & corresponding author, AJCAI 2025, Springer LNAI. DOI: 10.1007/978-981-95-4969-6_34. Four additional manuscripts under review.
 
 ## Source and profile links
 

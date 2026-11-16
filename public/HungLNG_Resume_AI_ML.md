@@ -24,7 +24,12 @@ First Cloud AI Journey — NutriTrack Jan – May 2026 FCAJ Cloud Intern, Team N
 
 ## Selected Research & Projects
 
-SmokeNet: Air Quality Forecasting Jun – Nov 2025 First & Corresponding Author; published at AJCAI 2025
+### SmokeNet: Air Quality Forecasting
+
+Jun–Nov 2025 · First & Corresponding Author · Published at AJCAI 2025
+
+- Designed a Transformer for next-day mean PM2.5 from 48 hours of history; used chronological evaluation and SHAP/Integrated Gradients/DiCE.
+- Reported MAE 0.7470 µg/m3, R2 0.9545 and 35.9% lower MAE than XGBoost on the held-out 2024 test year. [Code](https://github.com/SpeedyLabX/melbourne-air-quality-forecast).
 
 ### AgroTwin — NASA Space Apps Challenge 2026
 
@@ -33,11 +38,17 @@ Nov 2026 · Team Lead · NeuraX · Participant, 14–15 November 2026
 - Led product scope and core data/AI integration for a NASA POWER crop-rotation prototype with cited evidence and visible uncertainty.
 - [Code](https://github.com/NeuraX-Lab/AgroTwin) · [Demo](https://agrotwin-fieldshift.vercel.app/)
 
-• Designed a Transformer for next-day mean PM2.5 from 48 hours of history; used chronological evaluation and SHAP/Integrated Gradients/DiCE. • Reported MAE 0.7470 µg/m3, R2 0.9545 and 35.9% lower MAE than XGBoost on the held-out 2024 test year. Code. BioListen VN — Vietnam AI Innovation Challenge Jul 2026 UI & LLM; placed 6th in Round 1 Team NeuraX.ai
+### BioListen VN — Vietnam AI Innovation Challenge
 
-• Built audio-input, spectrogram and alert views with Next.js/TypeScript; integrated API data and Vietnamese ranger-report prompts with the Groq LLM layer. Code. CosmicOptic — NASA Space Apps Challenge Oct 2025 Frontend & Backend Developer
+Jul 2026 · UI & LLM · Team NeuraX.ai · Placed 6th in Round 1
 
-• Built React/D3 light-curve views and a FastAPI backend; demonstrated replaceable inference on synthetic signals. Code.
+- Built audio-input, spectrogram and alert views with Next.js/TypeScript; integrated API data and Vietnamese ranger-report prompts with the Groq LLM layer. [Code](https://github.com/hei1sme/BioListen-VN).
+
+### CosmicOptic — NASA Space Apps Challenge
+
+Oct 2025 · Frontend & Backend Developer
+
+- Built React/D3 light-curve views and a FastAPI backend; demonstrated replaceable inference on synthetic signals. [Code](https://github.com/hei1sme/cosmicoptic-webapp).
 
 ## Leadership
 

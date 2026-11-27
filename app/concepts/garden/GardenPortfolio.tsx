@@ -182,9 +182,9 @@ export default function GardenPortfolio({ posts, background, publications, exper
       <main>
         <section className={`garden-hero ${photographic ? "garden-photo-opening" : ""}${isIllustrated ? " garden-illustrated-opening" : ""}`} id="garden-home" ref={heroRef}>
           <div className="garden-intro">
-            <p className="garden-identity">Le Nguyen Gia Hung<br /><span>AI undergraduate researcher · FPT University</span><span className="portfolio-hero-qualification">GPA 8.62/10 · Expected graduation: Dec 2027</span></p>
+            <p className="garden-identity">Le Nguyen Gia Hung<br /><span>AI undergraduate researcher · FPT University</span><span className="portfolio-hero-qualification">GPA 8.62/10</span></p>
             <h1>Seeing beyond<br />the prediction.</h1>
-            <p className="garden-intro-copy">I&apos;m Hưng. I work on time-series forecasting and computer vision, with a focus on explaining model predictions.</p>
+            <p className="garden-intro-copy">I&apos;m Hưng. I work on explainable AI and study how well models hold up when the data changes.</p>
             <p className="portfolio-hero-opportunities">Open to research internships and AI/ML engineering opportunities.</p>
             <div className="garden-hero-actions"><a href="#garden-publications" data-magnetic className="garden-primary-link">Explore research <Arrow /></a><a data-magnetic className="garden-hero-cv" href="/HungLNG_Resume.pdf" target="_blank" rel="noreferrer">CV <Arrow diagonal /></a></div>
             <a className="garden-hero-paper" href="#garden-published-paper"><strong>Published: SmokeNet · AJCAI 2025</strong><span>First & corresponding author <Arrow diagonal /></span></a>

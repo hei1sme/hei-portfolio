@@ -4,14 +4,14 @@
 \titlespacing{\section}{0pt}{3pt}{2pt}
 \begin{document}
 \cvHeader{AI undergraduate researcher\enspace|\enspace Explainable AI \& multimodal learning}
-{Research interests: trustworthy AI, time-series forecasting and computer vision.}
+{Research interests: explainable AI and model reliability when data changes.}
 {\fontsize{10}{12}\selectfont
 \href{https://orcid.org/0009-0003-7120-8167}{ORCID: 0009-0003-7120-8167}\enspace|\enspace
 \href{https://scholar.google.com/citations?user=iGODAQYAAAAJ}{Google Scholar: iGODAQYAAAAJ}\par}
 
 \section{Education}
-\textbf{FPT University} --- B.Eng. in Artificial Intelligence\hfill{\small 2023 -- Dec 2027 (expected)}\par
-GPA: \textbf{8.62/10.0}. Certificate of Merit: semesters 3, 4, 5 and 6.
+\textbf{FPT University} --- B.Eng. in Artificial Intelligence\hfill{\small 2023--Present}\par
+GPA: \textbf{8.62/10}. Certificate of Merit: semesters 3, 4, 5 and 6.
 
 \section{Publications \& Manuscripts}
 \textbf{Peer-reviewed conference publication}\par
@@ -19,6 +19,11 @@ GPA: \textbf{8.62/10.0}. Certificate of Merit: semesters 3, 4, 5 and 6.
 ``Proactive Air Quality Forecasting and Health Alert System for Melbourne.''
 \textit{AJCAI 2025, Springer LNAI}. First and corresponding author.
 \href{https://doi.org/10.1007/978-981-95-4969-6_34}{DOI: 10.1007/978-981-95-4969-6\_34}.
+\paperGap
+\textbf{Accepted conference poster}\par
+Thu Le, \textbf{Gia-Hung Nguyen Le}, Hoang Pham Gia Bao and Huynh Quoc Viet.
+``Warning Before the Evening Peak: Health-Centred Air Quality Alerts in New Zealand and Australia.''
+\textit{Accepted for poster presentation, AJCAI 2026}. Second author. \href{https://ajcai26.org/files/AJCAI-2026-Programme.pdf?v=3}{Programme (\#193)}.
 \paperGap
 \textbf{Manuscripts under review}\par
 \textbf{Gia-Hung Nguyen Le}, Thu Le and Huynh Quoc Viet.
@@ -32,18 +37,15 @@ GPA: \textbf{8.62/10.0}. Certificate of Merit: semesters 3, 4, 5 and 6.
 Thu Le, \textbf{Le Nguyen Gia Hung}, Huynh Quoc Viet, Nguyen Hoai My and Trieu Vuong Nguyen.
 ``Trustworthy Multimodal Anomaly Detection in Time Series with Conformal Calibration and Counterfactual Attribution.''
 \textit{ACM SIGKDD 2027, under review}. Second author.
-\paperGap
-Thu Le, \textbf{Gia-Hung Nguyen Le}, Hoang Pham Gia Bao and Huynh Quoc Viet.
-``Warning Before the Evening Peak: Health-Centred Air Quality Alerts in New Zealand and Australia.''
-\textit{AJCAI 2026, under review}. Second author.
+
 
 \section{Selected Research Experience}
 \resumeEntry{SmokeNet: Air Quality Forecasting}{Academic research}
 {First \& Corresponding Author; published at AJCAI 2025}{Jun -- Nov 2025}
 \begin{highlights}
 \item Designed a Transformer using 48 hours of history to forecast next-day mean PM\textsubscript{2.5}, with seasonal embeddings and reconstruction loss.
-\item Reported MAE \textbf{0.7470} $\mu$g/m$^3$, $R^2$ \textbf{0.9545} and \textbf{35.9\% lower MAE than XGBoost} on the held-out 2024 test year.
-\item Examined forecasts with SHAP, Integrated Gradients and DiCE; a separate May 2024 smoke-event backtest reported \textbf{57.7\% lower MAE}. \href{https://github.com/SpeedyLabX/melbourne-air-quality-forecast}{Code}.
+\item The published study reported MAE \textbf{0.7470} $\mu$g/m$^3$ and $R^2$ \textbf{0.9545} on the held-out 2024 test year in a chronological split.
+\item Used SHAP, Integrated Gradients and DiCE to explain individual forecasts. \href{https://github.com/SpeedyLabX/melbourne-air-quality-forecast}{Code}.
 \end{highlights}
 
 \resumeEntry{Cyanobacterial Bloom Forecast Audit}{Academic research}
@@ -56,7 +58,7 @@ Thu Le, \textbf{Gia-Hung Nguyen Le}, Hoang Pham Gia Bao and Huynh Quoc Viet.
 \resumeEntry{Device-Held-Out Conformal Prediction}{Academic research}
 {First Author; AISTATS 2027 under review}{}
 \begin{highlights}
-\item Co-authored a device-disjoint conformal prediction study on CIC IoT-DIAD 2024: \textbf{40 training, 14 calibration and 14 test devices}; compared device-weighted and device-quantile rules. \href{https://github.com/SpeedyLabX/iot-diad-device-held-out}{Code}.
+\item Co-authored a conformal prediction benchmark on CIC IoT-DIAD 2024. Compared device-weighted and device-quantile rules using \textbf{40 training, 14 calibration and 14 test devices}, with no device overlap. \href{https://github.com/SpeedyLabX/iot-diad-device-held-out}{Code}.
 \end{highlights}
 
 \newpage
@@ -72,12 +74,12 @@ Thu Le, \textbf{Gia-Hung Nguyen Le}, Hoang Pham Gia Bao and Huynh Quoc Viet.
 \resumeEntry{MERR-GAT: Multimodal Emotion Recognition}{Research in progress}
 {Second \& Corresponding Author}{Oct 2025 -- Present}
 \begin{highlights}
-\item Develop audio--text emotion recognition with \textbf{WavLM + Compact Conformer}, \textbf{BERT/RoBERTa} and GAT fusion; evaluation on IEMOCAP, RAVDESS and MELD is ongoing.
+\item Contribute text modeling to a system using \textbf{WavLM + Compact Conformer}, \textbf{BERT/RoBERTa} and GAT fusion. Planned benchmarks include IEMOCAP, RAVDESS and MELD.
 \end{highlights}
-\resumeEntry{Vietnamese Speech Recognition}{Research in progress}
-{Co-Researcher \& Co-Author}{Sep 2025 -- Present}
+\resumeEntry{Vietnamese Speech Recognition}{Research project}
+{Co-Researcher \& Co-Author}{Started Sep 2025}
 \begin{highlights}
-\item Develop a \textbf{5.4M-parameter} CNN--BiLSTM/CTC model on \textbf{745 hours} of speech; reported \textbf{WER 33.09\%} and \textbf{CER 15.28\%}.
+\item Co-developed a \textbf{5.4M-parameter} CNN--BiLSTM/CTC model using a \textbf{745-hour} speech corpus. The project reported \textbf{WER 33.09\%} and \textbf{CER 15.28\%}.
 \end{highlights}
 \textbf{Selected course project:} Built 9-class PPE detection with YOLOv8/OpenCV, compliance logic and a Streamlit webcam interface with violation reports.
 

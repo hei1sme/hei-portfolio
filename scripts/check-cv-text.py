@@ -22,7 +22,8 @@ KEYWORDS = [
     "Le Nguyen Gia Hung", "heiontheway@gmail.com", "+84 394 262 651",
     "github.com/hei1sme", "linkedin.com/in/le-nguyen-gia-hung",
     "PyTorch", "TensorFlow/Keras", "Scikit-learn", "OpenCV",
-    "Education", "0.7470", "0.9545", "35.9%", "8.62",
+    "Education", "2023–Present", "0.7470", "0.9545", "8.62",
+    "Accepted for poster presentation, AJCAI 2026",
     "Bedrock", "Lambda", "DynamoDB", "AppSync", "BioListen", "CosmicOptic",
     "AgroTwin", "NASA POWER", "Team Lead", "6th in Round 1", "Outlier", "AI Evaluation Contributor", "Vietnamese interactions", "rationales in English",
 ]
@@ -31,7 +32,7 @@ RESEARCH_KEYWORDS = [
     "AISTATS 2027", "ACIIDS 2027", "ACM SIGKDD 2027", "AJCAI 2026",
     "Distribution-Free Coverage", "Sparse Environmental Telemetry", "Holm correction",
 ]
-INDUSTRY_KEYWORDS = ["Four additional manuscripts under review", "synthetic signals"]
+INDUSTRY_KEYWORDS = ["Three manuscripts under review", "synthetic signals"]
 
 
 def normalize(text):
@@ -64,6 +65,7 @@ def check(path, expected_pages, keywords=None):
         for page in reader.pages for annotation in page.get("/Annots", [])
     }
     assert "https://doi.org/10.1007/978-981-95-4969-6_34" in uris, "Paper DOI link missing"
+    assert "https://ajcai26.org/files/AJCAI-2026-Programme.pdf?v=3" in uris, "AJCAI 2026 programme link missing"
     assert "https://github.com/NeuraX-Lab/AgroTwin" in uris, "AgroTwin source link missing"
     assert "https://agrotwin-fieldshift.vercel.app/" in uris, "AgroTwin demo link missing"
     return {"file": path.name, "pages": expected_pages, "readers": list(texts),

@@ -15,6 +15,7 @@ import NetworkStudy from "./NetworkStudy";
 import {
   academicLinks,
   certificationRecords,
+  manuscriptsUnderReview,
   projectRecords,
   publicationRecords,
   skillGroups,
@@ -754,7 +755,7 @@ export default function TechnicalPortfolio() {
             </span>
           </a>
           <a href="#publications">
-            <strong>03</strong>
+            <strong>{String(manuscriptsUnderReview.length).padStart(2, "0")}</strong>
             <span>
               Manuscripts under review
               <br />
@@ -789,7 +790,7 @@ export default function TechnicalPortfolio() {
             role="group"
             aria-label="Filter publications"
           >
-            {["All", "Published", "Under review"].map((item) => (
+            {["All", "Published", "Accepted", "Under review"].map((item) => (
               <button
                 key={item}
                 type="button"
@@ -815,9 +816,9 @@ export default function TechnicalPortfolio() {
                           : "r-badge"
                       }
                     >
-                      {paper.status}
+                      {paper.status === "Accepted" ? "Accepted for poster presentation, " + paper.venue : paper.status}
                     </span>
-                    <span>{paper.venue}</span>
+                    {paper.status !== "Accepted" && <span>{paper.venue}</span>}
                   </div>
                   <div className="r-paper-content">
                     <h3>{paper.title}</h3>
@@ -835,7 +836,7 @@ export default function TechnicalPortfolio() {
                         href={paper.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Read ${paper.title}`}
+                        aria-label={paper.status === "Accepted" ? "AJCAI 2026 conference programme (#193)" : `Read ${paper.title}`}
                       >
                         <Arrow />
                       </a>
@@ -884,13 +885,9 @@ export default function TechnicalPortfolio() {
           </div>
           <div className="r-education">
             <div>
-              <span className="r-context">Education / 2023–2027</span>
+              <span className="r-context">Education / 2023–Present</span>
               <h3>B.Eng. in Artificial Intelligence</h3>
-              <p>
-                FPT University · Ho Chi Minh City
-                <br />
-                Expected graduation: December 2027
-              </p>
+              <p>FPT University · Ho Chi Minh City</p>
               <p>Certificate of Merit — Semesters 3, 4, 5 &amp; 6</p>
               <p className="r-coursework">
                 Data structures &amp; algorithms · Linear algebra · Deep

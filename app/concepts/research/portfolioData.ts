@@ -36,19 +36,19 @@ export const publicationRecords = [
     authors: "Gia-Hung Nguyen Le, Thu Le, Huynh Quoc Viet",
     href: "",
     source: "https://github.com/SpeedyLabX/iot-diad-device-held-out",
-    note: "Class-conditional conformal prediction evaluated on devices absent from model training.",
+    note: "The benchmark uses separate sets of IoT devices for training, conformal calibration and testing.",
   },
   {
     id: "evening",
     year: 2026,
-    status: "Under review",
+    status: "Accepted",
     venue: "AJCAI 2026",
     title:
       "Warning Before the Evening Peak: Health-Centred Air Quality Alerts in New Zealand and Australia",
     role: "Second author",
     authors: "Thu Le, Gia-Hung Nguyen Le, Hoang Pham Gia Bao, Huynh Quoc Viet",
-    href: "",
-    note: "Air-quality forecasting connected to health-centred alerting.",
+    href: "https://ajcai26.org/files/AJCAI-2026-Programme.pdf?v=3",
+    note: "The study uses air-quality forecasts to inform health alerts in New Zealand and Australia.",
   },
   {
     id: "anomaly",
@@ -63,6 +63,8 @@ export const publicationRecords = [
     note: "Calibrated anomaly detection and counterfactual attribution.",
   },
 ];
+
+export const manuscriptsUnderReview = publicationRecords.filter(paper => paper.status === "Under review");
 
 export const projectRecords = [
   {
@@ -112,12 +114,12 @@ export const projectRecords = [
       { value: "WA / UA / F1", label: "Planned evaluation metrics" },
     ],
     contributions: [
-      "Develop WavLM and Compact Conformer audio encoding with BERT/RoBERTa text representations.",
-      "Fuse intra- and inter-modal representations through dual-channel graph attention.",
-      "Inspect predictions using attention visualization, SHAP and Integrated Gradients.",
+      "Contribute BERT/RoBERTa text modeling and research writing.",
+      "The team uses dual-channel graph attention to fuse audio and text representations.",
+      "The study uses attention visualization, SHAP and Integrated Gradients to inspect predictions.",
     ],
     evaluation:
-      "Repository benchmarks: IEMOCAP, RAVDESS and MELD; evaluation tracks WA, UA and Macro-F1. Work remains in progress; no final accuracy is claimed here.",
+      "The repository lists IEMOCAP, RAVDESS and MELD as planned benchmarks, with WA, UA and Macro-F1 as evaluation metrics.",
     limitation:
       "Attention patterns can be inspected, but attention alone should not be interpreted as a causal explanation.",
     href: "/projects/conformer-gat-ser",
@@ -128,7 +130,7 @@ export const projectRecords = [
     id: "asr",
     name: "Vietnamese ASR",
     category: "Research",
-    status: "In progress",
+    status: "Research project",
     role: "Co-researcher / co-author",
     question:
       "What can a compact speech model do with a large Vietnamese corpus?",
@@ -142,9 +144,9 @@ export const projectRecords = [
       { value: "33.09%", label: "Reported WER" },
     ],
     contributions: [
-      "Build a 4-layer CNN frontend and 3-layer residual BiLSTM encoder.",
-      "Train on a 745-hour Vietnamese speech corpus with CTC loss.",
-      "Compare against PhoWhisper to investigate the efficiency–accuracy trade-off.",
+      "Built a 4-layer CNN frontend and 3-layer residual BiLSTM encoder.",
+      "Trained on a 745-hour Vietnamese speech corpus with CTC loss.",
+      "Compared against PhoWhisper to investigate the efficiency–accuracy trade-off.",
     ],
     evaluation:
       "Reported in the original portfolio: WER 33.09%, CER 15.28%. Full benchmark protocol is not published in this portfolio.",

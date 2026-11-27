@@ -2,13 +2,15 @@
 
 AI undergraduate | Applied machine learning & AI systems
 
-First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). Four additional manuscripts under review.
+First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). [Accepted for poster presentation, AJCAI 2026](https://ajcai26.org/files/AJCAI-2026-Programme.pdf?v=3) (second author). Three manuscripts under review.
 
 heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam github.com/hei1sme | hei-portfolio.vercel.app | linkedin.com/in/le-nguyen-gia-hung
 
 ## Education
 
-FPT University — B.Eng. in Artificial Intelligence Expected Dec 2027 GPA: 8.62/10.0. Certificate of Merit: semesters 3, 4, 5 and 6.
+**FPT University** · B.Eng. in Artificial Intelligence · 2023–Present
+
+GPA 8.62/10. Certificate of Merit: semesters 3, 4, 5 and 6.
 
 ## Experience
 
@@ -29,7 +31,7 @@ First Cloud AI Journey — NutriTrack Jan – May 2026 FCAJ Cloud Intern, Team N
 Jun–Nov 2025 · First & Corresponding Author · Published at AJCAI 2025
 
 - Designed a Transformer for next-day mean PM2.5 from 48 hours of history; used chronological evaluation and SHAP/Integrated Gradients/DiCE.
-- Reported MAE 0.7470 µg/m3, R2 0.9545 and 35.9% lower MAE than XGBoost on the held-out 2024 test year. [Code](https://github.com/SpeedyLabX/melbourne-air-quality-forecast).
+- The published study reported MAE 0.7470 µg/m3 and R2 0.9545 on the held-out 2024 test year. [Code](https://github.com/SpeedyLabX/melbourne-air-quality-forecast).
 
 ### AgroTwin — NASA Space Apps Challenge 2026
 

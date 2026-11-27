@@ -1,17 +1,17 @@
 import Icon from "../../components/portfolio/Icon";
 import Image from "next/image";
 import Link from "next/link";
-import { publicationRecords } from "../research/portfolioData";
+import { manuscriptsUnderReview, publicationRecords } from "../research/portfolioData";
 
 export default function GardenPublications() {
   const published = publicationRecords.find(paper => paper.id === "smokenet")!;
-  const manuscripts = publicationRecords.filter(paper => paper.status === "Under review");
+  const accepted = publicationRecords.filter(paper => paper.status === "Accepted");
 
   return (
     <section className="garden-research" id="garden-publications" aria-labelledby="garden-research-title">
       <div className="garden-research-heading">
         <h2 id="garden-research-title">Research &<br />publications.</h2>
-        <div><p>Forecasting, conformal calibration<br />and explanations we can inspect.</p><a href="https://scholar.google.com/citations?user=iGODAQYAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar <Icon name="external" /></a></div>
+        <div><p>Forecasting, model explanations<br />and reliability on held-out data.</p><a href="https://scholar.google.com/citations?user=iGODAQYAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar <Icon name="external" /></a></div>
       </div>
       <article className="garden-published-paper" id="garden-published-paper" aria-labelledby="garden-paper-title">
         <div className="garden-paper-content">
@@ -33,10 +33,12 @@ export default function GardenPublications() {
         </figure>
       </article>
       <div className="garden-manuscripts">
-        <div className="garden-manuscripts-heading"><h3>Manuscripts under review</h3><p>{manuscripts.length} manuscripts · Decisions pending</p></div>
-        <ol>{manuscripts.map(paper => <li key={paper.id}>
-          <div className="garden-manuscript-status"><span>Under review</span><p>{paper.venue}</p></div>
-          <div><h4>{paper.title}</h4><p className="portfolio-manuscript-authors">{paper.authors.split(", ").map((author, i) => <span key={author}>{i ? ", " : ""}{author === "Gia-Hung Nguyen Le" || author === "Le Nguyen Gia Hung" ? <strong>{author}</strong> : author}</span>)}</p><p className="portfolio-manuscript-note">{paper.note}</p>{paper.source ? <a className="portfolio-manuscript-source" href={paper.source} target="_blank" rel="noreferrer">Benchmark code <Icon name="external" size={16} /></a> : null}</div>
+        <div className="garden-manuscripts-heading"><h3>Accepted and under review</h3><p>{accepted.length} accepted · {manuscriptsUnderReview.length} under review</p></div>
+        <ol>{[...accepted, ...manuscriptsUnderReview].map(paper => <li key={paper.id}>
+          <div className="garden-manuscript-status">
+            {paper.status === "Accepted" ? <span>Accepted for poster presentation, {paper.venue}</span> : <><span>{paper.status}</span><p>{paper.venue}</p></>}
+          </div>
+          <div><h4>{paper.title}</h4><p className="portfolio-manuscript-authors">{paper.authors.split(", ").map((author, i) => <span key={author}>{i ? ", " : ""}{author === "Gia-Hung Nguyen Le" || author === "Le Nguyen Gia Hung" ? <strong>{author}</strong> : author}</span>)}</p><p className="portfolio-manuscript-note">{paper.note}</p>{paper.status === "Accepted" && <a className="portfolio-manuscript-source" href={paper.href} target="_blank" rel="noreferrer">Conference programme (#193) <Icon name="external" size={16} /></a>}{paper.source ? <a className="portfolio-manuscript-source" href={paper.source} target="_blank" rel="noreferrer">Benchmark code <Icon name="external" size={16} /></a> : null}</div>
           <p className="garden-manuscript-role">{paper.role}</p>
         </li>)}</ol>
       </div>

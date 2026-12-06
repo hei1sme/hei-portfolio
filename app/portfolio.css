@@ -35,6 +35,38 @@
   .garden-hero-art[data-sculpture="leaves"] { left: 42%; right: 0; translate: none; }
 }
 @media (max-width: 900px) { .garden-hero-art[data-sculpture="leaves"] { translate: none; } }
+
+/* Registration rings sit behind the forest artwork, including its loading poster. */
+.garden-hero-art[data-scene="botanical"][data-artwork="workspace"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: min(89%, 660px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: auto;
+  translate: 0 -4%;
+  background: radial-gradient(circle closest-side,
+    transparent 0 75%, #d5e1f3 75% 81%, transparent 81% 85%,
+    #becef0 85% 87%, transparent 87% 92%, #a8c2eb 92% 93%, transparent 93%);
+  pointer-events: none;
+}
+
+.portfolio-home {
+  --retro-color-strip: linear-gradient(to right, var(--cobalt) 0 48%, var(--ink) 48% 76%, var(--leaf) 76%);
+}
+.portfolio-home .garden-primary-link {
+  min-height: 44px;
+  background: var(--retro-color-strip) left bottom / 68px 3px no-repeat;
+}
+
+.portfolio-home .garden-research { background: #f7f9fb; }
+.portfolio-home .garden-research-heading {
+  padding-top: 20px;
+  border-top: 1px solid #c7d7ef;
+  background: var(--retro-color-strip) left top / 68px 3px no-repeat;
+}
+
 body { background: #edf1f5; color: #152344; font-family: var(--garden-font), sans-serif; cursor: auto; }
 body::before, body::after { display: none; }
 .portfolio-icon { display: inline-block; flex-shrink: 0; vertical-align: -.15em; }
@@ -98,6 +130,17 @@ body::before, body::after { display: none; }
 .portfolio-cursor[data-tone="light"] .portfolio-cursor-label { color: #152344; background: #d7ed91; }
 .portfolio-motion-strip { background: #152344; color: #edf1f5; padding: 24px 0 18px; overflow: hidden; }
 .portfolio-strip-viewport { overflow: hidden; position: relative; touch-action: pan-y; cursor: grab; user-select: none; padding: 35px 0; }
+.portfolio-strip-viewport::before,
+.portfolio-strip-viewport::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 6px;
+  background: repeating-linear-gradient(to right, transparent 0 9px, #a8c2eb66 9px 21px, transparent 21px 28px);
+  pointer-events: none;
+}
+.portfolio-strip-viewport::before { top: 4px; }
+.portfolio-strip-viewport::after { bottom: 4px; }
 .portfolio-strip-viewport[data-dragging="true"] { cursor: grabbing; }
 .portfolio-strip-viewport:focus-visible { outline-offset: -7px; }
 .portfolio-strip-track { display: flex; width: max-content; pointer-events: none; }
@@ -105,7 +148,7 @@ body::before, body::after { display: none; }
 .portfolio-strip-group { flex: 0 0 auto; display: flex; gap: 60px; padding-right: 60px; align-items: center; }
 .portfolio-strip-type { flex: 0 0 auto; color: #d7ed91; font-size: clamp(68px, 8vw, 122px); letter-spacing: -.04em; line-height: 1.05; font-weight: 550; white-space: nowrap; }
 .portfolio-strip-outline { color: #edf1f5; }
-.portfolio-strip-frame { flex: 0 0 auto; position: relative; width: 250px; height: 165px; background: white; border-radius: 8px; box-shadow: 0 15px 25px #00000026; transform: rotate(-6deg); }
+.portfolio-strip-frame { flex: 0 0 auto; position: relative; width: 250px; height: 165px; background: #f7f9fb; border-radius: 2px; box-shadow: 0 15px 25px #00000026; transform: rotate(-6deg); }
 .portfolio-strip-frame img { object-fit: contain; padding: 12px 12px 32px; }
 .portfolio-strip-frame figcaption { position: absolute; left: 12px; bottom: 9px; right: 12px; color: #152344; font-size: 12px; font-weight: 650; }
 .portfolio-strip-person { width: 155px; height: 190px; transform: rotate(7deg); }

@@ -13,8 +13,9 @@ computer vision and time-series forecasting.
 
 ## Inside
 
-- A layered, illustrated workspace inspired by my desk, surrounded by tropical
-  plants. The running duck takes breaks too.
+- Forest Terminal, a pixel-art night workspace inspired by my desk and surrounded
+  by tropical plants. The running duck takes breaks too.
+- Forest Press, a warm-paper design for publications, case studies and writing.
 - Publications with authorship and status visible, followed by project summaries
   and detailed case studies. Published work and manuscripts under review stay separate.
 - A draggable motion ribbon, floating navigation and a small optional playground.
@@ -63,8 +64,8 @@ is loaded on demand for the preserved sculpture comparisons.
 | `design/` | Design decisions, artwork sources and archived explorations |
 
 The `garden` source name comes from the original concept. It now serves the
-production homepage. The earlier courtyard is preserved at
-[`?scene=botanical`](https://hei-portfolio.vercel.app/?scene=botanical).
+production homepage. Use `/?scene=workspace-classic` for the earlier illustrated
+workspace or `/?scene=botanical` for the courtyard.
 
 [Maintenance and deployment](CONTRIBUTING.md) ·
 [CV build instructions](cv/README.md) ·
@@ -74,8 +75,9 @@ production homepage. The earlier courtyard is preserved at
 ## Credits and license
 
 Code is licensed under [MIT](LICENSE). Research papers and linked project
-repositories retain their own terms. The workspace and courtyard are authored
-SVG illustrations; the duck artwork was generated with AI and animated in code.
+repositories retain their own terms. The original workspace and courtyard are
+authored SVG illustrations. The Forest Terminal artwork and duck were generated
+with AI. The duck is animated in code.
 [Artwork provenance](design/duck-cursor-and-blog-cover.md) and
 [vendored skill sources/licenses](.agents/skills/SOURCES.json) are retained.
 The private workspace photo, paper drafts and certificates are excluded from Git.

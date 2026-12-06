@@ -4,36 +4,29 @@ import Icon from "../../components/portfolio/Icon";
 
 import { useState } from "react";
 import Link from "next/link";
-import type { IconType } from "react-icons";
-import { SiPython, SiPostgresql, SiPandas, SiNumpy, SiPytorch, SiTensorflow, SiHuggingface, SiScikitlearn, SiOpencv, SiFastapi, SiStreamlit, SiTypescript, SiReact, SiDocker, SiGit, SiLinux, SiJupyter, SiWeightsandbiases } from "react-icons/si";
-
-function MethodMark({ kind = "model" }: { kind?: string }) {
-  return <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{kind === "data" ? <><path d="M5 25h23M7 21l5-8 6 4 8-11" /><circle cx="12" cy="13" r="2" /><circle cx="18" cy="17" r="2" /></> : kind === "inspect" ? <><circle cx="14" cy="14" r="8" /><path d="m20 20 8 8M10 14h8m-4-4v8" /></> : <><rect x="4" y="6" width="9" height="9" rx="2" /><rect x="19" y="17" width="9" height="9" rx="2" /><path d="M13 10h10v7M9 15v7h10" /></>}</g></svg>;
-}
-
-type Tool = { name: string; Icon?: IconType; kind?: string };
+type Tool = { name: string };
 const stages: { name: string; description: string; tools: Tool[] }[] = [
   { name: "Read the data", description: "Prepare and explore", tools: [
-    { name: "Python", Icon: SiPython }, { name: "SQL / PostgreSQL", Icon: SiPostgresql },
-    { name: "Pandas", Icon: SiPandas }, { name: "NumPy", Icon: SiNumpy }, { name: "Matplotlib", kind: "data" },
+    { name: "Python" }, { name: "SQL / PostgreSQL" },
+    { name: "Pandas" }, { name: "NumPy" }, { name: "Matplotlib" },
   ] },
   { name: "Build the model", description: "Represent and learn", tools: [
-    { name: "PyTorch", Icon: SiPytorch }, { name: "TensorFlow / Keras", Icon: SiTensorflow },
-    { name: "Transformers" }, { name: "Hugging Face", Icon: SiHuggingface },
-    { name: "Scikit-learn", Icon: SiScikitlearn }, { name: "OpenCV", Icon: SiOpencv }, { name: "Time series", kind: "data" },
+    { name: "PyTorch" }, { name: "TensorFlow / Keras" },
+    { name: "Transformers" }, { name: "Hugging Face" },
+    { name: "Scikit-learn" }, { name: "OpenCV" }, { name: "Time series" },
     { name: "Amazon Bedrock" },
   ] },
   { name: "Inspect the decision", description: "Evaluate and explain", tools: [
-    { name: "Explainable AI", kind: "inspect" }, { name: "SHAP", kind: "inspect" },
-    { name: "Integrated Gradients", kind: "inspect" }, { name: "DiCE", kind: "inspect" },
+    { name: "Explainable AI" }, { name: "SHAP" },
+    { name: "Integrated Gradients" }, { name: "DiCE" },
   ] },
   { name: "Make it usable", description: "Interfaces and serving", tools: [
-    { name: "FastAPI", Icon: SiFastapi }, { name: "Streamlit", Icon: SiStreamlit },
-    { name: "TypeScript", Icon: SiTypescript }, { name: "React", Icon: SiReact }, { name: "Docker", Icon: SiDocker },
-    { name: "AWS Lambda" }, { name: "DynamoDB", kind: "data" }, { name: "AppSync" },
+    { name: "FastAPI" }, { name: "Streamlit" },
+    { name: "TypeScript" }, { name: "React" }, { name: "Docker" },
+    { name: "AWS Lambda" }, { name: "DynamoDB" }, { name: "AppSync" },
   ] },
 ];
-const labTools: Tool[] = [{ name: "Git", Icon: SiGit }, { name: "Linux", Icon: SiLinux }, { name: "Jupyter", Icon: SiJupyter }, { name: "Weights & Biases", Icon: SiWeightsandbiases }];
+const labTools: Tool[] = [{ name: "Git" }, { name: "Linux" }, { name: "Jupyter" }, { name: "Weights & Biases" }];
 
 const workflows = [
   { id: "smokenet", name: "SmokeNet", tools: ["Python", "PyTorch", "Transformers", "Time series", "Explainable AI", "SHAP", "Integrated Gradients", "DiCE"], steps: ["OpenWeather time series", "Seasonal Transformer", "SHAP / IG / DiCE", "Interpretable health alerts"], href: "/projects/smokenet-air-quality" },
@@ -43,22 +36,24 @@ const workflows = [
   { id: "nutritrack", name: "NutriTrack", tools: ["Amazon Bedrock", "AWS Lambda", "DynamoDB", "AppSync", "TypeScript"], steps: ["DynamoDB user context", "Bedrock + Lambda", "Structured JSON responses", "AppSync app features"], href: "/projects/nutritrack-ai-workflows" },
 ];
 
+// Every tool gets the same inventory slot; a filled slot means the selected project used it.
 function ToolLabel({ tool, active = false }: { tool: Tool; active?: boolean }) {
-  const Icon = tool.Icon;
-  return <li className="garden-tool-label" data-highlighted={active}><span className="garden-tool-symbol">{Icon ? <Icon aria-hidden="true" /> : <MethodMark kind={tool.kind} />}</span><span>{tool.name}</span>{active ? <span className="garden-tool-match" role="img" aria-label="Documented in selected project" /> : null}</li>;
+  return <li className="garden-tool-label" data-highlighted={active}><span className="garden-tool-slot" aria-hidden="true" /><span>{tool.name}</span>{active ? <span className="sr-only"> (used in the selected project)</span> : null}</li>;
 }
+
+const toolCount = stages.reduce((total, stage) => total + stage.tools.length, 0);
 
 export default function GardenToolkit() {
   const [selected, setSelected] = useState(0);
   const workflow = workflows[selected];
   return <section className="garden-visual-toolkit" id="garden-toolkit" aria-labelledby="garden-toolkit-title">
-    <div className="garden-toolkit-heading"><h2 id="garden-toolkit-title">Tools I use.</h2><p>Choose a project to see which tools I used.</p></div>
-    <div className="garden-workflow-choices" role="group" aria-label="Trace a project workflow">{workflows.map((item, index) => <button type="button" key={item.id} aria-pressed={selected === index} onClick={() => setSelected(index)}>{item.name}</button>)}</div>
-    <div className="garden-workflow-map">
-      <svg className="garden-workflow-path" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true" key={workflow.id}><path d="M125 40H875" fill="none" stroke="currentColor" strokeWidth="2" />{[125, 375, 625, 875].map(x => <circle cx={x} cy="40" r="7" fill="currentColor" key={x} />)}</svg>
-      <ol className="garden-tool-stages">{stages.map(stage => <li key={stage.name}><h3>{stage.name}</h3><p>{stage.description}</p><ul>{stage.tools.map(tool => <ToolLabel tool={tool} active={workflow.tools.includes(tool.name)} key={tool.name} />)}</ul></li>)}</ol>
+    <div className="garden-toolkit-heading"><h2 id="garden-toolkit-title">Tools I use.</h2><p>Choose a project to see which tools it used.</p></div>
+    <div className="garden-workflow-bar">
+      <div className="garden-workflow-choices" role="group" aria-label="Choose a project">{workflows.map((item, index) => <button type="button" key={item.id} aria-pressed={selected === index} onClick={() => setSelected(index)}>{item.name}</button>)}</div>
+      <p className="garden-toolkit-legend" aria-live="polite"><span><span className="garden-tool-slot" data-filled="true" aria-hidden="true" />{workflow.tools.length} of {toolCount} used in {workflow.name}</span><span><span className="garden-tool-slot" aria-hidden="true" />Wider toolkit</span></p>
     </div>
-    <div className="garden-workflow-proof" aria-live="polite" aria-atomic="true"><h3>{workflow.name}</h3><ol>{workflow.steps.map(step => <li key={step}>{step}</li>)}</ol>{workflow.href ? <Link href={workflow.href}>Read the case study <Icon name="external" /></Link> : <a href="#garden-overview-asr">View the ASR project <Icon name="external" /></a>}</div>
-    <div className="garden-lab-tools"><h3>Across the lab workflow</h3><ul>{labTools.map(tool => <ToolLabel tool={tool} key={tool.name} />)}</ul><p>Blue marks show tools used in the selected project. The rest are part of my broader toolkit.</p></div>
+    <ol className="garden-tool-stages">{stages.map((stage, index) => <li key={stage.name}><div className="garden-tool-stage-head"><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><div><h3>{stage.name}</h3><p>{stage.description}</p></div></div><ul>{stage.tools.map(tool => <ToolLabel tool={tool} active={workflow.tools.includes(tool.name)} key={tool.name} />)}</ul></li>)}</ol>
+    <div className="garden-workflow-proof" aria-live="polite" aria-atomic="true"><h3>{workflow.name}<span> workflow</span></h3><ol>{workflow.steps.map(step => <li key={step}>{step}</li>)}</ol>{workflow.href ? <Link href={workflow.href}>Read the case study <Icon name="right" /></Link> : null}</div>
+    <div className="garden-lab-tools"><h3>Every day, every project</h3><ul>{labTools.map(tool => <li key={tool.name}>{tool.name}</li>)}</ul></div>
   </section>;
 }

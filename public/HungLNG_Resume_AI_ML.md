@@ -2,7 +2,7 @@
 
 AI undergraduate | Applied machine learning & AI systems
 
-First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). [Accepted for poster presentation, AJCAI 2026](https://ajcai26.org/files/AJCAI-2026-Programme.pdf?v=3) (second author). Three manuscripts under review.
+First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). Second author, published in AJCAI 2026 proceedings. [DOI: 10.1007/978-981-92-8964-6_70](https://doi.org/10.1007/978-981-92-8964-6_70). Three manuscripts under review.
 
 heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam github.com/hei1sme | hei-portfolio.vercel.app | linkedin.com/in/le-nguyen-gia-hung
 

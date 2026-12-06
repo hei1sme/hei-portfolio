@@ -111,6 +111,7 @@ body:has(.garden-root) { background: #edf1f5; cursor: auto; }
 .garden-manuscripts li { display: grid; grid-template-columns: 0.65fr 2.2fr 0.7fr; align-items: start; gap: 25px; padding: 26px 0; }
 .garden-manuscript-status { font-size: 14px; line-height: 1.7; }
 .garden-manuscript-status > span { color: #735127; background: #f4ece0; border-radius: 20px; padding: 5px 12px; display: inline-flex; font-weight: 650; }
+.garden-manuscript-status > .garden-published-status { color: var(--ink); background: var(--leaf); }
 .garden-manuscript-status p { margin-top: 9px; }
 .garden-manuscripts h4 { font-size: 21px; font-weight: 550; line-height: 1.4; letter-spacing: -0.02em; }
 .garden-manuscripts li > div > p { font-size: 15px; line-height: 1.7; margin-top: 10px; }

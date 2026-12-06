@@ -1,0 +1,668 @@
+/* Forest Press. Shared between the publications spread, writing and case studies. */
+.portfolio-home,
+.portfolio-shell {
+  --press-paper: #f8efdc;
+  --press-sheet: #fffcf3;
+  --press-rule: #15234442;
+  --press-stripes: linear-gradient(to bottom, #214ce8 0 45%, #a8c2eb 45% 75%, #d7ed91 75%);
+}
+
+.portfolio-shell,
+.portfolio-home .garden-research,
+.portfolio-home .garden-writing { background: var(--press-paper); }
+
+.portfolio-shell .portfolio-header-slot { border-bottom: 1px solid var(--press-rule); }
+.portfolio-shell .portfolio-header-slot .garden-nav::before { background: var(--press-sheet); }
+.portfolio-shell .garden-brand { color: var(--cobalt); }
+
+.portfolio-home :is(.garden-research-heading, .garden-writing > div),
+.portfolio-shell :is(.portfolio-writing-heading, .portfolio-article > header, .portfolio-case-heading) {
+  border: 0;
+  padding-bottom: 27px;
+  background: var(--press-stripes) left bottom / 100% 8px no-repeat;
+}
+.portfolio-home .garden-research-heading { padding-top: 0; }
+.portfolio-home .garden-research-heading h2,
+.portfolio-home .garden-writing h2,
+.portfolio-shell :is(.portfolio-writing-heading h1, .portfolio-article h1, .portfolio-case-heading h1) {
+  color: var(--cobalt);
+  font-weight: 800;
+  letter-spacing: -.045em;
+}
+.portfolio-home .garden-paper-figure,
+.portfolio-shell :is(.portfolio-case-figure, .portfolio-writing-cover) {
+  border: 1px solid var(--press-rule);
+  border-radius: 2px;
+}
+.portfolio-home .garden-paper-figure,
+.portfolio-shell .portfolio-writing-heading input { background: var(--press-sheet); }
+.portfolio-home .garden-paper-figure figcaption { border-top: 1px solid var(--press-rule); }
+.portfolio-home .garden-paper-figure figcaption strong { color: var(--cobalt); font-weight: 800; }
+.portfolio-shell .portfolio-writing-heading input { border-radius: 2px; }
+.portfolio-shell .portfolio-writing-card { border-bottom: 1px solid var(--press-rule); padding-bottom: 32px; }
+.portfolio-shell .portfolio-writing-card h2 { font-weight: 750; }
+.portfolio-shell .portfolio-writing-card:hover h2 { color: var(--cobalt); }
+.portfolio-shell :is(.portfolio-article > header, .portfolio-case-heading) { margin-bottom: 32px; }
+.portfolio-shell .portfolio-case-heading { padding-bottom: 36px; }
+.portfolio-shell .portfolio-prose { --tw-prose-body: var(--ink); }
+.portfolio-shell .portfolio-site-footer { border-top: 6px solid var(--cobalt); }
+
+/* Forest Terminal. The alternate homepage illustrations retain their light opening. */
+.portfolio-home[data-terminal="true"] {
+  --terminal-night: #101c37;
+  --terminal-cream: #fff4dc;
+  --terminal-muted: #bacdec;
+  background: var(--press-paper);
+}
+.portfolio-home[data-terminal="true"] > .portfolio-header-slot,
+.portfolio-home[data-terminal="true"] .garden-hero {
+  color: var(--terminal-cream);
+  background-color: var(--terminal-night);
+}
+.portfolio-home[data-terminal="true"] .portfolio-header-slot {
+  border-bottom: 1px solid #a8c2eb42;
+}
+.portfolio-home[data-terminal="true"] .portfolio-header-slot .garden-nav::before {
+  background: #101c37f5;
+  border-color: #a8c2eb66;
+}
+.portfolio-home[data-terminal="true"] .garden-nav .portfolio-brand-mark { color: var(--leaf); }
+.portfolio-home[data-terminal="true"] .garden-nav .garden-contact-link {
+  background: var(--leaf);
+  color: var(--ink) !important;
+  border-radius: 2px;
+}
+.portfolio-home[data-terminal="true"] .garden-nav :is(nav > a:hover, .garden-explore > summary:hover, .garden-explore[open] > summary) {
+  color: var(--leaf);
+  background: #a8c2eb1c;
+}
+.portfolio-home[data-terminal="true"] .garden-nav .garden-menu-links {
+  color: var(--ink);
+  background: var(--press-sheet);
+  border-radius: 2px;
+}
+.portfolio-home[data-terminal="true"] .garden-nav :focus-visible,
+.portfolio-home[data-terminal="true"] .garden-hero :focus-visible { outline-color: var(--leaf); }
+.portfolio-home[data-terminal="true"] .garden-nav .garden-menu-links :focus-visible { outline-color: var(--cobalt); }
+
+.portfolio-home[data-terminal="true"] .garden-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 60px);
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  padding-block: clamp(34px, 5vw, 74px);
+  background: var(--press-stripes) left bottom / 100% 9px no-repeat var(--terminal-night);
+}
+.portfolio-home[data-terminal="true"] .garden-intro { width: auto; max-width: 680px; }
+.portfolio-home[data-terminal="true"] .garden-intro h1 {
+  font-family: var(--terminal-display, var(--garden-font)), monospace;
+  font-size: clamp(36px, 4.8vw, 84px);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -.025em;
+  margin-block: 22px 14px;
+}
+.portfolio-home[data-terminal="true"] .garden-intro-copy { max-width: 41ch; color: var(--terminal-muted); }
+.portfolio-home[data-terminal="true"] .garden-hero-paper { min-height: 44px; }
+.portfolio-home[data-terminal="true"] .garden-hero-paper strong { color: var(--leaf); }
+.portfolio-home[data-terminal="true"] .garden-primary-link {
+  align-self: center;
+  min-height: 48px;
+  margin-top: 24px;
+  padding: 0 18px;
+  gap: 20px;
+  color: white;
+  background: var(--cobalt);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 var(--leaf);
+}
+.portfolio-home[data-terminal="true"] .garden-primary-link:hover { background: #315cce; }
+.portfolio-home[data-terminal="true"] .garden-hero-cv { margin-top: 24px; }
+.portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] {
+  position: relative;
+  inset: auto;
+  width: min(100%, 76svh);
+  height: auto;
+  aspect-ratio: 900 / 730;
+  max-width: 850px;
+  margin: 0;
+  justify-self: center;
+}
+.portfolio-home[data-terminal="true"] .garden-hero-art::before { content: none; }
+.terminal-workspace-poster { position: absolute; inset: 0; }
+.terminal-workspace-poster .terminal-workspace-drawing { width: 100%; height: 100%; }
+.terminal-workspace-poster .terminal-workspace-drawing [data-botanical-layer] { opacity: 1; }
+.terminal-workspace-poster .botanical-route-edge { stroke-dashoffset: 0; }
+/* Keep the workstation visible through the poster-to-animation handoff. */
+.terminal-workspace-drawing g[data-botanical-layer="middle"],
+.botanical-world[data-entered="true"] .terminal-workspace-drawing g[data-botanical-layer="middle"] {
+  opacity: 1;
+  transition: none;
+}
+.portfolio-home[data-terminal="true"] .portfolio-strip-type {
+  font-family: var(--terminal-display, var(--garden-font)), monospace;
+  font-weight: 700;
+}
+.portfolio-home[data-terminal="true"] .garden-work { background: var(--terminal-night); }
+.portfolio-home[data-terminal="true"] .portfolio-applied { background: var(--press-sheet); }
+.portfolio-home[data-terminal="true"] .garden-index-thumb { border-radius: 2px; }
+/* One heading system for every main section: pixel channel number, bold title, press stripe. */
+.portfolio-home[data-terminal="true"] .garden-research-heading { --press-no: "01"; }
+.portfolio-home[data-terminal="true"] .garden-work-heading { --press-no: "02"; }
+.portfolio-home[data-terminal="true"] .portfolio-applied-heading { --press-no: "03"; }
+.portfolio-home[data-terminal="true"] .garden-journey-heading { --press-no: "04"; }
+.portfolio-home[data-terminal="true"] .garden-toolkit-heading { --press-no: "05"; }
+.portfolio-home[data-terminal="true"] .garden-writing > div { --press-no: "06"; }
+.portfolio-home[data-terminal="true"] :is(.garden-research-heading, .garden-work-heading, .portfolio-applied-heading, .garden-journey-heading, .garden-toolkit-heading, .garden-writing > div) {
+  align-items: end;
+  border: 0;
+  padding: 0 0 27px;
+  background: var(--press-stripes) left bottom / 100% 8px no-repeat;
+}
+.portfolio-home[data-terminal="true"] :is(.garden-research-heading, .garden-work-heading, .portfolio-applied-heading, .garden-journey-heading, .garden-toolkit-heading, .garden-writing > div) h2 {
+  color: var(--cobalt);
+  font-size: clamp(42px, 5.2vw, 76px);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -.045em;
+}
+.portfolio-home[data-terminal="true"] :is(.garden-research-heading, .garden-work-heading, .portfolio-applied-heading, .garden-journey-heading, .garden-toolkit-heading, .garden-writing > div) h2::before {
+  content: var(--press-no);
+  content: var(--press-no) / "";
+  display: block;
+  width: fit-content;
+  margin-bottom: 20px;
+  padding: 5px 9px 4px;
+  font: 700 17px/1 ui-monospace, "Cascadia Code", Consolas, monospace;
+  letter-spacing: .06em;
+  color: var(--terminal-cream);
+  background: var(--terminal-night);
+  box-shadow: 3px 3px 0 var(--leaf);
+}
+.portfolio-home[data-terminal="true"] .garden-work-heading:is(div) h2 { color: var(--terminal-cream); }
+.portfolio-home[data-terminal="true"] .garden-work-heading:is(div) h2::before { color: var(--ink); background: var(--leaf); box-shadow: 3px 3px 0 var(--cobalt); }
+.portfolio-home[data-terminal="true"] .garden-work-heading > p { color: var(--terminal-muted); }
+.portfolio-home[data-terminal="true"] :is(.garden-person-copy h2, .portfolio-builds-heading h3, .portfolio-more-competitions h3) { font-weight: 800; letter-spacing: -.045em; }
+
+/* A terminal caret on the headline and faint CRT scanlines: the hero is a screen that is on. */
+.portfolio-home[data-terminal="true"] .garden-intro h1::after {
+  content: "";
+  display: inline-block;
+  width: .38em;
+  height: .72em;
+  margin-left: .14em;
+  vertical-align: -.04em;
+  background: var(--leaf);
+  animation: terminal-caret 1.06s steps(1) infinite;
+}
+@keyframes terminal-caret { 50% { opacity: 0; } }
+.portfolio-home[data-terminal="true"] .garden-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 9px;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, #a8c2eb0a 0 1px, transparent 1px 4px);
+}
+.portfolio-home[data-terminal="true"]:is([data-motion-paused="true"], [data-reduced-motion="true"]) .garden-intro h1::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .portfolio-home[data-terminal="true"] .garden-intro h1::after { animation: none; } }
+
+/* Contact bookends the hero with the same pixel type; the arrow follows the words. */
+.portfolio-home[data-terminal="true"] .garden-outro > a {
+  display: inline-flex;
+  align-items: center;
+  gap: .22em;
+  padding-right: 0;
+  font-family: var(--terminal-display, var(--garden-font)), monospace;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.portfolio-home[data-terminal="true"] .garden-outro > a .garden-arrow {
+  position: static;
+  width: .5em;
+  height: .5em;
+  transition: transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+.portfolio-home[data-terminal="true"] .garden-outro > a:hover .garden-arrow { transform: translate(.08em, -.08em); }
+
+/* An odd last team build spans the row instead of leaving half of it empty. */
+@media (min-width: 761px) {
+  .portfolio-home .portfolio-build:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+    align-items: center;
+  }
+  .portfolio-home .portfolio-build:last-child:nth-child(odd) .portfolio-build-copy { padding-top: 0; }
+}
+
+/* Published papers: one list, one layout. */
+.portfolio-home .garden-published-list > .garden-manuscripts-heading { margin-bottom: 26px; }
+.portfolio-home .garden-published-paper + .garden-published-paper { margin-top: 56px; padding-top: 56px; border-top: 1px solid var(--press-rule); }
+
+
+/* Retro controls: square corners and a hard offset shadow that presses in. */
+.portfolio-home[data-terminal="true"] :is(.garden-published-status, .garden-manuscript-status > span, .garden-paper-actions a, .garden-index-actions .garden-index-case:first-child, .portfolio-explorer-toggle, .portfolio-project-controls button, .portfolio-project-picker, .portfolio-picker-surface, .garden-workflow-choices button, .portfolio-email button, .garden-project-link, .garden-duck-label, .portfolio-outlier-work, .portfolio-build-visual, .portfolio-build-visual > span, .portfolio-cloud-image),
+.portfolio-motion-control { border-radius: 2px; }
+.portfolio-home[data-terminal="true"] :is(.garden-paper-actions a, .portfolio-email button) { box-shadow: 3px 3px 0 var(--ink); transition: transform 140ms ease, box-shadow 140ms ease; }
+.portfolio-home[data-terminal="true"] .garden-index-actions .garden-index-case:first-child { box-shadow: 3px 3px 0 var(--leaf); transition: transform 140ms ease, box-shadow 140ms ease; }
+.portfolio-home[data-terminal="true"] :is(.garden-paper-actions a, .portfolio-email button, .garden-index-actions .garden-index-case:first-child):hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+.portfolio-home[data-terminal="true"] .garden-index-actions .garden-index-case:first-child:hover { box-shadow: 4px 4px 0 var(--leaf); }
+.portfolio-home[data-terminal="true"] :is(.garden-paper-actions a, .portfolio-email button, .garden-index-actions .garden-index-case:first-child):active { transform: translate(3px, 3px); box-shadow: 0 0 0 transparent; }
+.portfolio-home[data-terminal="true"] .portfolio-outlier-work { box-shadow: 8px 8px 0 var(--ink); }
+
+/* Dithered pixel edges where cream meets the navy sections, drawn inside the cream side. */
+.portfolio-home[data-terminal="true"] :is(.garden-research, .portfolio-applied, .garden-person) { position: relative; }
+.portfolio-home[data-terminal="true"] :is(.garden-research, .portfolio-applied)::after,
+.portfolio-home[data-terminal="true"] :is(.portfolio-applied, .garden-person)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 16px;
+  pointer-events: none;
+  --dither: var(--terminal-night);
+}
+.portfolio-home[data-terminal="true"] :is(.garden-research, .portfolio-applied)::after {
+  bottom: 0;
+  background:
+    linear-gradient(90deg, var(--dither) 0 8px, transparent 0) 8px 0 / 32px 8px repeat-x,
+    conic-gradient(var(--dither) 0 25%, transparent 0 50%, var(--dither) 0 75%, transparent 0) 0 8px / 16px 16px repeat-x;
+}
+.portfolio-home[data-terminal="true"] :is(.portfolio-applied, .garden-person)::before {
+  top: 0;
+  background:
+    conic-gradient(var(--dither) 0 25%, transparent 0 50%, var(--dither) 0 75%, transparent 0) 0 -8px / 16px 16px repeat-x,
+    linear-gradient(90deg, var(--dither) 0 8px, transparent 0) 24px 8px / 32px 8px repeat-x;
+}
+.portfolio-home[data-terminal="true"] .portfolio-motion-strip { background: var(--terminal-night); }
+
+
+@media (max-width: 900px) {
+  .portfolio-home[data-terminal="true"] .garden-hero { display: flex; align-items: stretch; gap: 0; padding-block: 24px 29px; }
+  .portfolio-home[data-terminal="true"] .garden-intro h1 { font-size: clamp(30px, 8.7vw, 60px); margin-block: 16px 10px; }
+  .portfolio-home[data-terminal="true"] .garden-intro-copy { order: 2; margin-top: 0 !important; }
+  .portfolio-home[data-terminal="true"] .garden-hero-paper { order: 4; margin-top: 12px; }
+  .portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] {
+    align-self: center;
+    order: 5;
+    width: 100%;
+    max-width: 560px;
+    margin-top: 4px;
+  }
+  .portfolio-home[data-terminal="true"] :is(.garden-primary-link, .garden-hero-cv) { margin-top: 17px; }
+  .portfolio-shell :is(.portfolio-article > header, .portfolio-case-heading) { margin-bottom: 23px; }
+  .portfolio-home[data-terminal="true"] :is(.garden-research-heading, .garden-work-heading, .portfolio-applied-heading, .garden-journey-heading, .garden-toolkit-heading, .garden-writing > div) h2 { font-size: 44px; }
+  .portfolio-home[data-terminal="true"] :is(.garden-research-heading, .garden-work-heading, .portfolio-applied-heading, .garden-journey-heading, .garden-toolkit-heading, .garden-writing > div) h2::before { margin-bottom: 14px; font-size: 15px; }
+}
+
+/* ---------- Command palette: a small terminal window (Ctrl/⌘ K, "/", or the CRT). ---------- */
+.portfolio-command { width: min(640px, calc(100vw - 32px)); max-height: min(560px, calc(100dvh - 48px)); margin: 12vh auto auto; padding: 0; border: 0; background: transparent; color: #fff4dc; overflow: visible; }
+.portfolio-command::backdrop { background: #101c37b3; backdrop-filter: blur(2px); }
+.portfolio-command-window { display: flex; flex-direction: column; max-height: inherit; background: #101c37; border: 2px solid #a8c2eb; box-shadow: 8px 8px 0 #214ce8; }
+.portfolio-command-bar { display: flex; justify-content: space-between; padding: 8px 14px; font: 600 14px/1.2 var(--terminal-display), monospace; letter-spacing: .06em; color: #101c37; background: #d7ed91; }
+.portfolio-command-prompt { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #a8c2eb40; }
+.portfolio-command-prompt > span:first-child { font: 700 22px/1 var(--terminal-display), monospace; color: #d7ed91; }
+.portfolio-command-prompt input { flex: 1; min-width: 0; min-height: 40px; border: 0; outline: 0; background: transparent; color: inherit; font: 500 17px/1.4 var(--garden-font), sans-serif; caret-color: #d7ed91; }
+.portfolio-command-prompt input::placeholder { color: #a8c2eb; }
+.portfolio-command-prompt:focus-within { box-shadow: inset 0 -2px 0 #d7ed91; }
+.portfolio-command-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 6px 8px 10px; list-style: none; }
+.portfolio-command-group { margin: 12px 8px 4px; font: 600 12px/1.2 var(--terminal-display), monospace; letter-spacing: .12em; text-transform: uppercase; color: #a8c2eb; }
+.portfolio-command-item { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 10px; font-size: 15px; cursor: pointer; }
+.portfolio-command-item small { margin-left: auto; padding-left: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #a8c2eb; }
+.portfolio-command-item[aria-selected="true"] { color: #101c37; background: #d7ed91; }
+.portfolio-command-item[aria-selected="true"] small { color: #152344; }
+.portfolio-command-item[aria-selected="true"]::before { content: ">"; font-family: var(--terminal-display), monospace; font-weight: 700; }
+.portfolio-command-empty { padding: 18px 10px; font-size: 15px; line-height: 1.6; color: #fff4dc; }
+.portfolio-command-status { margin: 0; padding: 0 16px; font-size: 14px; color: #d7ed91; }
+.portfolio-command-status:not(:empty) { padding-block: 10px; border-top: 1px solid #a8c2eb40; }
+.portfolio-command-help { display: flex; gap: 18px; padding: 10px 16px; font-size: 12px; color: #a8c2eb; border-top: 1px solid #a8c2eb40; }
+.portfolio-command kbd, .portfolio-command-trigger kbd { display: inline-block; min-width: 1.6em; padding: 3px 5px 2px; margin-right: 3px; font: 600 12px/1 var(--terminal-display), monospace; text-align: center; color: #101c37; background: #fff4dc; border-radius: 2px; }
+.portfolio-command-trigger { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 6px; border: 0; background: transparent; cursor: pointer; }
+.portfolio-command-trigger kbd { background: var(--leaf); }
+.portfolio-command-trigger:hover kbd { background: #fff4dc; }
+.portfolio-shell .portfolio-command-trigger kbd { color: #fff4dc; background: var(--ink); }
+@media (max-width: 900px) { .portfolio-command-trigger { display: none; } .portfolio-command { margin-top: 6vh; } }
+
+/* ---------- The hero CRT is a button into the terminal. ---------- */
+.terminal-crt-hotspot { position: absolute; left: 49%; top: 25%; width: 29%; height: 34%; z-index: 3; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.terminal-crt-hotspot > span { position: absolute; left: 50%; bottom: calc(100% + 6px); translate: -50% 4px; padding: 5px 9px 4px; white-space: nowrap; font: 600 14px/1 var(--terminal-display), monospace; color: #101c37; background: var(--leaf); box-shadow: 3px 3px 0 #214ce8; opacity: 0; transition: opacity 160ms ease, translate 160ms ease; pointer-events: none; }
+.terminal-crt-hotspot:is(:hover, :focus-visible) > span { opacity: 1; translate: -50% 0; }
+.terminal-crt-hotspot:focus-visible { outline: 3px solid var(--leaf); outline-offset: 4px; }
+.terminal-crt-hotspot:hover { background: radial-gradient(closest-side, #d7ed9126, transparent); }
+@media (hover: none) { .terminal-crt-hotspot > span { opacity: 1; translate: -50% 0; } }
+
+/* ---------- Hero profile links: one click to the places recruiters and PIs check. ---------- */
+.portfolio-home .garden-hero-socials { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 2px; }
+.portfolio-home .garden-hero-socials a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-size: 14px; font-weight: 650; color: var(--terminal-muted); text-decoration: underline; text-decoration-color: #a8c2eb55; text-underline-offset: 5px; }
+.portfolio-home .garden-hero-socials a:hover { color: var(--leaf); text-decoration-color: currentColor; }
+@media (max-width: 900px) { .portfolio-home .garden-hero-socials { order: 4; } }
+
+/* ---------- Pixel status stamps (letters only: the pixel "2" can read as "8"). ---------- */
+.portfolio-home[data-terminal="true"] :is(.garden-published-status, .garden-manuscript-status > span) { font: 700 13px/1 var(--terminal-display), monospace; letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px 6px; }
+
+/* ---------- Detector and guideline fixes. ---------- */
+.portfolio-site p { text-wrap: pretty; }
+.portfolio-prose, .portfolio-article .portfolio-prose { max-width: 64ch; }
+.portfolio-site :is(time, .garden-education-result, .garden-index-evidence strong, .portfolio-research-stats, .portfolio-research-meta, .garden-milestones span) { font-variant-numeric: tabular-nums; }
+.portfolio-home[data-terminal="true"] .portfolio-header-slot .garden-nav::before { background: #101c37; }
+/* The shared motion toggle stays, but as a compact square that covers less reading text. */
+.portfolio-motion-control { min-width: 44px; justify-content: center; padding: 10px 12px; }
+.portfolio-motion-control > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Research page (Forest Press). ---------- */
+.portfolio-research { padding: 50px 4.5% 90px; max-width: 1540px; margin: auto; }
+.portfolio-research-heading h1 { color: var(--cobalt); font-weight: 800; }
+.portfolio-research-stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; padding: 0; list-style: none; font-size: 15px; }
+.portfolio-research-stats strong { display: block; font-size: 44px; font-weight: 800; line-height: 1; letter-spacing: -.04em; color: var(--cobalt); }
+.portfolio-research-profiles { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 70px; }
+.portfolio-research-profiles a { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px; font-size: 14px; font-weight: 700; border: 1px solid var(--ink); border-radius: 2px; background: var(--press-sheet); box-shadow: 3px 3px 0 var(--ink); transition: transform 140ms ease, box-shadow 140ms ease; }
+.portfolio-research-profiles a:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--cobalt); }
+.portfolio-research-profiles a:active { transform: translate(3px, 3px); box-shadow: none; }
+.portfolio-research-profiles .portfolio-research-cv { color: #fff; background: var(--cobalt); border-color: var(--cobalt); }
+.portfolio-research :is(.portfolio-research-interests, .portfolio-research-papers, .portfolio-research-log) > h2,
+.portfolio-research-section-head h2 { display: flex; align-items: center; gap: 16px; font-size: clamp(32px, 3.6vw, 52px); font-weight: 800; letter-spacing: -.04em; color: var(--ink); }
+.portfolio-research h2 > span { font: 700 17px/1 ui-monospace, "Cascadia Code", Consolas, monospace; letter-spacing: .06em; padding: 6px 9px 5px; color: #fff4dc; background: #101c37; box-shadow: 3px 3px 0 var(--leaf); }
+.portfolio-research-interests, .portfolio-research-papers, .portfolio-research-log { padding-top: 34px; margin-bottom: 76px; background: var(--press-stripes) left top / 100% 8px no-repeat; }
+.portfolio-research-interests > ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 30px 0 0; padding: 0; list-style: none; }
+.portfolio-research-interests > ol > li { padding: 24px; background: var(--press-sheet); border: 1px solid var(--press-rule); border-radius: 2px; }
+.portfolio-research-interests h3 { font-size: 22px; font-weight: 800; letter-spacing: -.03em; color: var(--cobalt); }
+.portfolio-research-interests p { margin-top: 10px; font-size: 15px; line-height: 1.7; }
+.portfolio-research-interests ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.portfolio-research-interests ul a { display: inline-flex; min-height: 32px; align-items: center; font-size: 14px; font-weight: 650; color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #214ce855; }
+.portfolio-research-section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+.portfolio-research-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.portfolio-research-filters button { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 14px; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 2px; cursor: pointer; }
+.portfolio-research-filters button span { font-variant-numeric: tabular-nums; opacity: .7; }
+.portfolio-research-filters button[aria-pressed="true"] { color: #fff4dc; background: var(--ink); box-shadow: 3px 3px 0 var(--leaf); }
+.portfolio-research-list { margin: 22px 0 0; padding: 0; list-style: none; }
+.portfolio-research-list > li { display: grid; grid-template-columns: minmax(170px, .55fr) 2.2fr; gap: 30px; padding: 30px 0; border-bottom: 1px solid var(--press-rule); scroll-margin-top: 120px; }
+.portfolio-research-list > li:target { background: linear-gradient(90deg, #d7ed9140, transparent 70%); }
+.portfolio-research-meta { font-size: 14px; line-height: 1.7; }
+.portfolio-research-meta p { margin-top: 6px; }
+.portfolio-research-meta > span { display: inline-flex; padding: 7px 10px 6px; font: 700 13px/1 var(--terminal-display), monospace; letter-spacing: .1em; text-transform: uppercase; border-radius: 2px; }
+.portfolio-research-published { color: var(--ink); background: var(--leaf); }
+.portfolio-research-review { color: #6b4a1f; background: #f1e3c8; }
+.portfolio-research-list h3 { font-size: clamp(21px, 2vw, 27px); font-weight: 700; line-height: 1.3; letter-spacing: -.025em; }
+.portfolio-research-authors { margin-top: 10px; font-size: 15px; line-height: 1.7; }
+.portfolio-research-authors strong { font-weight: 800; }
+.portfolio-research-role { margin-top: 6px; font-size: 15px; font-weight: 800; color: var(--cobalt); }
+.portfolio-research-note { margin-top: 8px; font-size: 15px; line-height: 1.7; max-width: 70ch; }
+.portfolio-research-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 14px; }
+.portfolio-research-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font-size: 14px; font-weight: 700; color: var(--cobalt); }
+.portfolio-research .portfolio-research-copy { min-height: 36px; padding: 0 12px; font: 700 13px/1 var(--garden-font), sans-serif; color: var(--ink); background: var(--leaf); border: 0; border-radius: 2px; box-shadow: 3px 3px 0 var(--ink); cursor: pointer; }
+.portfolio-research .portfolio-research-copy:active { transform: translate(3px, 3px); box-shadow: none; }
+.portfolio-research-bibtex { margin-top: 12px; }
+.portfolio-research-bibtex summary { display: inline-flex; min-height: 36px; align-items: center; font-size: 13px; font-weight: 700; cursor: pointer; }
+.portfolio-research-bibtex pre { margin: 8px 0 0; padding: 16px 18px; overflow-x: auto; font: 13px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; color: #fff4dc; background: #101c37; border-radius: 2px; }
+.portfolio-research-log > ol { margin: 26px 0 0; padding: 22px 24px; list-style: none; color: #fff4dc; background: #101c37; border-radius: 2px; box-shadow: 6px 6px 0 var(--cobalt); }
+.portfolio-research-log li { display: grid; grid-template-columns: 96px 1fr; gap: 18px; padding: 8px 0; font-size: 15px; line-height: 1.6; }
+.portfolio-research-log li + li { border-top: 1px dashed #a8c2eb40; }
+.portfolio-research-log time { font: 600 14px/1.7 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--leaf); }
+.portfolio-research-log li p::before { content: "OK  "; font-family: var(--terminal-display), monospace; color: #a8c2eb; }
+.portfolio-research-more a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 20px; font-weight: 700; color: var(--cobalt); }
+@media (max-width: 900px) {
+  .portfolio-research { padding: 30px 6% 60px; }
+  .portfolio-research-interests > ol { grid-template-columns: 1fr; }
+  .portfolio-research-list > li { grid-template-columns: 1fr; gap: 12px; }
+  .portfolio-research-log li { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* 404 and empty states use the same square press buttons; the 404 headline gets the pixel face. */
+.portfolio-shell :is(.portfolio-empty button, .portfolio-empty > a) { gap: 10px; border-radius: 2px; box-shadow: 3px 3px 0 var(--ink); }
+.portfolio-shell .portfolio-empty > a + a { color: var(--ink); background: var(--press-sheet); border: 1px solid var(--ink); }
+.portfolio-shell .portfolio-not-found h1 { font-family: var(--terminal-display), monospace; font-weight: 700; letter-spacing: -.01em; color: var(--cobalt); }
+
+/* Case-study status chip matches the square press language. */
+.portfolio-shell .portfolio-status { border-radius: 2px; }
+
+/* ---------- Toolkit as a retro inventory: one slot style, filled = used in the chosen project. ---------- */
+.portfolio-home .garden-workflow-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 30px; }
+.portfolio-home .garden-workflow-choices { gap: 8px; }
+.portfolio-home .garden-workflow-choices button { min-height: 42px; padding: 0 14px; font-size: 14px; font-weight: 700; color: var(--ink); background: transparent; border: 1px solid var(--ink); border-radius: 2px; cursor: pointer; }
+.portfolio-home .garden-workflow-choices button[aria-pressed="true"] { color: #fff4dc; background: var(--ink); box-shadow: 3px 3px 0 var(--leaf); }
+.portfolio-home .garden-workflow-choices button:hover:not([aria-pressed="true"]) { background: var(--press-sheet); }
+.portfolio-home .garden-toolkit-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; font-size: 14px; color: #435578; }
+.portfolio-home .garden-toolkit-legend > span { display: inline-flex; align-items: center; gap: 8px; }
+.portfolio-home .garden-toolkit-legend > span:first-child { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.portfolio-home .garden-tool-slot { flex: none; width: 14px; height: 14px; border: 2px solid #15234466; border-radius: 1px; background: transparent; }
+.portfolio-home :is(.garden-tool-label[data-highlighted="true"] .garden-tool-slot, .garden-tool-slot[data-filled="true"]) { border-color: var(--ink); background: var(--leaf); box-shadow: 2px 2px 0 var(--ink); }
+.portfolio-home .garden-tool-label[data-highlighted="true"] .garden-tool-slot { animation: garden-tool-equip 260ms steps(3, end); }
+@keyframes garden-tool-equip { from { transform: scale(.4); } to { transform: scale(1); } }
+.portfolio-site[data-motion-paused="true"] .portfolio-home .garden-tool-slot { animation: none; }
+@media (prefers-reduced-motion: reduce) { .portfolio-home .garden-tool-slot { animation: none; } }
+
+.portfolio-home .garden-tool-stages { gap: 16px; margin-top: 26px; }
+.portfolio-home .garden-tool-stages > li { padding: 18px 16px 12px; background: var(--press-sheet); border: 1px solid var(--press-rule); border-radius: 2px; }
+.portfolio-home .garden-tool-stage-head { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 12px; border-bottom: 1px dashed var(--press-rule); }
+.portfolio-home .garden-tool-stage-head > span { flex: none; padding: 4px 6px 3px; font: 700 13px/1 ui-monospace, "Cascadia Code", Consolas, monospace; color: #fff4dc; background: #101c37; }
+.portfolio-home .garden-tool-stages h3 { font-size: 18px; font-weight: 800; letter-spacing: -.02em; text-align: left; }
+.portfolio-home .garden-tool-stages .garden-tool-stage-head p { margin-top: 2px; font-size: 13px; text-align: left; color: #435578; }
+.portfolio-home .garden-tool-stages > li > ul { padding-top: 6px; }
+.portfolio-home .garden-tool-label { gap: 10px; min-height: 38px; padding: 6px 4px; font-size: 15px; color: #435578; background: transparent; border-radius: 0; }
+.portfolio-home .garden-tool-label[data-highlighted="true"] { color: var(--ink); font-weight: 750; background: transparent; }
+
+.portfolio-home .garden-workflow-proof { margin-top: 22px; color: #fff4dc; background: #101c37; border-radius: 2px; box-shadow: 6px 6px 0 var(--cobalt); }
+.portfolio-home .garden-workflow-proof h3 { font-weight: 800; }
+.portfolio-home .garden-workflow-proof h3 > span { font-weight: 500; color: #a8c2eb; }
+.portfolio-home .garden-workflow-proof ol { counter-reset: step; }
+.portfolio-home .garden-workflow-proof li { counter-increment: step; padding-right: 22px; }
+.portfolio-home .garden-workflow-proof li::before { content: counter(step, decimal-leading-zero) / ""; display: block; margin-bottom: 4px; font: 700 12px/1 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--leaf); }
+.portfolio-home .garden-workflow-proof li:not(:last-child)::after { content: ">"; width: auto; height: auto; border: 0; transform: none; top: 50%; right: 4px; font: 700 18px/1 var(--terminal-display), monospace; color: var(--leaf); }
+.portfolio-home .garden-workflow-proof a { color: var(--leaf); }
+
+.portfolio-home .garden-lab-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+.portfolio-home .garden-lab-tools h3 { font-size: 15px; font-weight: 800; }
+.portfolio-home .garden-lab-tools ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.portfolio-home .garden-lab-tools li { padding: 6px 10px; font-size: 14px; font-weight: 650; border: 1px solid var(--ink); border-radius: 2px; }
+@media (max-width: 900px) {
+  .portfolio-home .garden-tool-stages { gap: 12px; }
+  .portfolio-home .garden-tool-stages > li { padding: 14px 12px 8px; }
+  .portfolio-home .garden-workflow-proof li::before { display: inline; margin-right: 8px; }
+  .portfolio-home .garden-workflow-proof ol { list-style: none; padding-left: 0; }
+}
+@media (max-width: 520px) {
+  .portfolio-home .garden-tool-stages > li { padding: 12px 10px 6px; }
+  .portfolio-home .garden-tool-stage-head { gap: 8px; }
+  .portfolio-home .garden-tool-stage-head p { display: none; }
+  .portfolio-home .garden-tool-stages h3 { font-size: 15px; }
+  .portfolio-home .garden-tool-label { gap: 8px; min-height: 32px; padding: 4px 0; font-size: 13px; }
+  .portfolio-home .garden-tool-slot { width: 12px; height: 12px; }
+}
+.portfolio-home[data-terminal="true"] .garden-hero-paper > span { display: inline; }
+.portfolio-home[data-terminal="true"] .garden-hero-paper .garden-arrow { display: inline-block; margin-left: 6px; vertical-align: -3px; }
+
+/* ---------- Night trail footer: the hero forest at night, the duck runs in with scroll and rests by a fire. ---------- */
+.portfolio-home[data-terminal="true"] .garden-outro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 760px;
+  padding-bottom: 300px;
+  color: #fff4dc;
+  background: linear-gradient(#0b1430, #101c37 60%, #13254a);
+}
+.portfolio-home[data-terminal="true"] .garden-outro > :not(.night-trail) { position: relative; z-index: 2; }
+.portfolio-home[data-terminal="true"] .garden-outro > p { color: #a8c2eb; }
+.portfolio-home[data-terminal="true"] .garden-outro > a { color: #fff4dc; }
+.portfolio-home[data-terminal="true"] .garden-outro > a:hover { color: var(--leaf); }
+.portfolio-home[data-terminal="true"] .garden-outro .portfolio-email > a { color: var(--leaf); }
+.portfolio-home[data-terminal="true"] .garden-outro .portfolio-email [role="status"] { color: #a8c2eb; }
+.portfolio-home[data-terminal="true"] .garden-outro .portfolio-email button { border-radius: 2px; box-shadow: 3px 3px 0 var(--leaf); }
+.portfolio-home[data-terminal="true"] .garden-outro .garden-socials a { color: #fff4dc; }
+.portfolio-home[data-terminal="true"] .garden-outro .garden-socials a:hover { color: var(--leaf); }
+.portfolio-home[data-terminal="true"] :is(.garden-sitemap, .garden-footer) { color: #a8c2eb; background: #0b1428; }
+.portfolio-home[data-terminal="true"] :is(.garden-sitemap, .garden-footer) a:hover { color: var(--leaf); }
+.portfolio-home[data-terminal="true"] .garden-footer p { color: #fff4dc; }
+.portfolio-home[data-terminal="true"] .garden-playground-link { color: var(--leaf); }
+
+.night-trail { position: absolute; inset: 0; z-index: 0; pointer-events: none; --trail: 0; }
+.night-trail svg { position: absolute; left: 0; width: 100%; }
+.night-trail-sky { top: 0; height: 52%; }
+.night-star { fill: #fff4dc; }
+.night-star-1 { animation: night-twinkle 2.4s steps(2, end) infinite; }
+.night-star-2 { animation: night-twinkle 3.6s steps(2, end) -1.2s infinite; }
+@keyframes night-twinkle { 50% { opacity: .2; } }
+.night-moon { fill: #fff4dc; }
+.night-trail-layer { bottom: 72px; height: 300px; }
+.night-trail-back { fill: #1c3263; transform: translateX(calc((var(--trail) - .5) * -40px)); }
+.night-trail-front { bottom: 60px; fill: #0f2048; transform: translateX(calc((var(--trail) - .5) * -110px)); }
+.night-trail-flies { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.night-trail-ground {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 74px;
+  background:
+    linear-gradient(to right, #2c5a2b 0 6px, transparent 6px 12px) 0 0 / 12px 6px repeat-x,
+    linear-gradient(#3f7a33 0 6px, #24402a 6px 12px, #0b1428 12px);
+}
+.night-campfire { position: absolute; right: 12%; bottom: 56px; width: 36px; height: 42px; }
+.night-campfire::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 9px; background: linear-gradient(to right, #6b3b1f 0 45%, transparent 45% 55%, #7d4523 55%); box-shadow: 0 0 40px 18px #f4a2382e; }
+.night-campfire i { position: absolute; bottom: 9px; width: 12px; background: #f4a238; animation: night-flame .5s steps(2, end) infinite; }
+.night-campfire i:nth-child(1) { left: 3px; height: 18px; animation-delay: -.2s; }
+.night-campfire i:nth-child(2) { left: 12px; height: 30px; background: #ffd35a; }
+.night-campfire i:nth-child(3) { left: 21px; height: 21px; animation-delay: -.35s; background: #e8642c; }
+@keyframes night-flame { 50% { transform: translateY(-3px) scaleY(.82); } }
+.night-duck { position: absolute; bottom: 52px; left: 0; width: 78px; height: 78px; animation: night-jog 16s linear infinite; }
+@keyframes night-jog { from { transform: translateX(-90px); } to { transform: translateX(calc(100vw + 20px)); } }
+.night-duck[data-state="rest"] { left: auto; right: calc(12% + 46px); animation: none; transform: none; }
+.night-duck[data-state="run"] .portfolio-duck-sprite { animation: portfolio-duck-run 550ms steps(1, end) infinite; }
+.night-duck[data-state="rest"] .portfolio-duck-sprite {
+  background-image: url('/images/personal/running-duck-rest-v1.webp');
+  background-size: 100% 100%; background-position: center; clip-path: none;
+  transform-origin: 50% 91%; animation: portfolio-duck-breathe 1.4s cubic-bezier(.45,0,.55,1) infinite;
+}
+.portfolio-site[data-motion-paused="true"] .night-trail :is(.night-star, .night-campfire i, .night-campfire s, .portfolio-duck-sprite, .night-shooting-star, .night-owl i, .night-laptop i) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .night-trail :is(.night-star, .night-campfire i, .night-campfire s, .portfolio-duck-sprite, .night-shooting-star, .night-owl i, .night-laptop i) { animation: none; } }
+@media (max-width: 900px) {
+  .portfolio-home[data-terminal="true"] .garden-outro { min-height: 0; padding-bottom: 240px; }
+  .night-trail-layer { height: 220px; }
+  .night-duck { width: 60px; height: 60px; animation-duration: 9s; }
+  .night-stump, .night-owl { display: none; }
+}
+
+/* Pixel dissolve cover added by PortfolioReveal while a figure scrolls in. */
+.portfolio-pixel-cover { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+
+/* Night trail props: smoke, tent, owl, shooting star and a laptop left running on a stump. */
+.night-campfire s { position: absolute; left: 15px; bottom: 44px; width: 6px; height: 6px; background: #a8c2eb66; animation: night-smoke 2.4s steps(8, end) infinite; }
+.night-campfire s:nth-of-type(2) { animation-delay: -.8s; left: 12px; }
+.night-campfire s:nth-of-type(3) { animation-delay: -1.6s; left: 18px; }
+@keyframes night-smoke { from { transform: translate(0, 0); opacity: .9; } 50% { transform: translate(6px, -36px); } to { transform: translate(-6px, -72px); opacity: 0; } }
+.night-tent { position: absolute; right: 3%; bottom: 56px; width: 96px; height: 66px; background: #d7ed91; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.night-tent::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 26px; height: 36px; translate: -50% 0; background: #101c37; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.night-flowers { position: absolute; left: 34%; bottom: 62px; width: 6px; height: 6px; background: #f4a2c8; box-shadow: 18px -6px #fff4dc, 42px 0 #f4a2c8, 210px -6px #fff4dc, 236px 0 #f4a2c8, 480px -6px #fff4dc, -260px 0 #fff4dc, -238px -6px #f4a2c8; }
+.night-stump { position: absolute; left: 16%; bottom: 56px; width: 54px; height: 22px; background: #6b3b1f; box-shadow: inset 0 6px #8a5230; }
+.night-laptop { position: absolute; left: 6px; bottom: 22px; width: 42px; height: 28px; padding: 4px; background: #101c37; border: 3px solid #a8c2eb; box-shadow: 0 0 22px 4px #a8c2eb40; }
+.night-laptop b { display: block; font: 700 7px/1 ui-monospace, monospace; color: var(--leaf); }
+.night-laptop i { display: block; width: 5px; height: 5px; margin-top: 4px; background: var(--leaf); animation: night-twinkle 1s steps(2, end) infinite; }
+.night-owl { position: absolute; left: 62%; bottom: 210px; width: 24px; height: 27px; background: linear-gradient(transparent 15px, #8a7aa8 15px 24px, transparent 24px) 6px 0 / 12px 100% no-repeat, #5b4a7d; box-shadow: -3px -6px 0 -3px #5b4a7d, 3px -6px 0 -3px #5b4a7d; clip-path: polygon(0 0, 25% 12%, 75% 12%, 100% 0, 100% 100%, 0 100%); z-index: 1; }
+.night-owl i { position: absolute; top: 7px; width: 6px; height: 6px; background: #ffd35a; animation: night-blink 5s steps(1, end) infinite; }
+.night-owl i:first-child { left: 3px; } .night-owl i:last-child { right: 3px; }
+@keyframes night-blink { 0%, 92%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.15); } }
+.night-shooting-star { position: absolute; top: 12%; left: 30%; width: 90px; height: 3px; background: linear-gradient(to left, #fff4dc, transparent); opacity: 0; transform: rotate(-18deg); animation: night-shoot 9s ease-out 2s infinite; }
+@keyframes night-shoot { 0%, 88% { opacity: 0; translate: 0 0; } 90% { opacity: 1; } 100% { opacity: 0; translate: 260px 80px; } }
+
+/* ---------- Hero stage (after MotionSites "Laptop Portfolio"): giant wordmark behind the desk,
+   a hanging researcher card, and a scroll push into the CRT. ---------- */
+.portfolio-home[data-terminal="true"] .garden-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: min(880px, calc(100svh - 80px));
+  padding-bottom: clamp(90px, 11vw, 170px);
+  background:
+    radial-gradient(60% 55% at 72% 46%, #2448a833, transparent 70%),
+    var(--press-stripes) left bottom / 100% 9px no-repeat,
+    var(--terminal-night);
+}
+.portfolio-home[data-terminal="true"] .garden-intro { position: relative; z-index: 3; }
+.portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] {
+  z-index: 2;
+  width: min(100%, 86svh);
+  max-width: 920px;
+  transform-origin: 63% 40%;
+  transform: scale(calc(1 + var(--garden-scroll) * .55)) translateY(calc(var(--garden-scroll) * 40px));
+}
+.hero-wordmark {
+  position: absolute;
+  left: 2.5%;
+  right: 2.5%;
+  bottom: 6px;
+  z-index: 1;
+  width: 95%;
+  height: auto;
+  pointer-events: none;
+  transform: translateY(calc(var(--garden-scroll) * 60px));
+}
+.hero-wordmark text { font: 700 200px/1 var(--terminal-display), monospace; fill: url(#hero-wordmark-fill); letter-spacing: -4px; }
+.hero-sticker {
+  position: absolute;
+  z-index: 4;
+  left: 5%;
+  bottom: clamp(70px, 8.5vw, 132px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 12px 7px;
+  font: 700 15px/1 var(--terminal-display), monospace;
+  color: var(--ink);
+  background: var(--leaf);
+  box-shadow: 3px 3px 0 var(--cobalt);
+  transform: rotate(-6deg);
+}
+.hero-badge {
+  position: absolute;
+  z-index: 4;
+  top: -10px;
+  right: clamp(18px, 4vw, 70px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 168px;
+  color: var(--ink);
+  transform-origin: 50% 0;
+  transform: rotate(var(--swing, 0deg));
+}
+.hero-badge-strap { width: 16px; height: 96px; background: repeating-linear-gradient(to bottom, var(--cobalt) 0 8px, #315cce 8px 16px); }
+.hero-badge-clip { width: 26px; height: 14px; margin-top: -2px; background: #c9d3e6; box-shadow: inset 0 -4px #8d9bb8; }
+.hero-badge-card {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  margin-top: -2px;
+  padding: 12px 12px 14px;
+  background: var(--press-sheet);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  box-shadow: 5px 5px 0 var(--leaf);
+  transition: box-shadow 160ms ease, translate 160ms ease;
+}
+.hero-badge:hover .hero-badge-card, .hero-badge:focus-visible .hero-badge-card { translate: -2px -2px; box-shadow: 7px 7px 0 var(--leaf); }
+.hero-badge:focus-visible { outline: none; }
+.hero-badge:focus-visible .hero-badge-card { outline: 3px solid var(--leaf); outline-offset: 3px; }
+.hero-badge-top { display: flex; justify-content: space-between; align-items: start; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.hero-badge-top b { font: 700 14px/1 var(--terminal-display), monospace; letter-spacing: .04em; }
+.hero-badge-top span { font: 700 10px/1 ui-monospace, Consolas, monospace; }
+.hero-badge-photo { position: relative; width: 72px; height: 84px; margin: 4px auto 2px; overflow: hidden; border: 2px solid var(--ink); background: #dfe4e1; }
+.hero-badge-photo img { object-fit: cover; }
+.hero-badge-name { font-size: 12px; font-weight: 800; text-align: center; letter-spacing: -.01em; }
+.hero-badge-row { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0 2px; font-size: 9.5px; border-bottom: 1.5px dotted #15234499; }
+.hero-badge-row > span { font-weight: 600; color: #435578; }
+.hero-badge-row b { font-weight: 800; font-variant-numeric: tabular-nums; }
+@media (max-width: 1100px) { .hero-badge { width: 140px; } .hero-badge-strap { height: 70px; } }
+@media (max-width: 900px) {
+  .hero-badge, .hero-sticker { display: none; }
+  .portfolio-home[data-terminal="true"] .garden-hero { min-height: 0; padding-bottom: 70px; }
+  .hero-wordmark { bottom: 12px; }
+  .portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] { width: 100%; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-badge, .hero-wordmark, .portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] { transform: none; } }
+.portfolio-home[data-terminal="true"] .garden-hero .hero-badge-card,
+.portfolio-home[data-terminal="true"] .garden-hero .hero-badge-card :is(b, span) { color: var(--ink); }
+.portfolio-home[data-terminal="true"] .garden-hero .hero-badge-row > span { color: #435578; }
+/* Keep the hanging card clear of the CRT: the desk column stops before the card's lane. */
+@media (min-width: 901px) { .portfolio-home[data-terminal="true"] .garden-hero { padding-right: clamp(170px, 15vw, 240px); } }
+@media (min-width: 901px) { .portfolio-home[data-terminal="true"] .garden-intro h1 { font-size: clamp(36px, 4.3vw, 76px); } }

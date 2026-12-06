@@ -790,7 +790,7 @@ export default function TechnicalPortfolio() {
             role="group"
             aria-label="Filter publications"
           >
-            {["All", "Published", "Accepted", "Under review"].map((item) => (
+            {["All", "Published", "Under review"].map((item) => (
               <button
                 key={item}
                 type="button"
@@ -816,9 +816,9 @@ export default function TechnicalPortfolio() {
                           : "r-badge"
                       }
                     >
-                      {paper.status === "Accepted" ? "Accepted for poster presentation, " + paper.venue : paper.status}
+                      {paper.status}
                     </span>
-                    {paper.status !== "Accepted" && <span>{paper.venue}</span>}
+                    <span>{paper.venue}</span>
                   </div>
                   <div className="r-paper-content">
                     <h3>{paper.title}</h3>
@@ -836,7 +836,7 @@ export default function TechnicalPortfolio() {
                         href={paper.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={paper.status === "Accepted" ? "AJCAI 2026 conference programme (#193)" : `Read ${paper.title}`}
+                        aria-label={`Read ${paper.title}`}
                       >
                         <Arrow />
                       </a>

@@ -1,6 +1,7 @@
 "use client";
 
 import BotanicalIllustration from "./BotanicalIllustration";
+import TerminalWorkspaceDrawing, { terminalWorkspaceDescription } from "./TerminalWorkspaceDrawing";
 import WorkspaceDrawing from "./WorkspaceDrawing";
 
 function workspaceRoute(t: number) {
@@ -11,6 +12,17 @@ function workspaceRoute(t: number) {
   };
 }
 
-export default function WorkspaceIllustration(props: Omit<Parameters<typeof BotanicalIllustration>[0], "Drawing" | "description" | "route">) {
+function terminalRoute(t: number) {
+  const x = 128 + t * 653;
+  return { x, y: 650 + Math.sin(t * Math.PI * 2) * 8 };
+}
+
+export type WorkspaceAnimationProps = Pick<Parameters<typeof BotanicalIllustration>[0], "paused" | "reduced" | "replay" | "progress" | "onReady">;
+
+export function TerminalWorkspaceIllustration(props: WorkspaceAnimationProps) {
+  return <BotanicalIllustration {...props} Drawing={TerminalWorkspaceDrawing} route={terminalRoute} duckClipId="terminal-duck-crop" description={terminalWorkspaceDescription} />;
+}
+
+export default function WorkspaceIllustration(props: WorkspaceAnimationProps) {
   return <BotanicalIllustration {...props} Drawing={WorkspaceDrawing} route={workspaceRoute} description="My workspace reimagined in a blue tropical forest: a laptop and monitor on one desk, mechanical keyboard, mouse and tumbler, with my doodle duck running along the foreground path." />;
 }

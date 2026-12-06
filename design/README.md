@@ -1,14 +1,15 @@
 # Design documentation
 
-The current site is the selected **forest workspace**, with cobalt illustrations,
-botanical layers and a running duck. The owner approved this version before the
-repository cleanup. Earlier proposals record the process; they are not the brief
-for another redesign.
+The homepage uses **Forest Terminal**, a pixel-art tropical workspace and running
+duck. Publications, case studies and writing use **Forest Press**, with warm paper,
+cobalt headings and print-inspired rules. The original workspace is available at
+`/?scene=workspace-classic`.
 
 ## Current implementation
 
 | Topic | Notes |
 | --- | --- |
+| Retro remake, scene routes and artwork credits | [Forest Terminal and Forest Press](forest-terminal-and-press.md) |
 | Workspace scene, private reference and object placement | [Workspace illustration](workspace-illustration.md) |
 | Preserved courtyard and shared animation runtime | [Botanical illustration](botanical-illustration.md) |
 | Floating navigation | [Navigation capsule](floating-navigation.md) |

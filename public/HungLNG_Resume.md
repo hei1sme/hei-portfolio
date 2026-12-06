@@ -16,13 +16,11 @@ GPA 8.62/10. Certificate of Merit: semesters 3, 4, 5 and 6.
 
 ## Publications & Manuscripts
 
-**Peer-reviewed conference publication**
+**Peer-reviewed conference publications**
 
 Gia-Hung Nguyen Le, Gia-Bao Pham Hoang, Tan-Phat Vo, Thu Le and Nhu Nguyen. “Proactive Air Quality Forecasting and Health Alert System for Melbourne.” AJCAI 2025, Springer LNAI. First and corresponding author. DOI: 10.1007/978-981-95-4969-6_34.
 
-**Accepted conference poster**
-
-Thu Le, Gia-Hung Nguyen Le, Hoang Pham Gia Bao and Huynh Quoc Viet. “Warning Before the Evening Peak: Health-Centred Air Quality Alerts in New Zealand and Australia.” Accepted for poster presentation, AJCAI 2026. Second author. [Programme (#193)](https://ajcai26.org/files/AJCAI-2026-Programme.pdf?v=3).
+Thu Le, Gia-Hung Nguyen Le, Gia-Bao Pham Hoang and Quoc Viet Huynh. “Warning Before the Evening Peak: Health-Centred Air Quality Alerts in New Zealand and Australia.” AJCAI 2026 proceedings, Springer, pp. 899–911. Second author. [DOI: 10.1007/978-981-92-8964-6_70](https://doi.org/10.1007/978-981-92-8964-6_70).
 
 **Manuscripts under review**
 

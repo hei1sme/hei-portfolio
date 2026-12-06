@@ -25,6 +25,6 @@ export default function ProjectClientPage({ children, frontmatter, record }: { c
       <section><h2>Tools & methods</h2><ul className="portfolio-tag-list">{(frontmatter.technologies || []).map(tech => <li key={tech}>{tech}</li>)}</ul></section>
       {(!record?.source && frontmatter.repoUrl) || frontmatter.liveUrl ? <section><h2>Explore the work</h2>{!record?.source && frontmatter.repoUrl ? <a href={frontmatter.repoUrl} target="_blank" rel="noreferrer">Research repository <Icon name="external" /></a> : null}{frontmatter.liveUrl ? <a href={frontmatter.liveUrl} target="_blank" rel="noreferrer">Project demo <Icon name="external" /></a> : null}</section> : null}
     </aside></div>
-    <nav className="portfolio-next-project" aria-label="Continue exploring"><Link href={overview}><Icon name="left" /> All work</Link><Link href={next.href || "/#garden-work"}>Next: {next.name} <Icon name="external" /></Link></nav>
+    <nav className="portfolio-next-project" aria-label="Continue exploring"><Link href={overview}><Icon name="left" /> All work</Link><Link href={next.href || "/#garden-work"}>Next: {next.name} <Icon name="right" /></Link></nav>
   </article>;
 }

@@ -12,7 +12,25 @@ export const publicationRecords = [
     authors:
       "Gia-Hung Nguyen Le, Gia-Bao Pham Hoang, Tan-Phat Vo, Thu Le, Nhu Nguyen",
     href: "https://doi.org/10.1007/978-981-95-4969-6_34",
+    caseStudy: "/projects/smokenet-air-quality",
+    source: "https://github.com/SpeedyLabX/melbourne-air-quality-forecast",
+    // BibTeX from doi.org content negotiation (Crossref), fetched 2026-12-06.
+    bibtex: `@inbook{le2025proactive,
+  title     = {Proactive Air Quality Forecasting and Health Alert System for Melbourne},
+  author    = {Le, Gia-Hung Nguyen and Hoang, Gia-Bao Pham and Vo, Tan-Phat and Le, Thu and Nguyen, Nhu},
+  booktitle = {AI 2025: Advances in Artificial Intelligence},
+  publisher = {Springer Nature Singapore},
+  year      = {2025},
+  pages     = {444--457},
+  doi       = {10.1007/978-981-95-4969-6_34},
+  isbn      = {9789819549696}
+}`,
     note: "Transformer-based PM₂.₅ forecasting with interpretable health alerts.",
+    headline: "48 hours of history. A forecast for the next day.",
+    summary: "Melbourne PM₂.₅ modelling, chronological evaluation and explanations of individual predictions.",
+    contribution: "I designed the model and chronological evaluation pipeline, then used attribution and counterfactual analysis to inspect its forecasts.",
+    methods: "PyTorch · Seasonal embeddings · SHAP · Integrated Gradients · DiCE",
+    figure: { src: "/images/project/SmokeNet_architecture.jpeg", width: 4000, height: 1896, alt: "SmokeNet architecture: environmental data, preprocessing, transformer forecast and interpretable health alerts", label: "Inspect the architecture", name: "SmokeNet", caption: "From environmental observations to interpretable air-quality alerts." },
   },
   {
     id: "bloom",
@@ -41,14 +59,33 @@ export const publicationRecords = [
   {
     id: "evening",
     year: 2026,
-    status: "Accepted",
-    venue: "AJCAI 2026",
+    status: "Published",
+    venue: "AJCAI 2026 · Springer",
     title:
       "Warning Before the Evening Peak: Health-Centred Air Quality Alerts in New Zealand and Australia",
     role: "Second author",
-    authors: "Thu Le, Gia-Hung Nguyen Le, Hoang Pham Gia Bao, Huynh Quoc Viet",
-    href: "https://ajcai26.org/files/AJCAI-2026-Programme.pdf?v=3",
-    note: "The study uses air-quality forecasts to inform health alerts in New Zealand and Australia.",
+    authors: "Thu Le, Gia-Hung Nguyen Le, Gia-Bao Pham Hoang, Quoc Viet Huynh",
+    href: "https://doi.org/10.1007/978-981-92-8964-6_70",
+    bibtex: `@inbook{le2026warning,
+  title     = {Warning Before the Evening Peak: Health-Centred Air Quality Alerts in New Zealand and Australia},
+  author    = {Le, Thu and Le, Gia-Hung Nguyen and Hoang, Gia-Bao Pham and Huynh, Quoc Viet},
+  booktitle = {AI 2026: Advances in Artificial Intelligence},
+  publisher = {Springer Nature Singapore},
+  year      = {2026},
+  pages     = {899--911},
+  doi       = {10.1007/978-981-92-8964-6_70},
+  isbn      = {9789819289646}
+}`,
+    note: "Scores PM₂.₅ warnings by the exposure they cover. About half of above-guideline exposure falls on days a daily-mean trigger never flags.",
+    // Facts from the camera-ready v2 abstract and §1 (SpeedyLabX/warning-before-the-evening-peak, sources/).
+    // The one-day MAE is left out: the text says 3.19 and the benchmark figure 3.18 (poster/errata-camera-ready-v2.md).
+    headline: "Half the harmful exposure falls on days a daily alert never flags.",
+    summary: "Ten years of hourly data at eight Canterbury stations and four years across Melbourne. Scored by exposure covered, 56% and 50% of above-guideline exposure fell on days whose daily mean never reached the trigger.",
+    methods: "Five estimators · Isotonic calibration · Four attribution methods · Exposure & day coverage",
+    caseStudy: "/projects/evening-peak-air-quality-alerts",
+    // Owner-provided repository; it returned 404 on 2026-12-06 and goes live when made public.
+    source: "https://github.com/SpeedyLabX/warning-before-the-evening-peak",
+    figure: { src: "/images/project/evening-peak-pipeline.webp", width: 2382, height: 916, alt: "Warning pipeline from the paper: monitors, reanalysis, forecasts and network data feed a daily panel; five estimators, calibration and attribution issue or hold a warning and its reasons, scored by exposure, days and fidelity", label: "Inspect the pipeline", name: "Evening peak", caption: "From four data streams to a warning scored by the exposure it covers." },
   },
   {
     id: "anomaly",
@@ -186,6 +223,31 @@ export const projectRecords = [
     source: "",
   },
 ];
+
+// Case page for the AJCAI 2026 paper. Kept out of projectRecords so the homepage's four project summaries stay as they are.
+export const eveningPeakCase = {
+  id: "evening",
+  name: "Evening peak",
+  category: "Research",
+  status: "Published · AJCAI 2026",
+  role: "Second author",
+  question: "How much of the exposure people breathe does an air-quality warning actually cover?",
+  description: "PM₂.₅ warnings for New Zealand and Australia, scored by the exposure they cover rather than by forecast error.",
+  image: "/images/project/evening-peak-pipeline.webp",
+  visualCaption: "Warning pipeline from the paper (Fig. 2) · Open to inspect",
+  stack: ["Gradient boosting", "Sequence models", "Isotonic calibration", "Tree SHAP"],
+  metrics: [
+    { value: "52.4%", label: "Exposure on days no daily alert flags" },
+    { value: "+14.9 pts", label: "Coverage from weather forecasts, 3 days ahead" },
+    { value: "65%", label: "Gain carried by the forecast stream" },
+  ],
+  contributions: [] as string[],
+  evaluation: "Training to 2022, tuning and calibration on 2023, reporting from 2024 onward.",
+  limitation: "One held-out period; exposure is measured at the monitor, not for a person.",
+  href: "/projects/evening-peak-air-quality-alerts",
+  paper: "https://doi.org/10.1007/978-981-92-8964-6_70",
+  source: "https://github.com/SpeedyLabX/warning-before-the-evening-peak",
+};
 
 export type ResearchProject = (typeof projectRecords)[number] & { visualCaption?: string; visualLabel?: string; demo?: string };
 export const skillGroups = [

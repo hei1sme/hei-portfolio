@@ -52,3 +52,7 @@ See [CV design and print notes](../design/cv-digital-and-print.md) and
 belong in ignored `docs/career/`, separate from these base documents.
 
 November 2026 update: AgroTwin adds NASA Space Apps participation and the owner-confirmed NeuraX team-lead role. All four editions retain 11pt type, 18mm margins and the 2-page research / 1-page AI/ML limits. The AI/ML publication note is now in the header to avoid repeating it below the projects. See `../design/agrotwin-update.md`.
+
+December 2026 update: *Warning Before the Evening Peak* is listed as a published
+AJCAI 2026 proceedings paper, with second-author credit and a linked
+[DOI](https://doi.org/10.1007/978-981-92-8964-6_70) in both CV variants.

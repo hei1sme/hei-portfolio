@@ -1,0 +1,59 @@
+---
+title: "Warning Before the Evening Peak"
+date: "2026-12-06"
+summary: "PM2.5 warnings for New Zealand and Australia, scored by the exposure they cover rather than by forecast error. Published at AJCAI 2026."
+image: "/images/project/evening-peak-pipeline.webp"
+tags: ['Public Health', 'Air Quality Forecasting', 'Warning Verification']
+technologies: ['Gradient boosting', 'LSTM', 'PatchTST', 'iTransformer', 'DLinear', 'Isotonic calibration', 'Tree SHAP', 'Exact Shapley']
+---
+
+## Overview
+
+Air-quality models are usually judged by how closely they track a measured concentration series. A warning service exists for a different reason: so that people breathe less polluted air. This paper scores PM2.5 warnings by the **exposure they cover** and by **when in the day it arrives**.
+
+Timing matters. In winter, Rangiora in Canterbury falls to 6.3 µg/m³ in the early afternoon and reaches 33.9 by nine in the evening. A daily mean published the next morning describes air that has already been breathed.
+
+## Publication
+
+Published in **AI 2026: Advances in Artificial Intelligence (AJCAI 2026), Springer**, pp. 899–911. Authors: Thu Le, **Gia-Hung Nguyen Le** (second author), Gia-Bao Pham Hoang and Quoc Viet Huynh, FPT University. [Read the published chapter](https://doi.org/10.1007/978-981-92-8964-6_70).
+
+## Data
+
+- **Environment Canterbury:** hourly PM2.5, PM10, wind and air temperature at two heights, 8 stations, 2016–2026.
+- **Melbourne network:** hourly records from 23 sites, 2020–2025.
+- **Breadth panels:** the Land Air Water Aotearoa daily archive (73 sites) and the Tasmanian network (30 sites).
+- **Weather:** reanalysis, which reconstructs the atmosphere after the fact, and archived operational forecasts, which a service would have received in advance.
+
+All records are published by their operating agencies under open licences.
+
+## Method
+
+- **Exposure, not exceedance counts.** Exposure on a day is the concentration above the health guideline, summed over the hours it occurred. A day is an exceedance when its daily mean passes the national trigger of 25 µg/m³.
+- **Three denominators kept apart.** Day recall, exposure covered within exceedance days, and exposure covered across the whole record. Separating them shows whether a change comes from exposure weighting or from what is being divided by.
+- **Time-ordered protocol.** Training data run to the end of 2022. 2023 is used for tuning, isotonic calibration and choosing the warning threshold. 2024 onward is read once for reporting.
+- **Models held fixed, information varied.** Gradient-boosted trees on a daily panel are compared with four sequence models (DLinear, LSTM, PatchTST, iTransformer), persistence and climatology.
+- **Checked explanations.** Each warning comes with a reason. Split gain, permutation importance, tree Shapley values and leave-one-out ablation are scored by progressive deletion and insertion.
+
+## Results
+
+- **About half the exposure is out of reach.** At the national trigger, 52.4% of exposure above the health guideline falls on days whose daily mean never reaches it. Across the full records the share is **56.4%** over 25,345 Canterbury station-days and **50.2%** over 33,603 Melbourne station-days. A perfect forecaster of the daily label would still miss it.
+- **The ceiling belongs to the definition.** The share moves with the trigger, from 36.3% at 20 µg/m³ to 64.9% at 30. Two networks with different sources, climates and episode counts land within six points of each other.
+- **Information beats architecture.** Adding the archived weather forecast for the target day raised matched exposure coverage by **0.7, 7.1 and 14.9 points** at one, two and three days ahead. At three days the alert rate rose from 6.5% to 8.7%.
+- **A data connection outranks another instrument.** An exact Shapley split over four input streams credits the numerical forecast with **65%** of the total gain, against neighbouring stations, the two-height temperature gradient and surface weather.
+- **No leakage from the forecast.** Swapping the archived forecast for the measured values changed the result by only −0.3% to −0.7% at every lead.
+- **Not every explanation is faithful.** Tree Shapley values scored 0.201, split gain 0.179 and permutation importance 0.157. Leave-one-out ablation scored −0.021, close to a random ranking (−0.026).
+- **Episodic smoke is hard to warn about early.** In Melbourne, a warning built on pollution history alone catches 62.1% of exceedance days one day ahead but only 2.9% at three days. Canterbury holds 41.4% at three days.
+- **Accuracy.** One day ahead in New Zealand, the full configuration's error was 26% below persistence and 8% below the strongest sequence baseline.
+
+## What it means for a warning service
+
+- Report the exposure that warnings cover, not only how many bad days they catch.
+- Issue warnings the afternoon before, ahead of the evening peak.
+- Treat access to weather forecast data as a design decision.
+- Show only explanations whose faithfulness has been checked.
+
+## Limitations
+
+- The archived weather forecast starts in 2022, and Melbourne has no matched archive, so the two countries are compared within each method rather than in absolute terms.
+- Results rest on one held-out period. With the variation seen across seeds, differences smaller than about ten points are not resolved.
+- Exposure is measured at the monitor, not for a person. The study does not estimate avoided health outcomes.

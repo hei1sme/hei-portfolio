@@ -104,6 +104,13 @@ and brand kit.
   100svh under a transparent header (windows start below it). Ambient life: fireflies that
   scatter from the pointer, twinkling stars, an occasional shooting star and a CRT flicker,
   all stopped by pause and reduced motion. 901–1180px opens only `papers.exe`.
+- Review pass with Codex (scores 6/10 on mobile and polish): the wallpaper is now truly
+  bottom-anchored, so the trail duck stays on the ground under the painted desk (it had been
+  120px off on 16:9 screens). `cv.txt` says "open to research internships and AI/ML engineering
+  roles" instead of repeating the name, and sits 24px clear of `papers.exe`. The `duck.exe` duck
+  rests until hovered, so only one duck moves. Short (≤800px) and narrow desktops open only
+  `papers.exe`; phones drop `cv.txt`. Name is 24px; title bars and taskbar get bevels; the top fade
+  sits on the hero so the menu stays legible over the painted moon.
 - The night trail now closes every page: `PortfolioChrome` renders `NightTrail` in the shared
   footer, so research, writing, articles, case studies and the 404 page end in the same scene.
 - The previous vector workspace is at `/?scene=workspace-classic`. The courtyard

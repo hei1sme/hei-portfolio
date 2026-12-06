@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import DuckSprite from "../../components/portfolio/DuckSprite";
+import Icon from "../../components/portfolio/Icon";
 import { usePortfolioMotion } from "../../components/portfolio/PortfolioMotion";
 import { publicationRecords } from "../research/portfolioData";
 
@@ -26,8 +27,8 @@ export default function HeroDesktop() {
   const [clock, setClock] = useState("--:--");
   const drag = useRef<{ id: WindowId; x: number; y: number; start: [number, number]; bounds: DOMRect; box: DOMRect } | null>(null);
 
-  // Mid-width screens open only papers.exe (cv.txt repeats the headline and would cover the CRT).
-  useEffect(() => { if (matchMedia("(min-width: 901px) and (max-width: 1180px)").matches) setOpen({ papers: true, cv: false, duck: false }); }, []);
+  // Narrow or short desktops open only papers.exe so the windows don't crowd the desk and copy.
+  useEffect(() => { if (matchMedia("(min-width: 901px) and ((max-width: 1180px) or (max-height: 800px))").matches) setOpen({ papers: true, cv: false, duck: false }); }, []);
 
   useEffect(() => {
     const tick = () => setClock(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }));
@@ -141,9 +142,9 @@ export default function HeroDesktop() {
         <p><a href="#garden-publications">{reviewing} manuscripts under review</a></p>
       </>)}
       {frame("cv", <>
-        <p className="hero-cv-name">Le Nguyen Gia Hung</p>
-        <p>AI undergraduate researcher · FPT University</p>
+        <p className="hero-cv-name">Open to research internships and AI/ML engineering roles.</p>
         <dl><div><dt>field</dt><dd>XAI · computer vision</dd></div><div><dt>papers</dt><dd>{published.length} published · {reviewing} in review</dd></div></dl>
+        <p className="hero-cv-link"><a href="/HungLNG_Resume.pdf" target="_blank" rel="noreferrer">open cv.pdf <Icon name="external" size={14} /></a></p>
       </>)}
       {frame("duck", <button type="button" className="hero-duck-run" onClick={() => window.dispatchEvent(new Event("portfolio:playground"))}>
         <span className="hero-duck-sprite"><DuckSprite large /></span>

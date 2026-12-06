@@ -81,6 +81,17 @@ and brand kit.
   runtime moves the duck with the middle layer); the card is larger with 11px rows; the
   sticker is cut; phones show the card as a flat row above the wordmark. Hero profile links
   are 44px tall on touch screens.
+- Hero desktop (December 7, 2026), chosen by the owner from three Codex image concepts
+  (explain lens, retro OS, playable trail; mockups in ignored `output/hero-concepts/`) after a
+  review of Bruno Simon, Peter Oravec, Brittany Chiang and retro-OS portfolio templates. The
+  forest desk becomes a desktop: `HeroDesktop` renders `papers.exe` (published papers from
+  `publicationRecords` plus the under-review count), `cv.txt` and `duck.exe` (opens the
+  playground) as windows that drag on desktop widths (clamped above the taskbar), raise on
+  click and minimise to a taskbar; START opens the hei.sh palette, desktop icons link to
+  research, projects and the CV PDF, and a local clock sits at the right. Closing a window
+  from the keyboard moves focus to its taskbar button. 901–1180px starts with `duck.exe`
+  minimised; phones stack papers and cv.txt as fixed cards with no window controls. The
+  giant wordmark and swinging researcher card it replaces are removed.
 - The night trail now closes every page: `PortfolioChrome` renders `NightTrail` in the shared
   footer, so research, writing, articles, case studies and the 404 page end in the same scene.
 - The previous vector workspace is at `/?scene=workspace-classic`. The courtyard

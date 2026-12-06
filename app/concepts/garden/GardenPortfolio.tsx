@@ -11,7 +11,7 @@ import { CommandTrigger } from "../../components/portfolio/PortfolioCommand";
 import MotionStrip from "../../components/portfolio/MotionStrip";
 import DuckSprite from "../../components/portfolio/DuckSprite";
 import NightTrail from "./NightTrail";
-import HeroBadge from "./HeroBadge";
+import HeroDesktop from "./HeroDesktop";
 import { useDuckRhythm } from "../../components/portfolio/useDuckRhythm";
 import { usePortfolioMotion } from "../../components/portfolio/PortfolioMotion";
 import Image from "next/image";
@@ -225,13 +225,7 @@ export default function GardenPortfolio({ posts, background, publications, exper
               {!sceneReady && <TerminalWorkspacePoster />}
             </> : illustrated === true && workspace ? <WorkspaceIllustration paused={paused} reduced={reduced} replay={entranceReplay} progress={progress} onReady={onSceneReady} /> : illustrated === true ? <BotanicalIllustration paused={paused} reduced={reduced} replay={entranceReplay} progress={progress} onReady={onSceneReady} /> : leafStudy === null ? <div className="garden-scene-poster" role="status"><Image src="/images/personal/workspace-poster.svg" alt="" fill sizes="(max-width: 900px) 100vw, 57vw" priority /><span className="sr-only">Preparing the workspace illustration</span></div> : leafStudy ? <LeafStudyScene points={points} paused={paused} reduced={reduced} rotation={rotation} progress={progress} replay={entranceReplay} onReady={onSceneReady} onUnavailable={onSceneUnavailable} /> : <BotanicalScene points={points} paused={paused} reduced={reduced} rotation={rotation} progress={progress} replay={entranceReplay} onReady={onSceneReady} onUnavailable={onSceneUnavailable} />}
           </div>
-          {terminal ? <>
-            <svg className="hero-wordmark" viewBox="0 0 1400 210" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-              <defs><linearGradient id="hero-wordmark-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff4dc" stopOpacity=".95" /><stop offset=".55" stopColor="#a8c2eb" stopOpacity=".45" /><stop offset="1" stopColor="#a8c2eb" stopOpacity="0" /></linearGradient></defs>
-              <text x="8" y="190" textLength="1384" lengthAdjust="spacingAndGlyphs">GIA HUNG</text>
-            </svg>
-            <HeroBadge />
-          </> : null}
+          {terminal ? <HeroDesktop /> : null}
           {!terminal && <div className="garden-hero-bottom">
             <a href="#garden-publications" className="garden-scroll-link"><Icon name="down" /> Research, just below</a>
             {!photographic ? <p className="garden-scene-hint">{isIllustrated ? "Scroll to explore." : <><span className="portfolio-pointer-hint">Drag to turn. Scroll to explore.</span><span className="portfolio-touch-hint">More sculpture views in Explore.</span></>}</p> : null}

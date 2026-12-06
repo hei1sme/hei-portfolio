@@ -565,151 +565,169 @@
 .night-shooting-star { position: absolute; top: 12%; left: 30%; width: 90px; height: 3px; background: linear-gradient(to left, #fff4dc, transparent); opacity: 0; transform: rotate(-18deg); animation: night-shoot 9s ease-out 2s infinite; }
 @keyframes night-shoot { 0%, 88% { opacity: 0; translate: 0 0; } 90% { opacity: 1; } 100% { opacity: 0; translate: 260px 80px; } }
 
-/* ---------- Hero stage (after MotionSites "Laptop Portfolio"): giant wordmark behind the desk,
-   a hanging researcher card, and a scroll push into the CRT. ---------- */
+/* ---------- Hero desktop: the forest desk becomes a retro OS. Windows drag on desktop, raise on
+   click and minimise to a taskbar; START opens the hei.sh palette. ---------- */
 .portfolio-home[data-terminal="true"] .garden-hero {
   position: relative;
   overflow: hidden;
-  min-height: min(880px, calc(100svh - 80px));
-  padding-bottom: clamp(90px, 11vw, 170px);
+  isolation: isolate;
+  padding-bottom: 70px;
   background:
-    radial-gradient(60% 55% at 72% 46%, #2448a833, transparent 70%),
+    radial-gradient(1.5px 1.5px at 18% 22%, #fff4dccc 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 41% 9%, #fff4dc99 50%, transparent 52%),
+    radial-gradient(2px 2px at 63% 16%, #fff4dcaa 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 86% 30%, #fff4dc88 50%, transparent 52%),
+    radial-gradient(1.5px 1.5px at 7% 58%, #fff4dc77 50%, transparent 52%),
+    radial-gradient(55% 60% at 70% 55%, #2448a840, transparent 70%),
     var(--press-stripes) left bottom / 100% 9px no-repeat,
     var(--terminal-night);
 }
-.portfolio-home[data-terminal="true"] .garden-intro { position: relative; z-index: 3; }
-.portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] {
-  z-index: 2;
-  width: min(100%, 86svh);
-  max-width: 920px;
-  transform-origin: 63% 40%;
-  transform: scale(calc(1 + var(--garden-scroll) * .55)) translateY(calc(var(--garden-scroll) * 40px));
-}
-.hero-wordmark {
-  position: absolute;
-  left: 2.5%;
-  right: 2.5%;
-  bottom: 6px;
-  z-index: 1;
-  width: 95%;
-  height: auto;
-  pointer-events: none;
-  transform: translateY(calc(var(--garden-scroll) * 60px));
-}
-.hero-wordmark text { font: 700 200px/1 var(--terminal-display), monospace; fill: url(#hero-wordmark-fill); letter-spacing: -4px; }
-.hero-badge {
-  position: absolute;
-  z-index: 4;
-  top: -10px;
-  right: clamp(18px, 4vw, 70px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 168px;
-  color: var(--ink);
-  transform-origin: 50% 0;
-  transform: rotate(var(--swing, 0deg));
-}
-.hero-badge-strap { width: 16px; height: 96px; background: repeating-linear-gradient(to bottom, var(--cobalt) 0 8px, #315cce 8px 16px); }
-.hero-badge-clip { width: 26px; height: 14px; margin-top: -2px; background: #c9d3e6; box-shadow: inset 0 -4px #8d9bb8; }
-.hero-badge-card {
-  display: grid;
-  gap: 5px;
-  width: 100%;
-  margin-top: -2px;
-  padding: 12px 12px 14px;
-  background: var(--press-sheet);
-  border: 2px solid var(--ink);
-  border-radius: 2px;
-  box-shadow: 5px 5px 0 var(--leaf);
-  transition: box-shadow 160ms ease, translate 160ms ease;
-}
-.hero-badge:hover .hero-badge-card, .hero-badge:focus-visible .hero-badge-card { translate: -2px -2px; box-shadow: 7px 7px 0 var(--leaf); }
-.hero-badge:focus-visible { outline: none; }
-.hero-badge:focus-visible .hero-badge-card { outline: 3px solid var(--leaf); outline-offset: 3px; }
-.hero-badge-top { display: flex; justify-content: space-between; align-items: start; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
-.hero-badge-top b { font: 700 14px/1 var(--terminal-display), monospace; letter-spacing: .04em; }
-.hero-badge-top span { font: 700 10px/1 ui-monospace, Consolas, monospace; }
-.hero-badge-photo { position: relative; width: 72px; height: 84px; margin: 4px auto 2px; overflow: hidden; border: 2px solid var(--ink); background: #dfe4e1; }
-.hero-badge-photo img { object-fit: cover; }
-.hero-badge-name { font-size: 12px; font-weight: 800; text-align: center; letter-spacing: -.01em; }
-.hero-badge-row { display: flex; justify-content: space-between; gap: 6px; padding: 3px 0 2px; font-size: 9.5px; border-bottom: 1.5px dotted #15234499; }
-.hero-badge-row > span { font-weight: 600; color: #435578; }
-.hero-badge-row b { font-weight: 800; font-variant-numeric: tabular-nums; }
-@media (max-width: 1100px) { .hero-badge { width: 140px; } .hero-badge-strap { height: 70px; } }
-@media (max-width: 900px) {
-
-  .portfolio-home[data-terminal="true"] .garden-hero { min-height: 0; padding-bottom: 70px; }
-  .hero-wordmark { bottom: 12px; }
-  .portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] { width: 100%; transform: none; }
-}
-@media (prefers-reduced-motion: reduce) { .hero-badge, .hero-wordmark, .portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] { transform: none; } }
-.portfolio-home[data-terminal="true"] .garden-hero .hero-badge-card,
-.portfolio-home[data-terminal="true"] .garden-hero .hero-badge-card :is(b, span) { color: var(--ink); }
-.portfolio-home[data-terminal="true"] .garden-hero .hero-badge-row > span { color: #435578; }
-/* Keep the hanging card clear of the CRT: the desk column stops before the card's lane. */
-@media (min-width: 901px) { .portfolio-home[data-terminal="true"] .garden-hero { padding-right: clamp(170px, 15vw, 240px); } }
-@media (min-width: 901px) { .portfolio-home[data-terminal="true"] .garden-intro h1 { font-size: clamp(36px, 4.3vw, 76px); } }
-
-/* Hero stage, second pass: the desk stands on the name and the whole stage fits the first screen. */
 @media (min-width: 901px) {
-  .portfolio-home[data-terminal="true"] .garden-hero {
-    height: calc(100svh - 106px);
-    min-height: 600px;
-    max-height: 1000px;
-    padding-top: clamp(24px, 4svh, 60px);
-    padding-bottom: 4.6vw;
-    padding-right: clamp(200px, 15vw, 250px);
-  }
-  /* Keep the copy clear of the letters; the wordmark is about 14.25vw tall. */
-  .portfolio-home[data-terminal="true"] .garden-intro { align-self: center; padding-bottom: 9vw; }
+  .portfolio-home[data-terminal="true"] .garden-hero { height: calc(100svh - 106px); min-height: 640px; max-height: 980px; }
+  .portfolio-home[data-terminal="true"] .garden-intro { align-self: center; margin-top: -60px; }
   .portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] {
     align-self: end;
-    width: min(100%, calc(100svh - 106px - 4.6vw - 40px) * 900 / 730);
+    justify-self: center;
+    width: min(100%, clamp(420px, 40vw, 760px), calc((100svh - 106px - 120px) * 900 / 730));
+    margin-bottom: -2vw;
   }
 }
-.hero-badge { width: 196px; }
-.hero-badge-card { gap: 6px; padding: 13px 14px 15px; }
-.hero-badge-top { gap: 10px; }
-.hero-badge-top b { font-size: 13px; }
-.hero-badge-top span { flex: none; padding-top: 1px; }
-.hero-badge-photo { width: 84px; height: 98px; }
-.hero-badge-name { font-size: 14px; }
-.hero-badge-row { font-size: 11px; padding: 4px 0 3px; }
-@media (max-width: 1100px) { .hero-badge { width: 178px; } .hero-badge-strap { height: 64px; } }
-/* Phones: the card stays, flat and still, as a compact row above the name. */
-@media (max-width: 900px) {
-  .portfolio-home[data-terminal="true"] .garden-hero { padding-bottom: calc(14.25vw + 22px); }
-  .portfolio-home[data-terminal="true"] .garden-hero .hero-badge {
-    position: relative;
-    top: auto;
-    right: auto;
-    order: 5;
-    display: block;
-    width: 100%;
-    max-width: 380px;
-    margin: 18px auto 0;
-    transform: none;
-  }
-  .hero-badge-strap, .hero-badge-clip { display: none; }
-  .hero-badge-card { grid-template-columns: 74px 1fr; column-gap: 14px; row-gap: 2px; align-items: center; }
-  .hero-badge-top { grid-column: 1 / -1; margin-bottom: 6px; }
-  .hero-badge-photo { grid-row: 2 / span 5; width: 74px; height: 88px; margin: 0; }
-  .hero-badge-name { text-align: left; }
+.hero-windows { position: absolute; inset: 0 0 53px; z-index: 4; pointer-events: none; }
+.hero-win {
+  position: absolute;
+  width: 340px;
+  pointer-events: auto;
+  color: var(--ink);
+  background: var(--press-sheet);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--leaf);
 }
-/* The drawing's lower band is empty, so sink it until the desk legs and trail stand in the letters. */
-@media (min-width: 901px) {
-  .portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] { margin-bottom: -7vw; }
-  .portfolio-home[data-terminal="true"] .garden-hero-actions a { white-space: nowrap; }
+.hero-win[hidden] { display: none; }
+.hero-win-papers { top: 4%; right: 3%; width: 380px; }
+.hero-win-cv { top: 20%; right: 25%; }
+.hero-win-duck { top: 42%; right: 2.5%; width: 200px; }
+.hero-windows[data-motion="on"] .hero-win { animation: hero-win-pop 360ms steps(4, end) backwards; }
+.hero-windows[data-motion="on"] .hero-win-cv { animation-delay: 160ms; }
+.hero-windows[data-motion="on"] .hero-win-duck { animation-delay: 320ms; }
+@keyframes hero-win-pop { from { transform: scale(.6); opacity: 0; } }
+.hero-win-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px 5px 12px;
+  color: var(--terminal-cream);
+  background: var(--cobalt);
+  border-bottom: 2px solid var(--ink);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
 }
+.hero-win-bar:active { cursor: grabbing; }
+.hero-win-bar p { flex: 1; margin: 0; font: 700 15px/1 var(--terminal-display), monospace; letter-spacing: .02em; }
+.hero-win-bar button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 24px;
+  padding: 0;
+  font: 700 15px/1 ui-monospace, Consolas, monospace;
+  color: var(--ink);
+  background: var(--terminal-cream);
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: inset -2px -2px #15234433;
+  cursor: pointer;
+}
+.hero-win-bar button:hover { background: var(--leaf); }
+.hero-win-bar button:active { box-shadow: inset 2px 2px #15234433; }
+.hero-win-bar button:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+.hero-win-body { padding: 12px 14px 14px; font-size: 14px; line-height: 1.45; }
+.hero-win-body p { margin: 0; color: #435578; }
+.hero-win-papers ul { display: grid; margin: 0 0 8px; padding: 0; list-style: none; }
+.hero-win-papers li + li { border-top: 1.5px dotted #15234466; }
+.hero-win-papers li a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; color: var(--ink); text-decoration: none; }
+.hero-win-papers li a:hover b { color: var(--cobalt); text-decoration: underline; }
+.hero-win-papers li b { font-weight: 700; }
+.hero-win-papers li span { flex: none; font: 700 12px/1 ui-monospace, Consolas, monospace; color: var(--cobalt); }
+.hero-win-papers .hero-win-body > p a { font-size: 13px; color: #435578; }
+.hero-win-body .hero-cv-name { font-size: 19px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.hero-win-cv dl { display: grid; gap: 2px; margin: 10px 0 0; font-size: 12.5px; }
+.hero-win-cv dl div { display: flex; gap: 10px; }
+.hero-win-cv dt { min-width: 52px; font-family: ui-monospace, Consolas, monospace; color: #6a7a99; }
+.hero-win-cv dd { margin: 0; font-weight: 700; }
+.hero-win-duck .hero-win-body { padding: 8px; }
+.hero-duck-run { display: grid; justify-items: center; width: 100%; padding: 4px 0 6px; background: none; border: 0; cursor: pointer; }
+.hero-duck-sprite { width: 128px; height: 128px; }
+.hero-windows[data-motion="on"] .hero-duck-sprite .portfolio-duck-sprite { animation: portfolio-duck-run 550ms steps(1, end) infinite; }
+.hero-duck-label { font: 700 13px/1 var(--terminal-display), monospace; color: var(--cobalt); }
+.hero-duck-run:hover .hero-duck-label { text-decoration: underline; }
+.hero-duck-run:focus-visible { outline: 3px solid var(--cobalt); outline-offset: -3px; }
+.hero-icons { position: absolute; z-index: 3; left: 4.5%; bottom: 72px; display: flex; gap: 22px; }
+.hero-icons a { display: grid; justify-items: center; gap: 6px; min-width: 64px; padding: 6px 4px; font: 600 13px/1 var(--garden-font, sans-serif); color: var(--terminal-cream); text-decoration: none; }
+.hero-icons a:hover, .hero-icons a:focus-visible { background: #2448a866; outline: 1px dotted var(--terminal-cream); }
+.hero-icon { width: 42px; height: 34px; image-rendering: pixelated; }
+.hero-icon-folder { background:
+  linear-gradient(#f5c84b, #f5c84b) 0 8px / 100% 26px no-repeat,
+  linear-gradient(#d9a52c, #d9a52c) 0 2px / 18px 8px no-repeat;
+  box-shadow: inset 0 -4px #c18e1c; }
+.hero-icon-doc { width: 32px; height: 40px; background:
+  repeating-linear-gradient(to bottom, transparent 0 9px, #2448a8 9px 12px) 6px 4px / 20px 30px no-repeat,
+  #fff4dc;
+  box-shadow: inset -3px -3px #a8c2eb; }
+.hero-taskbar {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 84px 0 clamp(12px, 2vw, 28px);
+  background: #0b1428;
+  border-top: 2px solid var(--cobalt);
+}
+.hero-start, .hero-tasks button {
+  height: 32px;
+  padding: 0 14px;
+  font: 700 14px/1 var(--terminal-display), monospace;
+  color: var(--terminal-cream);
+  background: #1a2b55;
+  border: 2px solid #3d5fbf;
+  border-radius: 0;
+  box-shadow: inset -2px -2px #00000055;
+  cursor: pointer;
+}
+.hero-start { color: var(--ink); background: var(--leaf); border-color: var(--ink); letter-spacing: .06em; }
+.hero-tasks { display: flex; gap: 6px; padding-left: 10px; border-left: 2px solid #3d5fbf; }
+.hero-tasks button[aria-pressed="true"] { background: #24396e; box-shadow: inset 2px 2px #00000066; }
+.hero-tasks button[aria-pressed="false"] { color: #8fa4cc; }
+.hero-start:hover, .hero-tasks button:hover { filter: brightness(1.15); }
+.hero-start:focus-visible, .hero-tasks button:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+.hero-clock { margin-left: auto; font: 700 14px/1 ui-monospace, Consolas, monospace; color: var(--terminal-cream); font-variant-numeric: tabular-nums; }
 @media (min-width: 901px) and (max-width: 1180px) {
-  .portfolio-home[data-terminal="true"] .garden-hero { padding-right: 170px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .hero-badge { width: 158px; right: 14px; }
-  .hero-badge-photo { width: 70px; height: 82px; }
-  .hero-badge-name { font-size: 12.5px; }
-  .hero-badge-row { font-size: 10.5px; }
+  .hero-win-papers { top: 3%; right: 2%; width: 310px; }
+  .hero-win-cv { top: 34%; right: 3%; width: 290px; }
+  .hero-win-duck { width: 170px; }
+  .hero-duck-sprite { width: 104px; height: 104px; }
 }
-@media (max-width: 900px) { .hero-wordmark { transform: none; } .portfolio-home[data-terminal="true"] .garden-hero .hero-badge { margin-top: 4px; } }
+/* Phones: the windows become a stacked stack under the desk; nothing drags. */
+@media (max-width: 900px) {
+  .portfolio-home[data-terminal="true"] .garden-hero { padding-bottom: 9px; }
+  .hero-windows { position: static; order: 5; display: grid; gap: 16px; margin-top: 12px; pointer-events: auto; }
+  .hero-win { position: static; width: auto !important; translate: none !important; }
+  .hero-win-bar { cursor: default; padding-block: 9px; }
+  /* No taskbar list on phones, so windows stay put: no minimise or close. */
+  .hero-win-bar button { display: none; }
+  .hero-win-duck { display: none; }
+  .hero-icons { position: static; order: 6; justify-content: center; margin-top: 18px; }
+  .hero-icons a { min-height: 44px; }
+  .hero-taskbar { position: static; order: 7; margin: 18px -6% 0; }
+  .hero-tasks { display: none; }
+  .hero-start { height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-win, .hero-duck-sprite .portfolio-duck-sprite { animation: none !important; } }
 
 /* The night trail closes every page: research, writing, articles and case studies share it. */
 .portfolio-shell .portfolio-site-footer {

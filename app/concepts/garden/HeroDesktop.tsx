@@ -78,6 +78,7 @@ export default function HeroDesktop() {
   </section>;
 
   return <>
+    <div className="hero-wallpaper" aria-hidden="true" />
     <nav className="hero-icons" aria-label="Desktop shortcuts">
       <Link href="/research"><span className="hero-icon hero-icon-folder" aria-hidden="true" />research</Link>
       <a href="#garden-work"><span className="hero-icon hero-icon-folder" aria-hidden="true" />projects</a>

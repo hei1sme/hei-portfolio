@@ -79,7 +79,10 @@ and brand kit.
   letters, and the stage fits the first screen at 1440x900 and 1024x768; the drawing's corner
   brackets, crosshair and ruler are gone (empty back/front groups stay because the shared
   runtime moves the duck with the middle layer); the card is larger with 11px rows; the
-  sticker is cut; phones show the card as a flat row above the wordmark.
+  sticker is cut; phones show the card as a flat row above the wordmark. Hero profile links
+  are 44px tall on touch screens.
+- The night trail now closes every page: `PortfolioChrome` renders `NightTrail` in the shared
+  footer, so research, writing, articles, case studies and the 404 page end in the same scene.
 - The previous vector workspace is at `/?scene=workspace-classic`. The courtyard
   and sculpture comparisons remain at `/?scene=botanical`, `/?scene=sculpture` and
   `/?sculpture=leaves`.

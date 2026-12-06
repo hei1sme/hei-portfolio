@@ -710,3 +710,25 @@
   .hero-badge-row { font-size: 10.5px; }
 }
 @media (max-width: 900px) { .hero-wordmark { transform: none; } .portfolio-home[data-terminal="true"] .garden-hero .hero-badge { margin-top: 4px; } }
+
+/* The night trail closes every page: research, writing, articles and case studies share it. */
+.portfolio-shell .portfolio-site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 600px;
+  padding-bottom: 300px;
+  color: #fff4dc;
+  background: linear-gradient(#0b1430, #101c37 60%, #13254a);
+}
+.portfolio-shell .portfolio-site-footer > :not(.night-trail) { position: relative; z-index: 2; }
+.portfolio-shell .portfolio-site-footer p { color: #a8c2eb; }
+.portfolio-shell .portfolio-site-footer .garden-brand, .portfolio-shell .portfolio-site-footer nav a { color: #fff4dc; }
+.portfolio-shell .portfolio-site-footer nav a:hover { color: var(--leaf); }
+.portfolio-shell .portfolio-site-footer .portfolio-email > a { color: var(--leaf); }
+.portfolio-shell .portfolio-site-footer .portfolio-email [role="status"] { color: #a8c2eb; }
+.portfolio-shell .portfolio-site-footer .portfolio-email button { border-radius: 2px; box-shadow: 3px 3px 0 var(--leaf); }
+@media (max-width: 900px) { .portfolio-shell .portfolio-site-footer { min-height: 0; padding-bottom: 240px; } }
+/* Hero profile links: full 44px tap targets on touch screens. */
+@media (max-width: 900px) { .portfolio-home[data-terminal="true"] .garden-hero-socials a { display: inline-flex; align-items: center; min-height: 44px; } }
+.portfolio-shell .portfolio-site-footer .portfolio-brand-mark { color: var(--leaf); }

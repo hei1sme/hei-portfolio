@@ -11,6 +11,9 @@ const shortTitle: Record<string, string> = { smokenet: "SmokeNet", evening: "War
 const published = publicationRecords.filter(paper => paper.status === "Published");
 const reviewing = publicationRecords.length - published.length;
 
+// Twinkling stars over the open sky (percent of the hero); k picks the rhythm.
+const stars = [[38, 6, 0], [44, 15, 1], [52, 4, 2], [57, 19, 0], [63, 9, 1], [71, 14, 2], [78, 5, 0], [84, 21, 1], [48, 24, 2], [67, 26, 0]];
+
 type WindowId = "papers" | "cv" | "duck";
 const titles: Record<WindowId, string> = { papers: "papers.exe", cv: "cv.txt", duck: "duck.exe" };
 
@@ -23,8 +26,8 @@ export default function HeroDesktop() {
   const [clock, setClock] = useState("--:--");
   const drag = useRef<{ id: WindowId; x: number; y: number; start: [number, number]; bounds: DOMRect; box: DOMRect } | null>(null);
 
-  // Mid-width screens start with duck.exe minimised so the windows don't pile up.
-  useEffect(() => { if (matchMedia("(min-width: 901px) and (max-width: 1180px)").matches) setOpen(state => ({ ...state, duck: false })); }, []);
+  // Mid-width screens open only papers.exe (cv.txt repeats the headline and would cover the CRT).
+  useEffect(() => { if (matchMedia("(min-width: 901px) and (max-width: 1180px)").matches) setOpen({ papers: true, cv: false, duck: false }); }, []);
 
   useEffect(() => {
     const tick = () => setClock(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }));
@@ -32,6 +35,48 @@ export default function HeroDesktop() {
     const timer = window.setInterval(tick, 20000);
     return () => clearInterval(timer);
   }, []);
+
+  // Fireflies drift over the jungle and scatter from the pointer; one still frame when motion is off.
+  const flies = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = flies.current, hero = c?.closest<HTMLElement>(".garden-hero");
+    const ctx = c?.getContext("2d");
+    if (!c || !hero || !ctx) return;
+    const still = paused || reduced;
+    let w = 0, h = 0, raf = 0, visible = true;
+    const pointer = { x: -999, y: -999 };
+    const swarm = Array.from({ length: 34 }, (_, i) => ({ x: 0.3 + Math.random() * 0.7, y: 0.35 + Math.random() * 0.55, vx: 0, vy: 0, t: i * 0.9 }));
+    const resize = () => { const b = c.getBoundingClientRect(); w = c.width = Math.round(b.width); h = c.height = Math.round(b.height); };
+    const draw = (step: boolean) => {
+      ctx.clearRect(0, 0, w, h);
+      for (const f of swarm) {
+        if (step) {
+          f.t += 0.02;
+          f.vx += Math.cos(f.t * 1.3) * 0.00004; f.vy += Math.sin(f.t) * 0.00004;
+          const dx = f.x * w - pointer.x, dy = f.y * h - pointer.y, d = Math.hypot(dx, dy);
+          if (d < 120) { f.vx += (dx / d) * 0.0009; f.vy += (dy / d) * 0.0009; }
+          f.vx *= 0.94; f.vy *= 0.94; f.x += f.vx; f.y += f.vy;
+          if (f.x < 0) f.x += 1; if (f.x > 1) f.x -= 1;
+          f.y = Math.min(0.95, Math.max(0.2, f.y));
+        }
+        const glow = still ? 0.8 : 0.35 + 0.65 * Math.abs(Math.sin(f.t * 1.7));
+        const x = Math.round(f.x * w / 3) * 3, y = Math.round(f.y * h / 3) * 3;
+        ctx.fillStyle = `rgba(215, 237, 145, ${glow * 0.3})`; ctx.fillRect(x - 3, y, 9, 3); ctx.fillRect(x, y - 3, 3, 9);
+        ctx.fillStyle = `rgba(240, 255, 190, ${glow})`; ctx.fillRect(x, y, 3, 3);
+      }
+    };
+    const loop = () => { draw(true); raf = requestAnimationFrame(loop); };
+    const start = () => { if (!still && visible && !raf) raf = requestAnimationFrame(loop); };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    const io = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start(); else stop(); });
+    const move = (e: PointerEvent) => { const b = c.getBoundingClientRect(); pointer.x = e.clientX - b.left; pointer.y = e.clientY - b.top; };
+    const leave = () => { pointer.x = pointer.y = -999; };
+    resize(); draw(false); io.observe(hero); start();
+    addEventListener("resize", resize);
+    hero.addEventListener("pointermove", move);
+    hero.addEventListener("pointerleave", leave);
+    return () => { stop(); io.disconnect(); removeEventListener("resize", resize); hero.removeEventListener("pointermove", move); hero.removeEventListener("pointerleave", leave); };
+  }, [paused, reduced]);
 
   const raise = (id: WindowId) => setOrder(list => [...list.filter(item => item !== id), id]);
   const toggle = (id: WindowId) => {
@@ -54,9 +99,9 @@ export default function HeroDesktop() {
   const moveDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     if (!d) return;
-    // Keep the whole window, shadow included, inside the hero and above the taskbar.
+    // Keep the whole window, shadow included, between the header and the taskbar.
     const dx = Math.min(d.bounds.right - d.box.right, Math.max(d.bounds.left - d.box.left, event.clientX - d.x));
-    const dy = Math.min(d.bounds.bottom - 62 - d.box.bottom, Math.max(d.bounds.top - d.box.top, event.clientY - d.y));
+    const dy = Math.min(d.bounds.bottom - 62 - d.box.bottom, Math.max(d.bounds.top + 100 - d.box.top, event.clientY - d.y));
     setOffset(state => ({ ...state, [d.id]: [d.start[0] + dx, d.start[1] + dy] }));
   };
   const endDrag = () => { drag.current = null; };
@@ -79,6 +124,12 @@ export default function HeroDesktop() {
 
   return <>
     <div className="hero-wallpaper" aria-hidden="true" />
+    <div className="hero-ambient" aria-hidden="true">
+      {stars.map(([x, y, k]) => <i key={`${x}-${y}`} className={`hero-star hero-star-${k}`} style={{ left: `${x}%`, top: `${y}%` }} />)}
+      <span className="hero-shooting-star" />
+      <span className="hero-crt-glow" />
+      <canvas ref={flies} className="hero-fireflies" />
+    </div>
     <nav className="hero-icons" aria-label="Desktop shortcuts">
       <Link href="/research"><span className="hero-icon hero-icon-folder" aria-hidden="true" />research</Link>
       <a href="#garden-work"><span className="hero-icon hero-icon-folder" aria-hidden="true" />projects</a>

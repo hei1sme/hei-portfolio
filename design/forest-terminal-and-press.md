@@ -98,6 +98,12 @@ and brand kit.
   the existing transparent desk drawing share one 16:10 cover frame computed from the hero
   size (container query units, fixed padding), so the desk always stands in the painted
   clearing. A left-to-right fade keeps the copy readable; phones use the portrait wallpaper.
+- Blend fix and full screen: the desk is now painted into the desktop wallpaper (same frame
+  math), so the two images can no longer drift or scale differently; the live drawing hides
+  its desk image on desktop and keeps the running duck, trail and CRT button. The hero runs
+  100svh under a transparent header (windows start below it). Ambient life: fireflies that
+  scatter from the pointer, twinkling stars, an occasional shooting star and a CRT flicker,
+  all stopped by pause and reduced motion. 901–1180px opens only `papers.exe`.
 - The night trail now closes every page: `PortfolioChrome` renders `NightTrail` in the shared
   footer, so research, writing, articles, case studies and the 404 page end in the same scene.
 - The previous vector workspace is at `/?scene=workspace-classic`. The courtyard

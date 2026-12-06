@@ -46,3 +46,18 @@ screenshots were visually inspected in ignored `output/playwright/`:
 `content-refinement-hero-desktop.png`, `content-refinement-paper-desktop.png`,
 `content-refinement-paper-mobile.png`. This is Chromium emulation, not a
 physical-device or cross-browser certification.
+
+## Selected projects update (2026-12-07)
+
+Owner-confirmed lineup: SmokeNet, Evening Peak, Preference MORL and SceneCRC-3D. MERR-GAT,
+Vietnamese ASR and PPE moved to `archivedProjectRecords`; their case pages are unchanged.
+
+- MORL: owner confirms first author; started as a course project, now a paper in
+  preparation (venue undecided, so none is named). Facts come from the public
+  `SpeedyLabX/adaptive-preference-morl` README: PPO validation results only, failed PCQN gates
+  disclosed, final test locked. The figure is the repository's own architecture diagram.
+- SceneCRC-3D: owner confirms an unsubmitted draft, first author with Quoc-Viet Huynh. The
+  repository is private, so there is no code link, no draft title and no draft numbers; the
+  figure is a labelled method schematic.
+- Evening Peak: the owner's contribution is not yet supplied, so "What I worked on" is hidden
+  for it. Its code link was removed because GitHub could not resolve the repository.

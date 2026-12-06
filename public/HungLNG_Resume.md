@@ -53,27 +53,27 @@ First author · AISTATS 2027, under review
 
 - Co-authored a conformal prediction benchmark on CIC IoT-DIAD 2024. Compared device-weighted and device-quantile rules using 40 training, 14 calibration and 14 test devices, with no device overlap. [Code](https://github.com/SpeedyLabX/iot-diad-device-held-out).
 
+### Preference-Conditioned Multi-Objective RL
+
+2026–Present · First author · SpeedyLabX · Paper in preparation
+
+- Built the training/evaluation architecture and demo; every PPO validation seed made 10/10 deliveries and landings, and failed PCQN gates are reported. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
+
 ### Trustworthy Multimodal Anomaly Detection
 
 Jan 2026–Present · Second author · ACM SIGKDD 2027, under review
 
 - Co-authored a leakage audit across 9 domains and the C-DLE framework for calibrated false-alarm control; reported 94.3% attribution accuracy against ground-truth anomalies.
 
+### SceneCRC-3D: Scene-Level Risk Control for 3D Reconstruction
+
+2026–Present · First author · SpeedyLabX · Manuscript in preparation
+
+- Study when the share of wrong points kept by a frozen feed-forward 3D model can be certified, calibrating over whole scenes rather than treating pixels as independent samples.
+
 **Other research.** Second author on health-centred air-quality alerts: the study reported 1-day-ahead MAE 3.19 µg/m3 and R2 = 0.54 in Canterbury.
 
-### MERR-GAT: Multimodal Emotion Recognition
-
-Oct 2025–Present · Second and corresponding author · Research in progress
-
-- Contribute text modeling to a system using WavLM + Compact Conformer, BERT/RoBERTa and GAT fusion. Planned benchmarks include IEMOCAP, RAVDESS and MELD.
-
-### Vietnamese Speech Recognition
-
-Started Sep 2025 · Co-researcher and co-author
-
-- Co-developed a 5.4M-parameter CNN–BiLSTM/CTC model using a 745-hour speech corpus. The project reported WER 33.09% and CER 15.28%.
-
-**Selected course project.** Built 9-class PPE detection with YOLOv8/OpenCV, compliance logic and a Streamlit webcam interface with violation reports.
+**Earlier projects.** MERR-GAT emotion recognition (second and corresponding author, in progress): text modeling for WavLM + Compact Conformer, BERT/RoBERTa and GAT fusion. Vietnamese ASR (co-author): a 5.4M-parameter CNN–BiLSTM/CTC model on a 745-hour corpus, reported WER 33.09% and CER 15.28%. Course project: 9-class YOLOv8 PPE detection with a Streamlit webcam interface.
 
 ## Experience & Leadership
 

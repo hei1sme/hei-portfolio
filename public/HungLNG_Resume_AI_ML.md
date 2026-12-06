@@ -30,33 +30,39 @@ First Cloud AI Journey — NutriTrack Jan – May 2026 FCAJ Cloud Intern, Team N
 
 Jun–Nov 2025 · First & Corresponding Author · Published at AJCAI 2025
 
-- Designed a Transformer for next-day mean PM2.5 from 48 hours of history; used chronological evaluation and SHAP/Integrated Gradients/DiCE.
-- The published study reported MAE 0.7470 µg/m3 and R2 0.9545 on the held-out 2024 test year. [Code](https://github.com/SpeedyLabX/melbourne-air-quality-forecast).
+- Designed a Transformer for next-day PM2.5 from 48 h of history, explained with SHAP, IG and DiCE.
+- Published result: MAE 0.7470 µg/m3, R2 0.9545 on the held-out 2024 test year. [Code](https://github.com/SpeedyLabX/melbourne-air-quality-forecast).
+
+### Preference-Conditioned Multi-Objective RL
+
+2026–Present · First author · SpeedyLabX · Paper in preparation
+
+- Built the training, evaluation and audit architecture and a demo for PCQN and PPO policies; in validation every PPO seed made 10/10 Minecart deliveries and Lunar landings. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
 
 ### AgroTwin — NASA Space Apps Challenge 2026
 
 Nov 2026 · Team Lead · NeuraX · Participant, 14–15 November 2026
 
-- Led product scope and core data/AI integration for a NASA POWER crop-rotation prototype with cited evidence and visible uncertainty.
+- Led product scope and data/AI work for a NASA POWER crop-rotation prototype.
 - [Code](https://github.com/NeuraX-Lab/AgroTwin) · [Demo](https://agrotwin-fieldshift.vercel.app/)
 
 ### BioListen VN — Vietnam AI Innovation Challenge
 
 Jul 2026 · UI & LLM · Team NeuraX.ai · Placed 6th in Round 1
 
-- Built audio-input, spectrogram and alert views with Next.js/TypeScript; integrated API data and Vietnamese ranger-report prompts with the Groq LLM layer. [Code](https://github.com/hei1sme/BioListen-VN).
+- Built Next.js/TypeScript audio, spectrogram and alert views and Groq LLM ranger reports. [Code](https://github.com/hei1sme/BioListen-VN).
 
 ### CosmicOptic — NASA Space Apps Challenge
 
 Oct 2025 · Frontend & Backend Developer
 
-- Built React/D3 light-curve views and a FastAPI backend; demonstrated replaceable inference on synthetic signals. [Code](https://github.com/hei1sme/cosmicoptic-webapp).
+- Built React/D3 light-curve views and a FastAPI backend; demo on synthetic signals. [Code](https://github.com/hei1sme/cosmicoptic-webapp).
 
 ## Leadership
 
 SpeedyLabX, FPT University Jan 2025 – Present Founder & Student Lead
 
-• Lead a 10-member undergraduate group through technical workshops, paper reading and shared research and submission workflows.
+• Lead a 10-member undergraduate group through workshops, paper reading and submissions.
 
 ## Technical Skills
 

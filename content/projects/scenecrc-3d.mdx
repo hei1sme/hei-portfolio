@@ -1,0 +1,30 @@
+---
+title: "SceneCRC-3D: Which 3D Points Can You Trust?"
+date: "2026-12-07"
+summary: "Scene-level conformal risk control for frozen feed-forward 3D reconstruction models: certify the share of wrong points kept, or abstain. Manuscript in preparation."
+image: "/images/project/scenecrc-schematic.svg"
+tags: ['Computer Vision', '3D Reconstruction', 'Conformal Risk Control']
+technologies: ['PyTorch', 'Conformal risk control', 'Feed-forward 3D models', 'Python']
+---
+
+## Overview
+
+Feed-forward 3D models turn a few photos of a scene into a dense point cloud in one pass. Some of those points are wrong, and a downstream system needs to know which ones it can keep.
+
+A confidence score can rank the points, but a guarantee needs more: a bound on the share of wrong points among the points kept. This project asks when such a bound can be certified for a frozen model, and when the honest answer is to abstain.
+
+## The key observation
+
+A single reconstruction yields tens of thousands of error measurements, but they are not independent. Points from the same scene share lighting, texture and viewpoint errors. Treating every pixel as a separate calibration sample overstates how much evidence there is.
+
+SceneCRC-3D treats the **scene** as the calibration unit. Risk-control rules are calibrated across whole scenes, then either certify the points a confidence gate keeps or abstain.
+
+## Study design
+
+- The model stays frozen; nothing is retrained.
+- Scene-level risk-control rules are compared with bounds that count pixels as independent samples.
+- They are tested first in a simulation with clustering inside scenes, then on development splits grouped by scene.
+
+## Status
+
+This is a manuscript in preparation. I am first author, with Quoc-Viet Huynh, at SpeedyLabX. Results are not reported here until the work is released. The code repository is private for now.

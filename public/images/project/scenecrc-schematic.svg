@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">SceneCRC-3D method schematic</title>
+  <desc id="desc">Images of a scene go into a frozen feed-forward 3D model. A confidence gate keeps some points. Scene-level risk control, calibrated across whole scenes, either certifies the kept points or abstains. Schematic, not model output.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0,0 L0,8 L10,4 z" fill="#152344"/></marker>
+  </defs>
+  <rect width="1200" height="650" rx="20" fill="#edf1f5"/>
+  <g font-family="Arial,sans-serif" fill="#152344">
+    <text x="60" y="78" font-size="30" font-weight="700">SceneCRC-3D · method schematic</text>
+    <text x="60" y="114" font-size="19" fill="#4a5a78">Calibrate on whole scenes, not on pixels: points inside one scene are not independent.</text>
+
+    <!-- 1 images -->
+    <g transform="translate(60 230)">
+      <rect x="18" y="-14" width="150" height="110" rx="10" fill="#fff" stroke="#9aa8c0"/>
+      <rect x="9" y="-5" width="150" height="110" rx="10" fill="#fff" stroke="#9aa8c0"/>
+      <rect x="0" y="4" width="150" height="110" rx="10" fill="#fff" stroke="#152344" stroke-width="2"/>
+      <path d="M14 96 l40 -42 l28 28 l20 -18 l36 32" fill="none" stroke="#214ce8" stroke-width="3"/>
+      <circle cx="110" cy="36" r="10" fill="#d7ed91" stroke="#152344"/>
+      <text x="0" y="160" font-size="20" font-weight="700">Scene images</text>
+      <text x="0" y="186" font-size="16" fill="#4a5a78">several views</text>
+    </g>
+
+    <!-- 2 frozen model -->
+    <g transform="translate(300 220)">
+      <rect width="200" height="140" rx="15" fill="#214ce8"/>
+      <text x="100" y="62" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">Frozen 3D</text>
+      <text x="100" y="90" font-size="21" font-weight="700" fill="#fff" text-anchor="middle">model</text>
+      <text x="0" y="176" font-size="16" fill="#4a5a78">feed-forward, not retrained</text>
+    </g>
+
+    <!-- 3 points + gate -->
+    <g transform="translate(560 210)">
+      <rect width="230" height="160" rx="15" fill="#fff" stroke="#152344" stroke-width="2"/>
+      <g fill="#214ce8">
+        <circle cx="40" cy="50" r="6"/><circle cx="70" cy="36" r="6"/><circle cx="96" cy="58" r="6"/><circle cx="126" cy="42" r="6"/>
+        <circle cx="54" cy="88" r="6"/><circle cx="86" cy="100" r="6"/><circle cx="118" cy="84" r="6"/><circle cx="150" cy="70" r="6"/>
+      </g>
+      <g fill="#c94b3a"><circle cx="176" cy="110" r="6"/><circle cx="194" cy="56" r="6"/></g>
+      <path d="M162 22 V140" stroke="#152344" stroke-width="2" stroke-dasharray="6 6"/>
+      <text x="168" y="148" font-size="14" fill="#4a5a78">gate</text>
+      <text x="0" y="196" font-size="20" font-weight="700">Confidence gate</text>
+      <text x="0" y="222" font-size="16" fill="#4a5a78">keep points, drop the rest</text>
+    </g>
+
+    <!-- 4 scene-level risk control -->
+    <g transform="translate(850 200)">
+      <rect width="290" height="180" rx="15" fill="#d7ed91" stroke="#152344"/>
+      <text x="145" y="52" font-size="21" font-weight="700" text-anchor="middle">Scene-level</text>
+      <text x="145" y="80" font-size="21" font-weight="700" text-anchor="middle">risk control</text>
+      <g transform="translate(40 104)">
+        <rect width="46" height="46" rx="6" fill="#fff" stroke="#152344"/><rect x="58" width="46" height="46" rx="6" fill="#fff" stroke="#152344"/><rect x="116" width="46" height="46" rx="6" fill="#fff" stroke="#152344"/><rect x="174" width="46" height="46" rx="6" fill="#fff" stroke="#152344"/>
+        <text x="110" y="70" font-size="14" text-anchor="middle" fill="#4a5a78">calibration scenes</text>
+      </g>
+      <text x="0" y="216" font-size="16" fill="#4a5a78">bound the share of wrong points kept</text>
+    </g>
+
+    <g stroke="#152344" stroke-width="3" fill="none" marker-end="url(#arrow)">
+      <path d="M224 290 H290"/>
+      <path d="M504 290 H550"/>
+      <path d="M794 290 H840"/>
+    </g>
+
+    <!-- outcomes -->
+    <g transform="translate(850 470)">
+      <path d="M145 -50 V-6" stroke="#152344" stroke-width="3" marker-end="url(#arrow)"/>
+      <rect x="0" y="4" width="138" height="64" rx="12" fill="#214ce8"/>
+      <text x="69" y="44" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">Certify</text>
+      <rect x="152" y="4" width="138" height="64" rx="12" fill="#fff" stroke="#152344" stroke-width="2"/>
+      <text x="221" y="44" font-size="19" font-weight="700" text-anchor="middle">Abstain</text>
+    </g>
+
+    <text x="60" y="604" font-size="16" fill="#4a5a78">Schematic of the study design, not model output. Manuscript in preparation.</text>
+  </g>
+</svg>

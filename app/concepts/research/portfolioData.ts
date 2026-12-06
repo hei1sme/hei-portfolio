@@ -103,7 +103,15 @@ export const publicationRecords = [
 
 export const manuscriptsUnderReview = publicationRecords.filter(paper => paper.status === "Under review");
 
-export const projectRecords = [
+export type ResearchProject = {
+  id: string; name: string; category: string; status: string; role: string; question: string; description: string;
+  image: string; stack: string[]; metrics: { value: string; label: string }[]; contributions: string[];
+  evaluation: string; limitation: string; href: string; paper: string; source: string;
+  visualCaption?: string; visualLabel?: string; demo?: string;
+};
+
+// The four selected projects on the homepage.
+export const projectRecords: ResearchProject[] = [
   {
     id: "smokenet",
     name: "SmokeNet",
@@ -133,6 +141,91 @@ export const projectRecords = [
     paper: "https://doi.org/10.1007/978-981-95-4969-6_34",
     source: "https://github.com/SpeedyLabX/melbourne-air-quality-forecast",
   },
+  {
+    id: "evening",
+    name: "Evening Peak",
+    category: "Research",
+    status: "Published · AJCAI 2026",
+    role: "Second author",
+    question: "How much of the exposure people breathe does an air-quality warning actually cover?",
+    description: "PM₂.₅ warnings for New Zealand and Australia, scored by the exposure they cover rather than by forecast error.",
+    image: "/images/project/evening-peak-pipeline.webp",
+    visualCaption: "Warning pipeline from the paper (Fig. 2) · Open to inspect",
+    stack: ["Gradient boosting", "Sequence models", "Isotonic calibration", "Tree SHAP"],
+    metrics: [
+      { value: "52.4%", label: "Exposure on days no daily alert flags" },
+      { value: "+14.9 pts", label: "Coverage from weather forecasts, 3 days ahead" },
+      { value: "65%", label: "Gain carried by the forecast stream" },
+    ],
+    contributions: [], // owner contribution not yet supplied
+    evaluation: "Training to 2022, tuning and calibration on 2023, reporting from 2024 onward.",
+    limitation: "One held-out period; exposure is measured at the monitor, not for a person.",
+    href: "/projects/evening-peak-air-quality-alerts",
+    paper: "https://doi.org/10.1007/978-981-92-8964-6_70",
+    source: "", // repository not public yet (GitHub could not resolve it on 2026-12-07)
+  },
+  {
+    id: "morl",
+    name: "Preference MORL",
+    category: "Research",
+    status: "Paper in preparation",
+    role: "First author · SpeedyLabX",
+    question: "Can one policy serve every trade-off a user asks for?",
+    description:
+      "Preference-conditioned reinforcement learning (PCQN and PPO) on Minecart and MO-LunarLander, with frozen protocols and a locked final test.",
+    image: "/images/project/morl-architecture.svg",
+    visualCaption: "Implemented training, evaluation and demo paths (repository figure) · Open to inspect",
+    stack: ["PyTorch", "PPO", "PCQN", "MO-Gymnasium", "pymoo"],
+    metrics: [
+      { value: "10/10", label: "Minecart deliveries, every PPO seed (3)" },
+      { value: "10/10", label: "Lunar landings, every PPO seed (2)" },
+      { value: "4M", label: "Interactions per training seed" },
+    ],
+    contributions: [
+      "Designed the system architecture for training, evaluation and validation audits.",
+      "Built the interactive inference demo and the training monitor.",
+    ],
+    evaluation:
+      "Development and validation records only; the final-test split stays locked. Fresh PPO seeds passed their predeclared task gates on both environments.",
+    limitation:
+      "An advantage for adaptive preference allocation is not established: earlier PCQN studies failed their predeclared gates and are kept as negative results. PPO results cover the trained preferences, not every trade-off.",
+    href: "/projects/adaptive-preference-morl",
+    paper: "",
+    source: "https://github.com/SpeedyLabX/adaptive-preference-morl",
+  },
+  {
+    id: "scenecrc",
+    name: "SceneCRC-3D",
+    category: "Research",
+    status: "Manuscript in preparation",
+    role: "First author · with Quoc-Viet Huynh",
+    question: "When can a 3D reconstruction tell you which points to trust?",
+    description:
+      "Scene-level conformal risk control for frozen feed-forward 3D reconstruction models: certify the share of wrong points kept, or abstain.",
+    image: "/images/project/scenecrc-schematic.svg",
+    visualCaption: "Method schematic · not model output",
+    stack: ["PyTorch", "Conformal risk control", "Feed-forward 3D models", "Python"],
+    metrics: [
+      { value: "Per scene", label: "Calibration unit, not per pixel" },
+      { value: "Wrong points", label: "Risk controlled among retained points" },
+      { value: "Certify / abstain", label: "Decision for each scene" },
+    ],
+    contributions: [
+      "Lead the study as first author, with Quoc-Viet Huynh.",
+      "Compare scene-level risk-control rules with pixel-count bounds in simulation and on grouped development splits.",
+    ],
+    evaluation:
+      "Draft stage: a simulation with within-scene clustering, then scene-grouped development splits. Results are not reported publicly yet.",
+    limitation:
+      "An unsubmitted manuscript; the code repository is private until the work is released.",
+    href: "/projects/scenecrc-3d",
+    paper: "",
+    source: "",
+  },
+];
+
+// Earlier projects: off the homepage, still served by their case pages.
+export const archivedProjectRecords: ResearchProject[] = [
   {
     id: "merr",
     name: "MERR-GAT",
@@ -224,32 +317,9 @@ export const projectRecords = [
   },
 ];
 
-// Case page for the AJCAI 2026 paper. Kept out of projectRecords so the homepage's four project summaries stay as they are.
-export const eveningPeakCase = {
-  id: "evening",
-  name: "Evening peak",
-  category: "Research",
-  status: "Published · AJCAI 2026",
-  role: "Second author",
-  question: "How much of the exposure people breathe does an air-quality warning actually cover?",
-  description: "PM₂.₅ warnings for New Zealand and Australia, scored by the exposure they cover rather than by forecast error.",
-  image: "/images/project/evening-peak-pipeline.webp",
-  visualCaption: "Warning pipeline from the paper (Fig. 2) · Open to inspect",
-  stack: ["Gradient boosting", "Sequence models", "Isotonic calibration", "Tree SHAP"],
-  metrics: [
-    { value: "52.4%", label: "Exposure on days no daily alert flags" },
-    { value: "+14.9 pts", label: "Coverage from weather forecasts, 3 days ahead" },
-    { value: "65%", label: "Gain carried by the forecast stream" },
-  ],
-  contributions: [] as string[],
-  evaluation: "Training to 2022, tuning and calibration on 2023, reporting from 2024 onward.",
-  limitation: "One held-out period; exposure is measured at the monitor, not for a person.",
-  href: "/projects/evening-peak-air-quality-alerts",
-  paper: "https://doi.org/10.1007/978-981-92-8964-6_70",
-  source: "https://github.com/SpeedyLabX/warning-before-the-evening-peak",
-};
 
-export type ResearchProject = (typeof projectRecords)[number] & { visualCaption?: string; visualLabel?: string; demo?: string };
+
+
 export const skillGroups = [
   {
     title: "Models & methods",

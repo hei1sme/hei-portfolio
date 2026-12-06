@@ -4,12 +4,12 @@ My corner of the internet for AI research, projects and things in motion.
 I'm an AI undergraduate at FPT University, interested in explainable AI,
 computer vision and time-series forecasting.
 
-[Visit the portfolio](https://hei-portfolio.vercel.app) ·
+[Visit the portfolio](https://heiisme.me) ·
 [Research CV](public/HungLNG_Resume.pdf) ·
 [AI/ML résumé](public/HungLNG_Resume_AI_ML.pdf) ·
 [LinkedIn](https://linkedin.com/in/le-nguyen-gia-hung/)
 
-[![The forest workspace, illustrated in cobalt blue](design/assets/portfolio-preview.png)](https://hei-portfolio.vercel.app)
+[![The forest workspace, illustrated in cobalt blue](design/assets/portfolio-preview.png)](https://heiisme.me)
 
 ## Inside
 

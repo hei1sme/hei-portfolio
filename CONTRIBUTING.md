@@ -81,9 +81,9 @@ them on the new machine.
 ## Deployment
 
 Pushes to `main` trigger the connected Vercel project at
-[hei-portfolio.vercel.app](https://hei-portfolio.vercel.app). Check the pushed
+[heiisme.me](https://heiisme.me). Check the pushed
 commit's deployment status and the public page before calling a change live.
-Set `NEXT_PUBLIC_SITE_URL` and redeploy when moving to a custom domain.
+The custom domain is the default in `lib/site.ts`; `NEXT_PUBLIC_SITE_URL` overrides it.
 
 On Windows without npm, `python scripts/bootstrap-portfolio-tools.py` installs
 checksum-verified repo-local npm. Its entrypoint is

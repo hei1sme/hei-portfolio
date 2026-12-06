@@ -46,7 +46,7 @@ reported result scopes remain unchanged.
 
 Digital uses cobalt headings and links. Print uses grayscale, a small running-duck
 footer mark and an 18mm QR on
-the first page that encodes `https://hei-portfolio.vercel.app`. The readable web
+the first page that encodes `https://heiisme.me`. The readable web
 address, email, phone and social addresses remain beside it. Print at actual size
 on A4; these files have been reviewed on screen, not physically printed on the
 owner's printer. No PDF/UA or vendor-specific ATS certification is claimed.

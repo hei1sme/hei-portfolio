@@ -4,7 +4,7 @@ AI undergraduate researcher | Explainable AI & multimodal learning
 
 Research interests: explainable AI and model reliability when data changes.
 
-heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam github.com/hei1sme | hei-portfolio.vercel.app | linkedin.com/in/le-nguyen-gia-hung
+heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam github.com/hei1sme | heiisme.me | linkedin.com/in/le-nguyen-gia-hung
 
 ORCID: 0009-0003-7120-8167 | Google Scholar: iGODAQYAAAAJ
 
@@ -117,7 +117,7 @@ Languages & frameworks: Python, SQL/PostgreSQL, TypeScript, React, FastAPI. ML &
 - <https://github.com/hei1sme>
 - <https://github.com/hei1sme/BioListen-VN>
 - <https://github.com/hei1sme/cosmicoptic-webapp>
-- <https://hei-portfolio.vercel.app>
+- <https://heiisme.me>
 - <https://hei1sme.github.io/hei-FCAJ-intership-report/>
 - <https://linkedin.com/in/le-nguyen-gia-hung>
 - <https://orcid.org/0009-0003-7120-8167>

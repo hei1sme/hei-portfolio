@@ -4,7 +4,7 @@ AI undergraduate | Applied machine learning & AI systems
 
 First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). Second author, published in AJCAI 2026 proceedings. [DOI: 10.1007/978-981-92-8964-6_70](https://doi.org/10.1007/978-981-92-8964-6_70). Three manuscripts under review.
 
-heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam github.com/hei1sme | hei-portfolio.vercel.app | linkedin.com/in/le-nguyen-gia-hung
+heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam github.com/hei1sme | heiisme.me | linkedin.com/in/le-nguyen-gia-hung
 
 ## Education
 
@@ -69,7 +69,7 @@ Languages & frameworks: Python, SQL/PostgreSQL, TypeScript, React, FastAPI. Mach
 - <https://github.com/hei1sme>
 - <https://github.com/hei1sme/BioListen-VN>
 - <https://github.com/hei1sme/cosmicoptic-webapp>
-- <https://hei-portfolio.vercel.app>
+- <https://heiisme.me>
 - <https://hei1sme.github.io/hei-FCAJ-intership-report/>
 - <https://linkedin.com/in/le-nguyen-gia-hung>
 - <mailto:heiontheway@gmail.com>

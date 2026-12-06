@@ -2,7 +2,7 @@
 
 AI undergraduate | Applied machine learning & AI systems
 
-First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). Second author, published in AJCAI 2026 proceedings. [DOI: 10.1007/978-981-92-8964-6_70](https://doi.org/10.1007/978-981-92-8964-6_70). Three manuscripts under review.
+First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). Second author, published in AJCAI 2026 proceedings. [DOI: 10.1007/978-981-92-8964-6_70](https://doi.org/10.1007/978-981-92-8964-6_70). Two manuscripts under review; lead author of a third under submission.
 
 heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam  
 github.com/hei1sme | heiisme.me | linkedin.com/in/le-nguyen-gia-hung
@@ -12,6 +12,12 @@ github.com/hei1sme | heiisme.me | linkedin.com/in/le-nguyen-gia-hung
 **FPT University** · B.Eng. in Artificial Intelligence · 2023–Present
 
 GPA 8.62/10. Certificate of Merit: semesters 3, 4, 5 and 6.
+
+## Technical Skills
+
+- **Languages & frameworks:** Python, SQL/PostgreSQL, TypeScript, React, FastAPI.
+- **Machine learning:** PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV; SHAP, Integrated Gradients, chronological evaluation.
+- **Cloud & tools:** Bedrock, Lambda, DynamoDB, AppSync; Git, Docker, Linux, Pandas, NumPy.
 
 ## Experience
 
@@ -69,12 +75,6 @@ Oct 2025 · Frontend & Backend Developer
 Jan 2025–Present · Founder & Student Lead
 
 - Lead a 10-member undergraduate group through workshops, paper reading and submissions.
-
-## Technical Skills
-
-- **Languages & frameworks:** Python, SQL/PostgreSQL, TypeScript, React, FastAPI.
-- **Machine learning:** PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV; SHAP, Integrated Gradients, chronological evaluation.
-- **Cloud & tools:** Bedrock, Lambda, DynamoDB, AppSync; Git, Docker, Linux, Pandas, NumPy.
 
 ## Source and profile links
 

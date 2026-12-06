@@ -8,7 +8,7 @@ import DuckSprite from "./DuckSprite";
 import { publicationRecords } from "../../concepts/research/portfolioData";
 
 const published = publicationRecords.filter(paper => paper.status === "Published").length;
-const reviewing = publicationRecords.length - published;
+const reviewing = publicationRecords.filter(paper => paper.status === "Under review").length;
 // Spelled out: in the pixel display face a "2" can read as an "8".
 const word = (n: number) => ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][n] ?? String(n);
 // Each line is a fact from the portfolio data; the "status" column is the joke.

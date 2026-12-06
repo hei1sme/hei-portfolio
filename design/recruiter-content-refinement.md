@@ -77,3 +77,10 @@ volume's chapters as published 5 Dec 2026). CosmicOptic and FCAJ links stay (rep
 public). SceneCRC-3D stays "manuscript in preparation" (owner-confirmed draft, first author).
 Left for the owner: AISTATS anonymity on public pages, the current KDD status, AI/ML resume
 reordering and the blog rewrite.
+
+Owner follow-up (2026-12-07): the KDD 2027 anomaly-detection paper was not accepted, so it is
+listed as a manuscript with no venue and its 94.3% figure is dropped; it no longer counts as
+under review. The AISTATS submission keeps its title but shows no venue while under double-blind
+review. The AI/ML resume moves Technical Skills above Experience, following the
+tech-resume-optimizer order; project order stays relevance-first (MORL second, as ML evidence).
+The first blog post gets a personal opening, a tighter excerpt and no stock closer.

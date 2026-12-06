@@ -10,7 +10,7 @@ import { publicationRecords } from "../research/portfolioData";
 // Short window names for the published papers; full titles stay in the publications section.
 const shortTitle: Record<string, string> = { smokenet: "SmokeNet", evening: "Warning Before the Evening Peak" };
 const published = publicationRecords.filter(paper => paper.status === "Published");
-const reviewing = publicationRecords.length - published.length;
+const reviewing = publicationRecords.filter(paper => paper.status === "Under review").length;
 
 // Twinkling stars over the open sky (percent of the hero); k picks the rhythm.
 const stars = [[38, 6, 0], [44, 15, 1], [52, 4, 2], [57, 19, 0], [63, 9, 1], [71, 14, 2], [78, 5, 0], [84, 21, 1], [48, 24, 2], [67, 26, 0]];

@@ -48,7 +48,7 @@ export const publicationRecords = [
     id: "device-coverage",
     year: 2027,
     status: "Under review",
-    venue: "AISTATS 2027",
+    venue: "", // venue withheld while under double-blind review
     title: "Distribution-Free Coverage of Attack Classes on Devices Absent from Training",
     role: "First author",
     authors: "Gia-Hung Nguyen Le, Thu Le, Huynh Quoc Viet",
@@ -90,8 +90,8 @@ export const publicationRecords = [
   {
     id: "anomaly",
     year: 2027,
-    status: "Under review",
-    venue: "ACM SIGKDD 2027",
+    status: "Manuscript",
+    venue: "", // not accepted at KDD 2027 (owner, 2026-12-07); no current venue
     title:
       "Trustworthy Multimodal Anomaly Detection in Time Series with Conformal Calibration and Counterfactual Attribution",
     role: "Second author",

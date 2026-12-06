@@ -25,11 +25,9 @@ Thu Le, Gia-Hung Nguyen Le, Gia-Bao Pham Hoang and Quoc Viet Huynh. “Warning B
 
 **Manuscripts under review**
 
-Gia-Hung Nguyen Le, Thu Le and Huynh Quoc Viet. “Distribution-Free Coverage of Attack Classes on Devices Absent from Training.” AISTATS 2027, under review. First author.
+Gia-Hung Nguyen Le, Thu Le and Huynh Quoc Viet. “Distribution-Free Coverage of Attack Classes on Devices Absent from Training.” Under review. First author.
 
 Gia-Hung Nguyen Le, Quoc-Viet Huynh and Thu Le. “Auditing Multi-Source Cyanobacterial Bloom Forecasts under Sparse Environmental Telemetry.” ACIIDS 2027, under review. First and corresponding author.
-
-Thu Le, Le Nguyen Gia Hung, Huynh Quoc Viet, Nguyen Hoai My and Trieu Vuong Nguyen. “Trustworthy Multimodal Anomaly Detection in Time Series with Conformal Calibration and Counterfactual Attribution.” ACM SIGKDD 2027, under review. Second author.
 
 ## Selected Research Experience
 
@@ -50,7 +48,7 @@ Jan 2026–Present · First and corresponding author · ACIIDS 2027, under revie
 
 ### Device-Held-Out Conformal Prediction
 
-First author · AISTATS 2027, under review
+First author · Manuscript under review
 
 - Co-authored a conformal prediction benchmark on CIC IoT-DIAD 2024. Compared device-weighted and device-quantile rules using 40 training, 14 calibration and 14 test devices, with no device overlap. [Code](https://github.com/SpeedyLabX/iot-diad-device-held-out).
 
@@ -62,9 +60,9 @@ Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Under submi
 
 ### Trustworthy Multimodal Anomaly Detection
 
-Jan 2026–Present · Second author · ACM SIGKDD 2027, under review
+Jan 2026–Present · Second author · Manuscript
 
-- Co-authored a leakage audit across 9 domains and the C-DLE framework for calibrated false-alarm control; reported 94.3% attribution accuracy against ground-truth anomalies.
+- Co-authored a leakage audit across 9 domains and the C-DLE framework for conformal false-alarm control.
 
 ### SceneCRC-3D: Scene-Level Risk Control for 3D Reconstruction
 

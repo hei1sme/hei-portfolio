@@ -17,7 +17,7 @@ export default function GardenBackground() {
             <li><span>December 2025 · AJCAI 2025</span><h3>The first paper.</h3><p>SmokeNet became the foundation for the environmental forecasting research that followed.</p><a href="#garden-published-paper">Publication & contribution <Icon name="external" /></a></li>
             <li><span>January–May 2026 · Certified OJT</span><h3>AI workflows at FCAJ.</h3><p>Took research into application workflows with Team NeuraX during certified OJT.</p><a href="#garden-experience">Experience & implementation <Icon name="external" /></a></li>
             <li><span>July 2026 · VAIC</span><h3>Listening to the forest.</h3><p>Built BioListen VN with Team NeuraX.ai; placed 6th in Round 1.</p></li>
-            <li><span>Current research · Under review</span><h3>Questions of trust.</h3><p>{manuscriptsUnderReview.length} manuscripts under review cover bloom forecasting, calibration on held-out IoT devices and multimodal anomaly detection.</p><a href="#garden-publications">Titles, authors & status <Icon name="external" /></a></li>
+            <li><span>Current research · Under review</span><h3>Questions of trust.</h3><p>{manuscriptsUnderReview.length} manuscripts under review cover bloom forecasting and calibration on held-out IoT devices. I also co-authored work on multimodal anomaly detection.</p><a href="#garden-publications">Titles, authors & status <Icon name="external" /></a></li>
           </ol>
         </div>
         <p className="garden-research-context"><a href="https://github.com/SpeedyLabX" target="_blank" rel="noreferrer">More from SpeedyLabX on GitHub <Icon name="external" /></a></p>

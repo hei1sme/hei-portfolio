@@ -15,9 +15,9 @@ const firstAuthor = publicationRecords.filter(paper => paper.role.startsWith("Fi
 
 // Each theme points only at work already listed on this page or in the portfolio.
 const interests = [
-  { title: "Explainable AI", text: "Explaining individual forecasts with attribution and counterfactuals: SHAP, Integrated Gradients and DiCE.", evidence: [["SmokeNet paper", "#paper-smokenet"], ["Anomaly attribution (under review)", "#paper-anomaly"]] },
+  { title: "Explainable AI", text: "Explaining individual forecasts with attribution and counterfactuals: SHAP, Integrated Gradients and DiCE.", evidence: [["SmokeNet paper", "#paper-smokenet"], ["Anomaly attribution (manuscript)", "#paper-anomaly"]] },
   { title: "Forecasting for health & environment", text: "Air-quality and bloom forecasts that turn into warnings people can act on, evaluated chronologically.", evidence: [["SmokeNet", "#paper-smokenet"], ["Evening peak alerts", "#paper-evening"], ["Bloom audit (under review)", "#paper-bloom"]] },
-  { title: "Reliability on held-out data", text: "Calibration and conformal coverage when the test devices, sites or conditions were never seen in training.", evidence: [["Held-out IoT devices (under review)", "#paper-device-coverage"], ["Conformal anomaly detection (under review)", "#paper-anomaly"]] },
+  { title: "Reliability on held-out data", text: "Calibration and conformal coverage when the test devices, sites or conditions were never seen in training.", evidence: [["Held-out IoT devices (under review)", "#paper-device-coverage"], ["Conformal anomaly detection (manuscript)", "#paper-anomaly"]] },
 ];
 
 // Dated facts only; dates come from Crossref records and the portfolio's experience entries.
@@ -38,7 +38,7 @@ export default function ResearchPage() {
         <p>I study how far model explanations and forecasts can be trusted, from explainable AI to reliability on data a model has never seen.</p>
         <ul className="portfolio-research-stats" aria-label="Publication summary">
           <li><strong>{published}</strong> published</li>
-          <li><strong>{publicationRecords.length - published}</strong> under review</li>
+          <li><strong>{publicationRecords.filter(paper => paper.status === "Under review").length}</strong> under review</li>
           <li><strong>{firstAuthor}</strong> as first author</li>
         </ul>
       </div>

@@ -597,22 +597,6 @@
   transform: translateY(calc(var(--garden-scroll) * 60px));
 }
 .hero-wordmark text { font: 700 200px/1 var(--terminal-display), monospace; fill: url(#hero-wordmark-fill); letter-spacing: -4px; }
-.hero-sticker {
-  position: absolute;
-  z-index: 4;
-  left: 5%;
-  bottom: clamp(70px, 8.5vw, 132px);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  padding: 8px 12px 7px;
-  font: 700 15px/1 var(--terminal-display), monospace;
-  color: var(--ink);
-  background: var(--leaf);
-  box-shadow: 3px 3px 0 var(--cobalt);
-  transform: rotate(-6deg);
-}
 .hero-badge {
   position: absolute;
   z-index: 4;
@@ -654,7 +638,7 @@
 .hero-badge-row b { font-weight: 800; font-variant-numeric: tabular-nums; }
 @media (max-width: 1100px) { .hero-badge { width: 140px; } .hero-badge-strap { height: 70px; } }
 @media (max-width: 900px) {
-  .hero-badge, .hero-sticker { display: none; }
+
   .portfolio-home[data-terminal="true"] .garden-hero { min-height: 0; padding-bottom: 70px; }
   .hero-wordmark { bottom: 12px; }
   .portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] { width: 100%; transform: none; }
@@ -666,3 +650,63 @@
 /* Keep the hanging card clear of the CRT: the desk column stops before the card's lane. */
 @media (min-width: 901px) { .portfolio-home[data-terminal="true"] .garden-hero { padding-right: clamp(170px, 15vw, 240px); } }
 @media (min-width: 901px) { .portfolio-home[data-terminal="true"] .garden-intro h1 { font-size: clamp(36px, 4.3vw, 76px); } }
+
+/* Hero stage, second pass: the desk stands on the name and the whole stage fits the first screen. */
+@media (min-width: 901px) {
+  .portfolio-home[data-terminal="true"] .garden-hero {
+    height: calc(100svh - 106px);
+    min-height: 600px;
+    max-height: 1000px;
+    padding-top: clamp(24px, 4svh, 60px);
+    padding-bottom: 4.6vw;
+    padding-right: clamp(200px, 15vw, 250px);
+  }
+  /* Keep the copy clear of the letters; the wordmark is about 14.25vw tall. */
+  .portfolio-home[data-terminal="true"] .garden-intro { align-self: center; padding-bottom: 9vw; }
+  .portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] {
+    align-self: end;
+    width: min(100%, calc(100svh - 106px - 4.6vw - 40px) * 900 / 730);
+  }
+}
+.hero-badge { width: 196px; }
+.hero-badge-card { gap: 6px; padding: 13px 14px 15px; }
+.hero-badge-top { gap: 10px; }
+.hero-badge-top b { font-size: 13px; }
+.hero-badge-top span { flex: none; padding-top: 1px; }
+.hero-badge-photo { width: 84px; height: 98px; }
+.hero-badge-name { font-size: 14px; }
+.hero-badge-row { font-size: 11px; padding: 4px 0 3px; }
+@media (max-width: 1100px) { .hero-badge { width: 178px; } .hero-badge-strap { height: 64px; } }
+/* Phones: the card stays, flat and still, as a compact row above the name. */
+@media (max-width: 900px) {
+  .portfolio-home[data-terminal="true"] .garden-hero { padding-bottom: calc(14.25vw + 22px); }
+  .portfolio-home[data-terminal="true"] .garden-hero .hero-badge {
+    position: relative;
+    top: auto;
+    right: auto;
+    order: 5;
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    margin: 18px auto 0;
+    transform: none;
+  }
+  .hero-badge-strap, .hero-badge-clip { display: none; }
+  .hero-badge-card { grid-template-columns: 74px 1fr; column-gap: 14px; row-gap: 2px; align-items: center; }
+  .hero-badge-top { grid-column: 1 / -1; margin-bottom: 6px; }
+  .hero-badge-photo { grid-row: 2 / span 5; width: 74px; height: 88px; margin: 0; }
+  .hero-badge-name { text-align: left; }
+}
+/* The drawing's lower band is empty, so sink it until the desk legs and trail stand in the letters. */
+@media (min-width: 901px) {
+  .portfolio-home[data-terminal="true"] .garden-hero-art[data-scene="botanical"] { margin-bottom: -7vw; }
+  .portfolio-home[data-terminal="true"] .garden-hero-actions a { white-space: nowrap; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .portfolio-home[data-terminal="true"] .garden-hero { padding-right: 170px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero-badge { width: 158px; right: 14px; }
+  .hero-badge-photo { width: 70px; height: 82px; }
+  .hero-badge-name { font-size: 12.5px; }
+  .hero-badge-row { font-size: 10.5px; }
+}
+@media (max-width: 900px) { .hero-wordmark { transform: none; } .portfolio-home[data-terminal="true"] .garden-hero .hero-badge { margin-top: 4px; } }

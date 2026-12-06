@@ -230,7 +230,6 @@ export default function GardenPortfolio({ posts, background, publications, exper
               <defs><linearGradient id="hero-wordmark-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff4dc" stopOpacity=".95" /><stop offset=".55" stopColor="#a8c2eb" stopOpacity=".45" /><stop offset="1" stopColor="#a8c2eb" stopOpacity="0" /></linearGradient></defs>
               <text x="8" y="190" textLength="1384" lengthAdjust="spacingAndGlyphs">GIA HUNG</text>
             </svg>
-            <p className="hero-sticker" aria-hidden="true">hi, I&apos;m hei <Icon name="spark" size={16} /></p>
             <HeroBadge />
           </> : null}
           {!terminal && <div className="garden-hero-bottom">

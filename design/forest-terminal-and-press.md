@@ -74,9 +74,12 @@ and brand kit.
   (motionsites.ai/?prompt=laptop-portfolio) for structure only, no MotionSites media: a giant
   pixel "GIA HUNG" wordmark sits behind the desk and fades at its feet; a lanyard researcher
   card (`HeroBadge`, facts from `portfolioData`, links to `/research`) swings toward the pointer
-  on a damped spring; scrolling pushes the desk toward the CRT. A rotated "hi, I'm hei" sticker
-  marks the wordmark. Pause and reduced motion hold everything still; mobile drops the card and
-  sticker and keeps the wordmark.
+  on a damped spring; scrolling pushes the desk toward the CRT. Pause and reduced motion hold
+  everything still. Second pass: the desk sinks so its legs and the duck's trail stand in the
+  letters, and the stage fits the first screen at 1440x900 and 1024x768; the drawing's corner
+  brackets, crosshair and ruler are gone (empty back/front groups stay because the shared
+  runtime moves the duck with the middle layer); the card is larger with 11px rows; the
+  sticker is cut; phones show the card as a flat row above the wordmark.
 - The previous vector workspace is at `/?scene=workspace-classic`. The courtyard
   and sculpture comparisons remain at `/?scene=botanical`, `/?scene=sculpture` and
   `/?sculpture=leaves`.

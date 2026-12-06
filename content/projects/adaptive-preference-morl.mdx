@@ -1,45 +1,45 @@
 ---
-title: "Preference-Conditioned Multi-Objective RL"
+title: "Boundary Preference Sampling for Multi-Objective RL"
 date: "2026-12-07"
-summary: "One reinforcement-learning policy that takes a preference vector and trades objectives off on request. PCQN and PPO on Minecart and MO-LunarLander, with frozen protocols and a locked final test. Paper in preparation."
+summary: "When does it help to train a preference-conditioned PPO learner on boundary trade-offs? A controlled comparison of three preference-sampling rules with paired seeds and a frozen analysis plan. Paper in preparation; I am lead and corresponding author."
 image: "/images/project/morl-architecture.svg"
 tags: ['Reinforcement Learning', 'Multi-Objective RL', 'Reproducible ML']
-technologies: ['PyTorch', 'PPO', 'PCQN', 'MO-Gymnasium', 'pymoo', 'Rich']
+technologies: ['PyTorch', 'PPO', 'MO-Gymnasium', 'pymoo', 'Kaggle', 'Rich']
 ---
 
 ## Overview
 
 Many control problems have more than one goal: deliver more ore or burn less fuel, land softly or save the engines. A preference-conditioned policy receives the observation **and** a preference vector `w`, so one network can serve different trade-offs instead of training one policy per weighting.
 
-The project started as a course research project at FPT University and continues as a paper in preparation at **SpeedyLabX**. I am first author.
+During training, the learner only sees the preferences it is given. This paper asks **when it helps to sample boundary preferences**, the trade-offs that favour one or a few objectives, rather than spreading samples evenly.
 
-## What I built
+The paper is in preparation at **SpeedyLabX**. I am lead and corresponding author, with Quoc Viet Huynh and Hoai Nam Ngo.
 
-- The system architecture for training, evaluation and validation audits.
-- The interactive inference demo: a two-panel browser view of a frozen policy acting under a chosen preference.
-- The terminal training monitor.
+## Study design
 
-## Method
+- **Three sampling rules, one learner.** A uniform Dirichlet, a sparse Dirichlet(0.25), and a face-balanced mixture with 25% exact-vertex and 25% sparse-face episodes, all inside the same PPO learner.
+- **Matched and paired.** Equal budgets, paired seeds and matched hardware for every comparison.
+- **Three benchmarks.** Fruit Tree with 3 to 6 objectives and an exact oracle, Minecart (3 objectives) and MO-LunarLander (4 objectives).
+- **Frozen before reading.** The protocol, its decision rules and the analysis code were fixed before any outcome was opened. The final test stays locked during development.
 
-- **Environments.** Minecart (`minecart-v0`, three objectives: two ores against fuel) and MO-LunarLander (`mo-lunar-lander-v3`, four objectives covering landing, shaping and engine costs).
-- **Algorithms.** A preference-conditioned vector Q-network (PCQN) with Double-DQN targets and several replay schemes, and on-policy PPO with a vector critic.
-- **Evaluation.** Exact hypervolume, expected utility, scalarized regret and per-objective controllability, computed by deterministic, fail-closed auditors.
-- **Protocol.** Protocols, seeds and checkpoint hashes are frozen before results are read. The final-test split is never used for tuning, normalization or checkpoint selection.
+## What I did
 
-## Recorded results
+- Lead the paper: study design, theory and the audit gates that run before any comparison is read.
+- Ran the matched-hardware paired sweeps and the vertex-specialist anchor runs, on a local RTX 4060 and Kaggle.
 
-All results below are development and validation records. The final test has not been opened.
+## Where it started
 
-- **Minecart, PPO.** Three fresh training seeds of 4M interactions each. Every seed made **10/10 deliveries** in both task profiles and both inference modes.
-- **MO-LunarLander, PPO.** Two fresh training seeds of 4M interactions each. Every seed made **10/10 helipad landings** at the trained preference in both inference modes.
-- **PCQN studies.** Several off-policy variants failed their predeclared qualification gates. They are kept in full, with root-cause notes, as negative results.
+The repository grew from a course project at FPT University, led by Huynh Quoc Viet, in which I designed the system architecture and built the interactive inference demo. That project produced the PCQN and PPO implementations, the evaluation auditors and these results, all on development and validation data:
+
+- **Minecart, PPO.** Every one of 3 fresh seeds, 4M interactions each, made **10/10 deliveries**.
+- **MO-LunarLander, PPO.** Every one of 2 fresh seeds made **10/10 helipad landings** at the trained preference.
+- **PCQN.** Several off-policy variants failed their predeclared gates; they are kept as negative results.
 
 ## Limitations
 
-- An advantage for adaptive preference allocation, the original research question, is **not established**.
-- The PPO results show competence at the trained preferences. They do not show competence at every trade-off or robustness to changed dynamics.
-- The main paired experiments are still running, so the paper's central comparison has no reported outcome yet.
+- The paper's comparison is not reported here before submission.
+- The course study did not establish an advantage for adaptive preference allocation, and its PPO results cover the trained preferences, not every trade-off.
 
 ## Links
 
-- [Source code on GitHub](https://github.com/SpeedyLabX/adaptive-preference-morl) (MIT licence)
+- [Source code and development evidence on GitHub](https://github.com/SpeedyLabX/adaptive-preference-morl) (MIT licence)

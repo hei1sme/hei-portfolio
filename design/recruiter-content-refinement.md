@@ -52,12 +52,14 @@ physical-device or cross-browser certification.
 Owner-confirmed lineup: SmokeNet, Evening Peak, Preference MORL and SceneCRC-3D. MERR-GAT,
 Vietnamese ASR and PPE moved to `archivedProjectRecords`; their case pages are unchanged.
 
-- MORL: owner confirms first author; started as a course project, now a paper in
-  preparation (venue undecided, so none is named). Facts come from the public
-  `SpeedyLabX/adaptive-preference-morl` README: PPO validation results only, failed PCQN gates
-  disclosed, final test locked. The figure is the repository's own architecture diagram.
+- MORL: the repository README (7 Dec 2026) lists the owner as lead and corresponding author of
+  the Stage 1A boundary-preference-sampling paper (with Quoc Viet Huynh and Hoai Nam Ngo); the
+  owner confirmed first author. It grew from a course project led by Huynh Quoc Viet, where the
+  owner did architecture, demo and systems. Venue undecided, so none is named, and the paper's
+  comparison is not reported before submission. The 10/10 PPO results are labelled as course
+  validation evidence; failed PCQN gates are disclosed. Dates start Oct 2026 (earliest record).
+- Evening Peak contribution, owner-confirmed: worked on the study with a mentor, as second author.
 - SceneCRC-3D: owner confirms an unsubmitted draft, first author with Quoc-Viet Huynh. The
   repository is private, so there is no code link, no draft title and no draft numbers; the
   figure is a labelled method schematic.
-- Evening Peak: the owner's contribution is not yet supplied, so "What I worked on" is hidden
-  for it. Its code link was removed because GitHub could not resolve the repository.
+- Evening Peak: its code link was removed because GitHub could not resolve the repository.

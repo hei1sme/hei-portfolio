@@ -33,11 +33,11 @@ Jun–Nov 2025 · First & Corresponding Author · Published at AJCAI 2025
 - Designed a Transformer for next-day PM2.5 from 48 h of history, explained with SHAP, IG and DiCE.
 - Published result: MAE 0.7470 µg/m3, R2 0.9545 on the held-out 2024 test year. [Code](https://github.com/SpeedyLabX/melbourne-air-quality-forecast).
 
-### Preference-Conditioned Multi-Objective RL
+### Boundary Preference Sampling for Multi-Objective RL
 
-2026–Present · First author · SpeedyLabX · Paper in preparation
+Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Paper in preparation
 
-- Built the training, evaluation and audit architecture and a demo for PCQN and PPO policies; in validation every PPO seed made 10/10 Minecart deliveries and Lunar landings. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
+- Lead a paired-seed PPO study of preference sampling on 3 environments; earlier built the course project's training/evaluation architecture and demo. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
 
 ### AgroTwin — NASA Space Apps Challenge 2026
 

@@ -48,7 +48,7 @@ const NeuralBreach = dynamic(() => import("../../components/NeuralBreach"), { ss
 const projectEvidence = {
   smokenet: ["Next-day PM₂.₅ forecasts", "Published · AJCAI 2025 · Chronological evaluation"],
   evening: ["52.4% of exposure missed by daily alerts", "Published · AJCAI 2026 · Exposure-scored warnings"],
-  morl: ["10/10 PPO deliveries and landings", "Paper in preparation · Final test still locked"],
+  morl: ["3 sampling rules, paired seeds", "Paper in preparation · Lead author · Final test locked"],
   scenecrc: ["Scene-level risk control for 3D", "Manuscript in preparation · No results claimed yet"],
 };
 // Figures drawn as schematics rather than taken from a paper or repository.

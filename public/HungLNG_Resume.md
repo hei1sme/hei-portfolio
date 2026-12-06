@@ -53,11 +53,11 @@ First author · AISTATS 2027, under review
 
 - Co-authored a conformal prediction benchmark on CIC IoT-DIAD 2024. Compared device-weighted and device-quantile rules using 40 training, 14 calibration and 14 test devices, with no device overlap. [Code](https://github.com/SpeedyLabX/iot-diad-device-held-out).
 
-### Preference-Conditioned Multi-Objective RL
+### Boundary Preference Sampling for Multi-Objective RL
 
-2026–Present · First author · SpeedyLabX · Paper in preparation
+Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Paper in preparation
 
-- Built the training/evaluation architecture and demo; every PPO validation seed made 10/10 deliveries and landings, and failed PCQN gates are reported. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
+- Lead a comparison of 3 preference-sampling rules in one PPO learner at matched budgets and paired seeds on Fruit Tree, Minecart and MO-LunarLander, analysis frozen in advance. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
 
 ### Trustworthy Multimodal Anomaly Detection
 

@@ -63,3 +63,17 @@ Vietnamese ASR and PPE moved to `archivedProjectRecords`; their case pages are u
   repository is private, so there is no code link, no draft title and no draft numbers; the
   figure is a labelled method schematic.
 - Evening Peak: its code link was removed because GitHub could not resolve the repository.
+
+## Codex deep check (2026-12-07)
+
+Applied after verification: MORL status follows the source repository's `research/state.json`
+(under submission, one-shot final test done); Evening Peak's disputed 1-day MAE is off the CV
+and its dead code link is off the publication record; softer wording where claims exceeded
+evidence (SmokeNet loss, ASR corpus split, MERR attribution planned, PPE summary, AgroTwin 6/8,
+FCAJ OJT period); Markdown CV runs repaired.
+
+Not applied, with reasons: Evening Peak stays "Published" (DOI resolves; Springer lists the
+volume's chapters as published 5 Dec 2026). CosmicOptic and FCAJ links stay (repositories are
+public). SceneCRC-3D stays "manuscript in preparation" (owner-confirmed draft, first author).
+Left for the owner: AISTATS anonymity on public pages, the current KDD status, AI/ML resume
+reordering and the blog rewrite.

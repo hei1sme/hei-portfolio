@@ -4,7 +4,8 @@ AI undergraduate researcher | Explainable AI & multimodal learning
 
 Research interests: explainable AI and model reliability when data changes.
 
-heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam github.com/hei1sme | heiisme.me | linkedin.com/in/le-nguyen-gia-hung
+heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam  
+github.com/hei1sme | heiisme.me | linkedin.com/in/le-nguyen-gia-hung
 
 ORCID: 0009-0003-7120-8167 | Google Scholar: iGODAQYAAAAJ
 
@@ -55,9 +56,9 @@ First author · AISTATS 2027, under review
 
 ### Boundary Preference Sampling for Multi-Objective RL
 
-Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Paper in preparation
+Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Under submission
 
-- Lead a comparison of 3 preference-sampling rules in one PPO learner at matched budgets and paired seeds on Fruit Tree, Minecart and MO-LunarLander, analysis frozen in advance. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
+- Lead a comparison of 3 preference-sampling rules in one PPO learner at matched budgets and paired seeds on Fruit Tree, Minecart and MO-LunarLander; ran the locked final test once. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
 
 ### Trustworthy Multimodal Anomaly Detection
 
@@ -71,7 +72,7 @@ Jan 2026–Present · Second author · ACM SIGKDD 2027, under review
 
 - Study when the share of wrong points kept by a frozen feed-forward 3D model can be certified, calibrating over whole scenes rather than treating pixels as independent samples.
 
-**Other research.** Second author on health-centred air-quality alerts: the study reported 1-day-ahead MAE 3.19 µg/m3 and R2 = 0.54 in Canterbury.
+**Other research.** Second author, AJCAI 2026: measured how much above-guideline PM2.5 exposure daily alerts can cover.
 
 **Earlier projects.** MERR-GAT emotion recognition (second and corresponding author, in progress): text modeling for WavLM + Compact Conformer, BERT/RoBERTa and GAT fusion. Vietnamese ASR (co-author): a 5.4M-parameter CNN–BiLSTM/CTC model on a 745-hour corpus, reported WER 33.09% and CER 15.28%. Course project: 9-class YOLOv8 PPE detection with a Streamlit webcam interface.
 
@@ -83,11 +84,18 @@ Aug–Oct 2026 · Scale AI platform
 
 - Compared two voice models in live Vietnamese interactions; rated naturalness, engagement, audio quality, helpfulness and conversational dynamics; wrote rationales in English.
 
-First Cloud AI Journey — NutriTrack Jan – May 2026 FCAJ Cloud Intern, Team NeuraX AWS Vietnam program
+### First Cloud AI Journey · NutriTrack
 
-• Developed recipe-generation and AI-coaching workflows using Amazon Bedrock and AWS Lambda, structured JSON responses and DynamoDB user context. • Collaborated on AppSync integration; documented timeout handling and workshops. Report. SpeedyLabX Student Research Group Jan 2025 – Present Founder & Student Lead FPT University
+Jan–May 2026 · FCAJ Cloud Intern, Team NeuraX · AWS Vietnam program
 
-• Lead a 10-member undergraduate group through technical workshops, paper reading and shared research and submission workflows.
+- Developed recipe-generation and AI-coaching workflows using Amazon Bedrock and AWS Lambda, structured JSON responses and DynamoDB user context.
+- Collaborated on AppSync integration; documented timeout handling and workshops. [Internship report](https://hei1sme.github.io/hei-FCAJ-intership-report/).
+
+### SpeedyLabX Student Research Group
+
+Jan 2025–Present · Founder & Student Lead · FPT University
+
+- Lead a 10-member undergraduate group through technical workshops, paper reading and shared research and submission workflows.
 
 ## Hackathon Projects & Competitions
 
@@ -98,15 +106,25 @@ Nov 2026 · Team Lead · NeuraX · Participant, 14–15 November 2026
 - Led product scope and core data/AI integration for a NASA POWER crop-rotation prototype with cited evidence and visible uncertainty.
 - [Code](https://github.com/NeuraX-Lab/AgroTwin) · [Demo](https://agrotwin-fieldshift.vercel.app/)
 
-BioListen VN — Vietnam AI Innovation Challenge Jul 2026 UI & LLM; placed 6th in Round 1 Team NeuraX.ai
+### BioListen VN — Vietnam AI Innovation Challenge
 
-• Built monitoring views for audio input, spectrograms and alerts; integrated API data and Vietnamese ranger-report prompts. Next.js, TypeScript, FastAPI/Groq stack. Code. CosmicOptic — NASA Space Apps Challenge Oct 2025 Frontend & Backend Developer Hackathon participant
+Jul 2026 · UI & LLM · Team NeuraX.ai · Placed 6th in Round 1
 
-• Built React/D3 light-curve views and a FastAPI backend; demonstrated the inference interface with synthetic signals. Code. Also participated: FPT Hackathon 2025 (algorithmic programming); FPT University AI Hackathon (TeamFinder, a course-teammate website).
+- Built monitoring views for audio input, spectrograms and alerts; integrated API data and Vietnamese ranger-report prompts. Next.js, TypeScript, FastAPI/Groq stack. [Code](https://github.com/hei1sme/BioListen-VN).
+
+### CosmicOptic — NASA Space Apps Challenge
+
+Oct 2025 · Frontend & Backend Developer · Hackathon participant
+
+- Built React/D3 light-curve views and a FastAPI backend; demonstrated the inference interface with synthetic signals. [Code](https://github.com/hei1sme/cosmicoptic-webapp).
+
+**Also participated:** FPT Hackathon 2025 (algorithmic programming); FPT University AI Hackathon (TeamFinder, a course-teammate website).
 
 ## Skills
 
-Languages & frameworks: Python, SQL/PostgreSQL, TypeScript, React, FastAPI. ML & evaluation: PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV; SHAP, Integrated Gradients, DiCE, chronological evaluation. Data & tools: Pandas, NumPy, Git, Docker, Linux; Bedrock, Lambda, DynamoDB, AppSync.
+- **Languages & frameworks:** Python, SQL/PostgreSQL, TypeScript, React, FastAPI.
+- **ML & evaluation:** PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV; SHAP, Integrated Gradients, DiCE, chronological evaluation.
+- **Data & tools:** Pandas, NumPy, Git, Docker, Linux; Bedrock, Lambda, DynamoDB, AppSync.
 
 
 ## Source and profile links

@@ -24,7 +24,7 @@ export const appliedProjects: ResearchProject[] = [
       "Collaborated on AppSync integration and timeout handling with the application developer.",
       "Documented the implementation and technical workshop handover in the internship report.",
     ],
-    evaluation: "The internship worklogs document AI integration, end-to-end demonstrations and workshop delivery. The certified OJT period is January–May 2026; continued community involvement is separate from this completed training period.",
+    evaluation: "The internship worklogs document AI integration, end-to-end demonstrations and workshop delivery. The certified on-the-job training period was January–May 2026; continued community involvement is separate.",
     limitation: "This was a training project. Production usage, latency and operating costs were not measured.",
     href: "/projects/nutritrack-ai-workflows",
     paper: "",
@@ -44,7 +44,7 @@ export const appliedProjects: ResearchProject[] = [
     metrics: [
       { value: "Team lead", label: "My role · NeuraX" },
       { value: "14–15 Nov 2026", label: "Space Apps participation" },
-      { value: "Cited or declined", label: "Evidence-gated answers" },
+      { value: "6/8", label: "Unsupported questions declined" },
     ],
     contributions: [
       "Led the NeuraX team and defined the product scope, rotation-comparison workflow, explanation requirements and acceptance criteria.",

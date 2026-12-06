@@ -1,7 +1,7 @@
 ---
 title: "Boundary Preference Sampling for Multi-Objective RL"
 date: "2026-12-07"
-summary: "When does it help to train a preference-conditioned PPO learner on boundary trade-offs? A controlled comparison of three preference-sampling rules with paired seeds and a frozen analysis plan. Paper in preparation; I am lead and corresponding author."
+summary: "When does it help to train a preference-conditioned PPO learner on boundary trade-offs? A controlled comparison of three preference-sampling rules with paired seeds and a frozen analysis plan. Under submission; I am lead and corresponding author."
 image: "/images/project/morl-architecture.svg"
 tags: ['Reinforcement Learning', 'Multi-Objective RL', 'Reproducible ML']
 technologies: ['PyTorch', 'PPO', 'MO-Gymnasium', 'pymoo', 'Kaggle', 'Rich']
@@ -13,14 +13,14 @@ Many control problems have more than one goal: deliver more ore or burn less fue
 
 During training, the learner only sees the preferences it is given. This paper asks **when it helps to sample boundary preferences**, the trade-offs that favour one or a few objectives, rather than spreading samples evenly.
 
-The paper is in preparation at **SpeedyLabX**. I am lead and corresponding author, with Quoc Viet Huynh and Hoai Nam Ngo.
+The paper is under submission, from **SpeedyLabX**. I am lead and corresponding author, with Quoc Viet Huynh and Hoai Nam Ngo.
 
 ## Study design
 
 - **Three sampling rules, one learner.** A uniform Dirichlet, a sparse Dirichlet(0.25), and a face-balanced mixture with 25% exact-vertex and 25% sparse-face episodes, all inside the same PPO learner.
 - **Matched and paired.** Equal budgets, paired seeds and matched hardware for every comparison.
 - **Three benchmarks.** Fruit Tree with 3 to 6 objectives and an exact oracle, Minecart (3 objectives) and MO-LunarLander (4 objectives).
-- **Frozen before reading.** The protocol, its decision rules and the analysis code were fixed before any outcome was opened. The final test stays locked during development.
+- **Frozen before the main runs.** The protocol and decision rules were fixed in advance; the analysis was frozen after six pilot runs, before the main sweep. The locked final test was then run once.
 
 ## What I did
 
@@ -37,7 +37,7 @@ The repository grew from a course project at FPT University, led by Huynh Quoc V
 
 ## Limitations
 
-- The paper's comparison is not reported here before submission.
+- Final-test results accompany the submission and are not summarised here. The public repository holds the development evidence.
 - The course study did not establish an advantage for adaptive preference allocation, and its PPO results cover the trained preferences, not every trade-off.
 
 ## Links

@@ -4,7 +4,8 @@ AI undergraduate | Applied machine learning & AI systems
 
 First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). Second author, published in AJCAI 2026 proceedings. [DOI: 10.1007/978-981-92-8964-6_70](https://doi.org/10.1007/978-981-92-8964-6_70). Three manuscripts under review.
 
-heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam github.com/hei1sme | heiisme.me | linkedin.com/in/le-nguyen-gia-hung
+heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam  
+github.com/hei1sme | heiisme.me | linkedin.com/in/le-nguyen-gia-hung
 
 ## Education
 
@@ -20,9 +21,12 @@ Aug–Oct 2026 · Scale AI platform
 
 - Compared two voice models in live Vietnamese interactions; rated naturalness, engagement, audio quality, helpfulness and conversational dynamics; wrote rationales in English.
 
-First Cloud AI Journey — NutriTrack Jan – May 2026 FCAJ Cloud Intern, Team NeuraX AWS Vietnam program
+### First Cloud AI Journey · NutriTrack
 
-• Developed recipe-generation and coaching workflows with Amazon Bedrock, AWS Lambda and DynamoDB user context; returned structured JSON for the application. • Collaborated on AppSync integration and timeouts; documented workshops. Report.
+Jan–May 2026 · FCAJ Cloud Intern, Team NeuraX · AWS Vietnam program
+
+- Developed recipe-generation and coaching workflows with Amazon Bedrock, AWS Lambda and DynamoDB user context; returned structured JSON for the application.
+- Collaborated on AppSync integration and timeouts; documented workshops. [Internship report](https://hei1sme.github.io/hei-FCAJ-intership-report/).
 
 ## Selected Research & Projects
 
@@ -35,7 +39,7 @@ Jun–Nov 2025 · First & Corresponding Author · Published at AJCAI 2025
 
 ### Boundary Preference Sampling for Multi-Objective RL
 
-Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Paper in preparation
+Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Under submission
 
 - Lead a paired-seed PPO study of preference sampling on 3 environments; earlier built the course project's training/evaluation architecture and demo. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
 
@@ -60,13 +64,17 @@ Oct 2025 · Frontend & Backend Developer
 
 ## Leadership
 
-SpeedyLabX, FPT University Jan 2025 – Present Founder & Student Lead
+### SpeedyLabX, FPT University
 
-• Lead a 10-member undergraduate group through workshops, paper reading and submissions.
+Jan 2025–Present · Founder & Student Lead
+
+- Lead a 10-member undergraduate group through workshops, paper reading and submissions.
 
 ## Technical Skills
 
-Languages & frameworks: Python, SQL/PostgreSQL, TypeScript, React, FastAPI. Machine learning: PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV; SHAP, Integrated Gradients, chronological evaluation. Cloud & tools: Bedrock, Lambda, DynamoDB, AppSync; Git, Docker, Linux, Pandas, NumPy.
+- **Languages & frameworks:** Python, SQL/PostgreSQL, TypeScript, React, FastAPI.
+- **Machine learning:** PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV; SHAP, Integrated Gradients, chronological evaluation.
+- **Cloud & tools:** Bedrock, Lambda, DynamoDB, AppSync; Git, Docker, Linux, Pandas, NumPy.
 
 ## Source and profile links
 

@@ -84,7 +84,7 @@ export const publicationRecords = [
     methods: "Five estimators · Isotonic calibration · Four attribution methods · Exposure & day coverage",
     caseStudy: "/projects/evening-peak-air-quality-alerts",
     // Owner-provided repository; it returned 404 on 2026-12-06 and goes live when made public.
-    source: "https://github.com/SpeedyLabX/warning-before-the-evening-peak",
+    source: "", // repository not public yet (GitHub could not resolve it on 2026-12-07)
     figure: { src: "/images/project/evening-peak-pipeline.webp", width: 2382, height: 916, alt: "Warning pipeline from the paper: monitors, reanalysis, forecasts and network data feed a daily panel; five estimators, calibration and attribution issue or hold a warning and its reasons, scored by exposure, days and fidelity", label: "Inspect the pipeline", name: "Evening peak", caption: "From four data streams to a warning scored by the exposure it covers." },
   },
   {
@@ -168,18 +168,18 @@ export const projectRecords: ResearchProject[] = [
     id: "morl",
     name: "Preference MORL",
     category: "Research",
-    status: "Paper in preparation",
+    status: "Under submission",
     role: "Lead & corresponding author · SpeedyLabX",
     question: "When does sampling boundary preferences help an on-policy multi-objective learner?",
     description:
-      "A controlled comparison of three preference-sampling rules inside one PPO learner, at matched budgets and paired seeds, with the analysis plan frozen before results were read.",
+      "A controlled comparison of three preference-sampling rules inside one PPO learner, at matched budgets and paired seeds, with the analysis frozen before the main runs.",
     image: "/images/project/morl-architecture.svg",
     visualCaption: "Implemented training, evaluation and demo paths (repository figure) · Open to inspect",
     stack: ["PyTorch", "PPO", "MO-Gymnasium", "pymoo", "Kaggle / RTX 4060"],
     metrics: [
       { value: "3", label: "Preference-sampling rules compared" },
       { value: "d = 3–6", label: "Objectives in Fruit Tree, with an exact oracle" },
-      { value: "Frozen", label: "Analysis plan fixed before outcomes" },
+      { value: "1", label: "Locked final test, run once" },
     ],
     contributions: [
       "Lead the paper: study design, theory and the audit gates that run before any comparison is read.",
@@ -187,9 +187,9 @@ export const projectRecords: ResearchProject[] = [
       "In the course project it grew from, designed the system architecture and built the interactive demo.",
     ],
     evaluation:
-      "Development splits only, with the final test locked. Paired seeds and matched budgets on Fruit Tree, Minecart and MO-LunarLander; analysis code was written before outcomes were read. In the earlier course project, every fresh PPO seed made 10/10 Minecart deliveries and Lunar landings.",
+      "Paired seeds and matched budgets on Fruit Tree, Minecart and MO-LunarLander. The analysis was frozen after six pilot runs, before the main sweep, and the locked final test was run once. In the earlier course project, every fresh PPO seed made 10/10 Minecart deliveries and Lunar landings.",
     limitation:
-      "The paper's comparison is not reported here before submission. The earlier course study did not establish an advantage for adaptive preference allocation; its failed PCQN gates are kept as negative results.",
+      "Final-test results accompany the submission and are not summarised here. The earlier course study did not establish an advantage for adaptive preference allocation; its failed PCQN gates are kept as negative results.",
     href: "/projects/adaptive-preference-morl",
     paper: "",
     source: "https://github.com/SpeedyLabX/adaptive-preference-morl",
@@ -276,7 +276,7 @@ export const archivedProjectRecords: ResearchProject[] = [
     ],
     contributions: [
       "Built a 4-layer CNN frontend and 3-layer residual BiLSTM encoder.",
-      "Trained on a 745-hour Vietnamese speech corpus with CTC loss.",
+      "Trained the model with CTC on Vietnamese speech from a 745-hour corpus.",
       "Compared against PhoWhisper to investigate the efficiency–accuracy trade-off.",
     ],
     evaluation:

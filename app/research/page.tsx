@@ -27,7 +27,7 @@ const log = [
   ["2026-07", "BioListen VN with Team NeuraX.ai placed 6th in Round 1 of VAIC."],
   ["2026-01", "Certified OJT with First Cloud AI Journey, Jan–May 2026: NutriTrack AI workflows with Team NeuraX."],
   ["2025-11", "SmokeNet published in AI 2025 (AJCAI 2025), Springer. First & corresponding author."],
-  ["2025-01", "Founded SpeedyLabX, a 10-member undergraduate research group at FPT University."],
+  ["2025-01", "Founded SpeedyLabX, a student-led AI research collective at FPT University, Vietnam."],
 ];
 
 export default function ResearchPage() {

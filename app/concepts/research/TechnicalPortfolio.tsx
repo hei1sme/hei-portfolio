@@ -500,16 +500,17 @@ function ResearchJourney({ running }: { running: boolean }) {
           <span className="r-context">2025 / SpeedyLabX</span>
           <h3>Build a place to figure things out.</h3>
           <p>
-            Founded and lead a 10-member undergraduate research group at FPT
-            University. Weekly technical workshops, paper reading and shared
-            submission workflows turn individual curiosity into collective work.
+            I founded this student-led AI research collective at FPT University
+            in 2025. Our public work includes air-quality forecasting, speech
+            emotion recognition, evaluation on unseen IoT devices, and
+            multi-objective reinforcement learning.
           </p>
-          <div className="r-milestone-image">
+          <div className="r-milestone-image r-milestone-logo">
             <Image
-              src="/images/experience/1_SpeedyLabX/1_1_slx.png"
-              alt="SpeedyLabX research group"
-              fill
-              sizes="(max-width:760px) 90vw, 42vw"
+              src="/images/experience/1_SpeedyLabX/slx-horizontal-signal-dark.svg"
+              alt="SpeedyLabX AI Research Collective"
+              width={724}
+              height={150}
             />
           </div>
         </article>

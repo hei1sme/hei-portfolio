@@ -254,7 +254,6 @@ body::before, body::after { display: none; }
 .portfolio-home .garden-index-name { display: flex; gap: 18px; align-items: start; }
 .garden-identity .portfolio-hero-qualification { display: block; font-size: 13px; font-weight: 450; line-height: 1.7; color: #435578; margin-top: 7px; }
 .portfolio-hero-opportunities { max-width: 43ch; margin-top: 14px !important; font-size: 14px; line-height: 1.65; font-weight: 600; order: 5; }
-.garden-research-context a { color: #214ce8; text-decoration: underline; text-underline-offset: 4px; }
 .portfolio-home .garden-person-image { transform: translateY(calc(20px - var(--portrait-progress, .4) * 40px)) rotate(calc(-7deg + var(--portrait-progress, .4) * 5deg)); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .portfolio-home .garden-index-thumb { transition: transform 220ms cubic-bezier(.22,1,.36,1); }

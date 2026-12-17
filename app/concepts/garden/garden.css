@@ -205,10 +205,11 @@ body:has(.garden-root) { background: #edf1f5; cursor: auto; }
 .garden-journey-heading h2 { font-size: clamp(38px, 4.5vw, 64px); font-weight: 500; letter-spacing: -0.04em; line-height: 1.1; }
 .garden-journey-heading > p { font-size: 16px; line-height: 1.7; }
 .garden-journey-spread { display: grid; grid-template-columns: 1.08fr 1fr; gap: 7%; align-items: start; }
-.garden-lab-art { position: sticky; top: 25px; aspect-ratio: 1.18; background: white; overflow: hidden; border-radius: 5px; }
-.garden-lab-art img { object-fit: contain; }
-.garden-lab-image { position: absolute; inset: 0; }
-.garden-lab-art figcaption { position: absolute; bottom: 18px; left: 18px; right: 18px; padding: 13px 17px; background: var(--mist); color: var(--ink); font-size: 14px; }
+.garden-lab-art { position: sticky; top: 25px; border: 1px solid var(--ink); border-radius: 5px; }
+.garden-lab-image { padding: clamp(22px, 6vw, 76px) clamp(14px, 4vw, 42px); background: #0a0a0a; border-radius: 4px 4px 0 0; }
+.garden-lab-image img { display: block; width: 100%; height: auto; }
+.garden-lab-art figcaption { padding: 14px 18px 8px; background: var(--mist); color: var(--ink); font-size: 15px; border-radius: 0 0 4px 4px; }
+.garden-lab-art figcaption a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; color: var(--cobalt); text-decoration: underline; text-underline-offset: 4px; }
 .garden-milestones { margin: 0; padding: 0 0 0 28px; list-style: none; position: relative; }
 .garden-milestones::before { content: ""; position: absolute; top: 10px; bottom: 12px; left: 4px; width: 2px; background: #cbd5e6; }
 .garden-milestones li { position: relative; }
@@ -220,7 +221,6 @@ body:has(.garden-root) { background: #edf1f5; cursor: auto; }
 .garden-milestones h3 { margin: 8px 0 10px; font-size: 23px; line-height: 1.35; font-weight: 600; letter-spacing: -0.02em; }
 .garden-milestones p { font-size: 16px; line-height: 1.75; }
 .garden-milestones a { display: inline-flex; gap: 16px; align-items: center; min-height: 44px; font-size: 15px; font-weight: 650; color: var(--cobalt); }
-.garden-research-context { font-size: 14px; line-height: 1.75; margin-top: 35px !important; max-width: 680px; color: #435578; }
 .garden-background-details { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: start; }
 .garden-background-details details { background: white; border-radius: 8px; }
 .garden-background-details > section { background: #fff; border-radius: 8px; padding-top: 25px; }

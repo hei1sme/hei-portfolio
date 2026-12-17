@@ -1079,6 +1079,17 @@ html:has(.research-portfolio) { position: relative; }
 .r-milestone-image img {
   object-fit: cover;
 }
+.r-milestone-image.r-milestone-logo {
+  display: grid;
+  place-items: center;
+  height: auto;
+  padding: clamp(20px, 5vw, 56px) clamp(14px, 3vw, 34px);
+  background: #0a0a0a;
+}
+.r-milestone-logo img {
+  width: 100%;
+  height: auto;
+}
 .r-current {
   grid-column: 1/-1;
   display: grid;

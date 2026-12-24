@@ -57,6 +57,7 @@ is loaded on demand for the preserved sculpture comparisons.
 | --- | --- |
 | `app/page.tsx` | Homepage composition |
 | `app/concepts/garden/` | Current homepage, illustrated scenes and research sections |
+| `lib/profile.ts` | Public profile served at [`/profile.json`](https://heiisme.me/profile.json) for other repos and agents |
 | `app/components/portfolio/` | Navigation, motion, duck, cursor and shared page shell |
 | `content/` | Published blog posts and project cases in MDX |
 | `lib/` | Content loaders, site settings and applied-work data |

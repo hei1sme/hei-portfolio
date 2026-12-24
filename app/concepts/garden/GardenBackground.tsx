@@ -1,6 +1,7 @@
 import Icon from "../../components/portfolio/Icon";
 import Image from "next/image";
 import { certificationRecords, manuscriptsInSubmission } from "../research/portfolioData";
+import { education } from "../../../lib/profile";
 import GardenToolkit from "./GardenToolkit";
 
 // Server-rendered background: depth stays available without shipping another
@@ -42,8 +43,8 @@ export default function GardenBackground() {
           <h2 id="garden-education-title">Education</h2>
           <div className="garden-background-content">
             <div>
-              <h3>FPT University</h3>
-              <p>B.Eng. in Artificial Intelligence<br />Ho Chi Minh City, Vietnam<br />2023–Present</p>
+              <h3>{education.school}</h3>
+              <p>{education.degree}<br />{education.location}<br />{education.period}</p>
               <div className="garden-cv-links" aria-label="CV and resume downloads">
                 <a className="garden-degree-cv" href="/HungLNG_Resume.pdf" target="_blank" rel="noreferrer">Research CV · 2 pages <Icon name="external" /></a>
                 <a className="garden-degree-cv" href="/HungLNG_Resume_AI_ML.pdf" target="_blank" rel="noreferrer">AI/ML résumé · 1 page <Icon name="external" /></a>
@@ -57,7 +58,7 @@ export default function GardenBackground() {
               </details>
             </div>
             <div>
-              <p className="garden-education-result"><strong>8.62 / 10</strong> GPA<br />Certificate of Merit · Semesters 3, 4, 5 & 6</p>
+              <p className="garden-education-result"><strong>{education.gpa}</strong> GPA<br />{education.honours}</p>
               <details className="garden-certification-detail"><summary>{certificationRecords.length} specializations & certifications <span aria-hidden="true">+</span></summary><ul className="garden-certifications">{certificationRecords.map(([title, provider]) => <li key={title}><span>{title}</span><span>{provider}</span></li>)}</ul></details>
             </div>
           </div>

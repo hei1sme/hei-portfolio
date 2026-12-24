@@ -1,7 +1,7 @@
 import Icon from "../../components/portfolio/Icon";
 import Image from "next/image";
 import Link from "next/link";
-import { manuscriptsUnderReview, publicationRecords } from "../research/portfolioData";
+import { manuscriptsInSubmission, projectRecords, publicationRecords } from "../research/portfolioData";
 
 type Paper = (typeof publicationRecords)[number];
 
@@ -21,6 +21,7 @@ function PublicationRow({ paper }: { paper: Paper }) {
       <p className="portfolio-manuscript-note">{paper.note}</p>
       {paper.href && <a className="portfolio-manuscript-source" href={paper.href} target="_blank" rel="noreferrer">DOI: {paper.href.replace("https://doi.org/", "")} <Icon name="external" size={16} /></a>}
       {paper.source && <a className="portfolio-manuscript-source" href={paper.source} target="_blank" rel="noreferrer">Benchmark code <Icon name="external" size={16} /></a>}
+      {paper.caseStudy && <Link className="portfolio-manuscript-source" href={paper.caseStudy}>Case study <Icon name="right" size={16} /></Link>}
     </div>
     <p className="garden-manuscript-role">{paper.role}</p>
   </li>;
@@ -29,6 +30,7 @@ function PublicationRow({ paper }: { paper: Paper }) {
 /* Every published paper shares one layout, driven by the same record fields. */
 function PublishedPaper({ paper }: { paper: Paper }) {
   const titleId = `garden-paper-title-${paper.id}`;
+  const demo = projectRecords.find(project => project.href === paper.caseStudy)?.interactive;
   return <article className="garden-published-paper" id={paper.id === "smokenet" ? "garden-published-paper" : `garden-paper-${paper.id}`} aria-labelledby={titleId}>
     <div className="garden-paper-content">
       <p className="garden-paper-venue"><span className="garden-published-status">Published</span>{paper.venue}</p>
@@ -39,6 +41,7 @@ function PublishedPaper({ paper }: { paper: Paper }) {
       <div className="garden-paper-actions">
         <a href={paper.href} target="_blank" rel="noreferrer">Read published paper <Icon name="external" /></a>
         {paper.caseStudy && <Link href={paper.caseStudy}>Methods & results <Icon name="right" /></Link>}
+        {demo && <Link href={`${paper.caseStudy}#demo`}>{demo} <Icon name="play" /></Link>}
         {paper.source && <a href={paper.source} target="_blank" rel="noreferrer">Research code <Icon name="external" /></a>}
       </div>
       {paper.contribution && <p className="garden-paper-contribution">{paper.contribution}</p>}
@@ -68,8 +71,8 @@ export default function GardenPublications() {
         {published.map(paper => <PublishedPaper key={paper.id} paper={paper} />)}
       </div>
       <div className="garden-manuscripts">
-        <div className="garden-manuscripts-heading"><h3>Manuscripts under review</h3><p>{manuscriptsUnderReview.length} under review</p></div>
-        <ol>{manuscriptsUnderReview.map(paper => <PublicationRow key={paper.id} paper={paper} />)}</ol>
+        <div className="garden-manuscripts-heading"><h3>Manuscripts in submission</h3><p>{manuscriptsInSubmission.length} manuscripts</p></div>
+        <ol>{manuscriptsInSubmission.map(paper => <PublicationRow key={paper.id} paper={paper} />)}</ol>
       </div>
     </section>
   );

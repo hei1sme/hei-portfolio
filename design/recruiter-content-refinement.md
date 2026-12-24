@@ -75,12 +75,29 @@ FCAJ OJT period); Markdown CV runs repaired.
 Not applied, with reasons: Evening Peak stays "Published" (DOI resolves; Springer lists the
 volume's chapters as published 5 Dec 2026). CosmicOptic and FCAJ links stay (repositories are
 public). SceneCRC-3D stays "manuscript in preparation" (owner-confirmed draft, first author).
-Left for the owner: AISTATS anonymity on public pages, the current KDD status, AI/ML resume
+Left for the owner: double-blind anonymity on public pages, the current KDD status, AI/ML resume
 reordering and the blog rewrite.
 
 Owner follow-up (2026-12-07): the KDD 2027 anomaly-detection paper was not accepted, so it is
 listed as a manuscript with no venue and its 94.3% figure is dropped; it no longer counts as
-under review. The AISTATS submission keeps its title but shows no venue while under double-blind
+under review. The device-coverage submission keeps its title but shows no venue while under double-blind
 review. The AI/ML resume moves Technical Skills above Experience, following the
 tech-resume-optimizer order; project order stays relevance-first (MORL second, as ML evidence).
 The first blog post gets a personal opening, a tighter excerpt and no stock closer.
+
+## Status refresh and fixes (2026-12-24)
+
+Statuses follow the owner's private research registry; review details, manuscript numbers and
+unannounced projects stay out of this repository.
+
+- SceneCRC-3D: submitted to a journal in December 2026, first and corresponding author. The title
+  is listed; the journal is not named until its review model is confirmed. No results are reported.
+- Preference MORL: manuscript in preparation. It has not been submitted, which supersedes the
+  "under submission" wording above.
+- Bloom audit: "Submitted" to ACIIDS 2027, because review has not been confirmed.
+- `manuscriptsInSubmission` groups "Submitted" and "Under review"; each row shows its own status.
+- The internship report link now points to its public repository; the hosted page returned 404.
+- The desk image loads only up to 900px (`forest-terminal-workspace-mobile.webp`); wider screens use
+  the desk painted into the wallpaper. `forest-terminal-workspace.webp` stays as the full-size source.
+- Wallpapers have AVIF versions with the WebP files as fallback.
+- Case studies in the command menu are generated from the project records.

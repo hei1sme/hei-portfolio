@@ -50,6 +50,7 @@ giả hoặc dùng audio/ảnh không liên quan để minh họa như kết qu�
 
 - [ ] Một vài ảnh chạy/trail hoặc ảnh do chủ portfolio chụp, kèm chú thích.
   Dùng cho About hoặc một dải ảnh nhỏ, không biến homepage thành gallery dài.
+  Cửa sổ `photos.exe` đã sẵn sàng: thêm ảnh vào `lib/photos.ts` là hiện.
 - [ ] Thời gian có thể bắt đầu internship, lịch làm việc và ưu tiên địa điểm.
   Hiện chỉ dùng định hướng đã xác nhận: research + AI/ML engineering.
 - [x] FCAJ: chứng nhận và chủ CV đã xác nhận cùng đợt OJT Jan–May 2026, đã hoàn
@@ -63,7 +64,7 @@ giả hoặc dùng audio/ảnh không liên quan để minh họa như kết qu�
 ## Đợt paper, experience và cuộc thi đã tiếp nhận
 
 - [x] Một paper published và bốn manuscript under review. Bloom đã chuyển từ
-  AJCAI bị từ chối sang ACIIDS 2027; AISTATS 2027 là paper mới. Author lists và
+  AJCAI bị từ chối sang ACIIDS 2027; paper device-held-out là bài mới (venue giữ kín khi còn double-blind). Author lists và
   trạng thái được cập nhật trên homepage, không public bản manuscript.
 - [x] NutriTrack/FCAJ có experience và case study; BioListen và CosmicOptic có
   visual/case riêng, cùng CV downloads đã đồng bộ.

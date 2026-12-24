@@ -14,7 +14,7 @@ const stages: { name: string; description: string; tools: Tool[] }[] = [
     { name: "PyTorch" }, { name: "TensorFlow / Keras" },
     { name: "Transformers" }, { name: "Hugging Face" },
     { name: "Scikit-learn" }, { name: "OpenCV" }, { name: "Time series" },
-    { name: "Amazon Bedrock" },
+    { name: "MO-Gymnasium" }, { name: "Amazon Bedrock" },
   ] },
   { name: "Inspect the decision", description: "Evaluate and explain", tools: [
     { name: "Explainable AI" }, { name: "SHAP" },
@@ -30,6 +30,9 @@ const labTools: Tool[] = [{ name: "Git" }, { name: "Linux" }, { name: "Jupyter" 
 
 const workflows = [
   { id: "smokenet", name: "SmokeNet", tools: ["Python", "PyTorch", "Transformers", "Time series", "Explainable AI", "SHAP", "Integrated Gradients", "DiCE"], steps: ["OpenWeather time series", "Seasonal Transformer", "SHAP / IG / DiCE", "Interpretable health alerts"], href: "/projects/smokenet-air-quality" },
+  { id: "evening", name: "Evening Peak", tools: ["Time series", "Explainable AI", "SHAP"], steps: ["Hourly PM₂.₅ + weather forecasts", "Boosted trees vs. sequence models", "Exposure covered, not error", "Alerts before the evening peak"], href: "/projects/evening-peak-air-quality-alerts" },
+  { id: "morl", name: "Preference MORL", tools: ["Python", "NumPy", "PyTorch", "MO-Gymnasium"], steps: ["Three preference-sampling rules", "One PPO learner", "Paired seeds, equal budgets", "Locked final test"], href: "/projects/adaptive-preference-morl" },
+  { id: "scenecrc", name: "SceneCRC-3D", tools: ["Python", "PyTorch"], steps: ["A few photos of a scene", "Frozen 3D model", "Scene-level risk control", "Certify or abstain"], href: "/projects/scenecrc-3d" },
   { id: "merr", name: "MERR-GAT", tools: ["Python", "PyTorch", "Transformers"], steps: ["Audio + text", "WavLM + Conformer / RoBERTa → GAT", "Attribution methods planned", "Emotion recognition · In progress"], href: "/projects/conformer-gat-ser" },
   { id: "asr", name: "Vietnamese ASR", tools: ["Python"], steps: ["Vietnamese speech corpus", "CNN + residual BiLSTM", "WER / CER evaluation", "CTC speech recognition"], href: "/projects/vietnamese-asr" },
   { id: "ppe", name: "PPE Detection", tools: ["Python", "OpenCV", "Streamlit"], steps: ["Webcam images", "YOLOv8", "PPE compliance logic", "Streamlit reports"], href: "/projects/ppe-detection-system" },
@@ -54,6 +57,6 @@ export default function GardenToolkit() {
     </div>
     <ol className="garden-tool-stages">{stages.map((stage, index) => <li key={stage.name}><div className="garden-tool-stage-head"><span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><div><h3>{stage.name}</h3><p>{stage.description}</p></div></div><ul>{stage.tools.map(tool => <ToolLabel tool={tool} active={workflow.tools.includes(tool.name)} key={tool.name} />)}</ul></li>)}</ol>
     <div className="garden-workflow-proof" aria-live="polite" aria-atomic="true"><h3>{workflow.name}<span> workflow</span></h3><ol>{workflow.steps.map(step => <li key={step}>{step}</li>)}</ol>{workflow.href ? <Link href={workflow.href}>Read the case study <Icon name="right" /></Link> : null}</div>
-    <div className="garden-lab-tools"><h3>Tools I use</h3><ul>{labTools.map(tool => <li key={tool.name}>{tool.name}</li>)}</ul></div>
+    <div className="garden-lab-tools"><h3>Everyday setup</h3><ul>{labTools.map(tool => <li key={tool.name}>{tool.name}</li>)}</ul></div>
   </section>;
 }

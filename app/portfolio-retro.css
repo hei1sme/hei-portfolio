@@ -134,7 +134,14 @@
 }
 .portfolio-home[data-terminal="true"] .garden-hero-art::before { content: none; }
 .terminal-workspace-poster { position: absolute; inset: 0; }
-.terminal-workspace-poster .terminal-workspace-drawing { width: 100%; height: 100%; }
+.terminal-workspace-poster .terminal-workspace-drawing { position: relative; width: 100%; height: 100%; }
+/* Phones only: from 901px the desk is painted into the wallpaper, so nothing extra downloads there.
+   The box repeats the drawing's 900 × 800 fit; the image sits at x 6, y 36, 888 × 714 inside it. */
+@media (max-width: 900px) {
+  .terminal-workspace-poster { container-type: size; }
+  .terminal-workspace-desk { position: absolute; inset: 0; margin: auto; width: min(100cqw, 112.5cqh); aspect-ratio: 9 / 8; }
+  .terminal-workspace-desk::before { content: ""; position: absolute; left: .6667%; top: 4.5%; width: 98.6667%; height: 89.25%; background: url("/images/personal/forest-terminal-workspace-mobile.webp") center / contain no-repeat; }
+}
 .terminal-workspace-poster .terminal-workspace-drawing [data-botanical-layer] { opacity: 1; }
 .terminal-workspace-poster .botanical-route-edge { stroke-dashoffset: 0; }
 /* Keep the workstation visible through the poster-to-animation handoff. */
@@ -154,6 +161,8 @@
 .portfolio-home[data-terminal="true"] .garden-research-heading { --press-no: "01"; }
 .portfolio-home[data-terminal="true"] .garden-work-heading { --press-no: "02"; }
 .portfolio-home[data-terminal="true"] .portfolio-applied-heading { --press-no: "03"; }
+/* This heading stacks on phones, where the shared "end" alignment would push it right. */
+@media (max-width: 760px) { .portfolio-home[data-terminal="true"] .portfolio-applied .portfolio-applied-heading { align-items: start; } }
 .portfolio-home[data-terminal="true"] .garden-journey-heading { --press-no: "04"; }
 .portfolio-home[data-terminal="true"] .garden-toolkit-heading { --press-no: "05"; }
 .portfolio-home[data-terminal="true"] .garden-writing > div { --press-no: "06"; }
@@ -610,6 +619,7 @@
   inset: 0;
   pointer-events: none;
   background: url("/images/personal/hero-forest-wallpaper.webp") center bottom / cover no-repeat;
+  background-image: image-set(url("/images/personal/hero-forest-wallpaper.avif") type("image/avif"), url("/images/personal/hero-forest-wallpaper.webp") type("image/webp"));
 }
 /* Fades keep the copy (left) and the header (top) readable over the foliage. */
 .hero-wallpaper::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0b1430d9 0, #0b143099 24%, #0b143000 46%); }
@@ -618,8 +628,6 @@
 /* The painted moon can sit behind the menu on wide screens; a dark halo keeps the links legible. */
 .portfolio-home[data-terminal="true"] > .portfolio-header-slot nav a { text-shadow: 0 1px 0 #0b1430, 0 0 10px #0b1430, 0 0 4px #0b1430; }
 @media (min-width: 901px) {
-  /* The desk is painted into the desktop wallpaper; the live drawing keeps only the duck, trail and CRT button. */
-  .portfolio-home[data-terminal="true"] .garden-hero-art image[href$="forest-terminal-workspace.webp"] { display: none; }
   .hero-crt-glow { left: calc(var(--HW) / 2 + var(--W) * .157); bottom: calc(var(--W) * .2389); width: calc(var(--W) * .085); height: calc(var(--W) * .062); }
 }
 .hero-ambient { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
@@ -638,7 +646,11 @@
 @media (prefers-reduced-motion: reduce) { .hero-ambient :is(.hero-star, .hero-shooting-star, .hero-crt-glow) { animation: none; } }
 @media (max-width: 900px) {
   /* Shifted so the moon sits in the gap between the header and the name. */
-  .hero-wallpaper { background-image: url("/images/personal/hero-forest-wallpaper-mobile.webp"); background-position: center -42px; }
+  .hero-wallpaper {
+    background-image: url("/images/personal/hero-forest-wallpaper-mobile.webp");
+    background-image: image-set(url("/images/personal/hero-forest-wallpaper-mobile.avif") type("image/avif"), url("/images/personal/hero-forest-wallpaper-mobile.webp") type("image/webp"));
+    background-position: center -42px;
+  }
   .portfolio-home[data-terminal="true"] .garden-hero { margin-top: -86px; padding-top: 111px; }
   /* On phones the intro's children are laid out directly; lift them above the wallpaper. */
   .portfolio-home[data-terminal="true"] .garden-intro > * { position: relative; z-index: 3; }
@@ -678,7 +690,8 @@
   user-select: none;
 }
 .hero-win-bar:active { cursor: grabbing; }
-.hero-win-bar p { flex: 1; margin: 0; font: 700 15px/1 var(--terminal-display), monospace; letter-spacing: .02em; }
+/* File names use a plain monospace: the pixel face draws "c" like "o" at this size. */
+.hero-win-bar p { flex: 1; margin: 0; font: 700 15px/1 ui-monospace, "Cascadia Code", Consolas, monospace; letter-spacing: .02em; }
 .hero-win-bar button {
   display: grid;
   place-items: center;
@@ -761,6 +774,7 @@
 }
 .hero-start { color: var(--ink); background: var(--leaf); border-color: var(--ink); letter-spacing: .06em; }
 .hero-tasks { display: flex; gap: 6px; padding-left: 10px; border-left: 2px solid #3d5fbf; }
+.hero-tasks button { font: 700 13px/1 ui-monospace, "Cascadia Code", Consolas, monospace; }
 .hero-tasks button[aria-pressed="true"] { background: #24396e; box-shadow: inset 2px 2px #00000066; }
 .hero-tasks button[aria-pressed="false"] { color: #8fa4cc; }
 .hero-start:hover, .hero-tasks button:hover { filter: brightness(1.15); }

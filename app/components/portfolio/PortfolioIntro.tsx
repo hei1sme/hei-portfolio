@@ -5,17 +5,17 @@ import Icon from "./Icon";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { introSessionKey } from "../../../lib/intro";
 import DuckSprite from "./DuckSprite";
-import { publicationRecords } from "../../concepts/research/portfolioData";
+import { manuscriptsInSubmission, publicationRecords } from "../../concepts/research/portfolioData";
 
 const published = publicationRecords.filter(paper => paper.status === "Published").length;
-const reviewing = publicationRecords.filter(paper => paper.status === "Under review").length;
+const submitted = manuscriptsInSubmission.length;
 // Spelled out: in the pixel display face a "2" can read as an "8".
 const word = (n: number) => ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][n] ?? String(n);
 // Each line is a fact from the portfolio data; the "status" column is the joke.
 const bootLines: [string, string][] = [
   ["Detecting researcher", "Le Nguyen Gia Hung"],
   ["Affiliation", "FPT University · AI"],
-  ["Loading papers", `${word(published)} published · ${word(reviewing)} in review`],
+  ["Loading papers", `${word(published)} published · ${word(submitted)} submitted`],
   ["Explainability modules", "SHAP · IG · DiCE  OK"],
   ["Mounting /forest", "OK"],
   ["Starting duck.exe", "RUNNING"],

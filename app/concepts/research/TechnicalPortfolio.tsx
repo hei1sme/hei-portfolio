@@ -15,7 +15,7 @@ import NetworkStudy from "./NetworkStudy";
 import {
   academicLinks,
   certificationRecords,
-  manuscriptsUnderReview,
+  manuscriptsInSubmission,
   projectRecords,
   publicationRecords,
   skillGroups,
@@ -756,9 +756,9 @@ export default function TechnicalPortfolio() {
             </span>
           </a>
           <a href="#publications">
-            <strong>{String(manuscriptsUnderReview.length).padStart(2, "0")}</strong>
+            <strong>{String(manuscriptsInSubmission.length).padStart(2, "0")}</strong>
             <span>
-              Manuscripts under review
+              Manuscripts in submission
               <br />
               <small>Separate from published work</small>
             </span>
@@ -791,7 +791,7 @@ export default function TechnicalPortfolio() {
             role="group"
             aria-label="Filter publications"
           >
-            {["All", "Published", "Under review"].map((item) => (
+            {["All", "Published", "In submission"].map((item) => (
               <button
                 key={item}
                 type="button"
@@ -805,7 +805,10 @@ export default function TechnicalPortfolio() {
           <div className="r-paper-list">
             {publicationRecords
               .filter(
-                (item) => paperFilter === "All" || item.status === paperFilter,
+                (item) =>
+                  paperFilter === "All" ||
+                  item.status === paperFilter ||
+                  (paperFilter === "In submission" && manuscriptsInSubmission.includes(item)),
               )
               .map((paper) => (
                 <article key={paper.id} className="r-paper">

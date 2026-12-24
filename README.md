@@ -18,7 +18,8 @@ computer vision and time-series forecasting.
 - Forest Press, a warm-paper design for publications, case studies and writing.
 - Publications with authorship and status visible, followed by project summaries
   and detailed case studies. Published work and manuscripts under review stay separate.
-- A draggable motion ribbon, floating navigation and a small optional playground.
+- A draggable motion ribbon, floating navigation and a duck trail-run game.
+- Research demos on the Evening Peak, SceneCRC-3D and Preference MORL case pages.
 - Writing, research and industry CVs, plus A4 print editions with a portfolio QR.
 
 Motion respects the system's reduced-motion preference and the site's shared
@@ -47,7 +48,7 @@ npm start
 ```
 
 Built with **Next.js 15, React 19, TypeScript and Tailwind CSS 3**. MDX powers
-the writing and case studies. Framer Motion supports the playground; Three.js
+the writing and case studies. Framer Motion supports the preserved concept pages; Three.js
 is loaded on demand for the preserved sculpture comparisons.
 
 ## Find your way around

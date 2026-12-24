@@ -30,9 +30,9 @@ KEYWORDS = [
 RESEARCH_KEYWORDS = [
     "WavLM + Compact Conformer", "BERT/RoBERTa", "33.09%", "15.28%",
     "Under review", "ACIIDS 2027", "AJCAI 2026",
-    "Distribution-Free Coverage", "Sparse Environmental Telemetry", "Holm correction",
+    "Distribution-Free Coverage", "Scene-Level Audit", "Sparse Environmental Telemetry", "Holm correction",
 ]
-INDUSTRY_KEYWORDS = ["Two manuscripts under review", "synthetic signals"]
+INDUSTRY_KEYWORDS = ["Three manuscripts in submission", "synthetic signals"]
 
 
 def normalize(text):

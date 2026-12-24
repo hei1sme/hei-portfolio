@@ -1,34 +1,39 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import DuckSprite from "../../components/portfolio/DuckSprite";
 import Icon from "../../components/portfolio/Icon";
 import { usePortfolioMotion } from "../../components/portfolio/PortfolioMotion";
-import { publicationRecords } from "../research/portfolioData";
+import { trailPhotos } from "../../../lib/photos";
+import { manuscriptsInSubmission, publicationRecords } from "../research/portfolioData";
 
 // Short window names for the published papers; full titles stay in the publications section.
 const shortTitle: Record<string, string> = { smokenet: "SmokeNet", evening: "Warning Before the Evening Peak" };
 const published = publicationRecords.filter(paper => paper.status === "Published");
-const reviewing = publicationRecords.filter(paper => paper.status === "Under review").length;
+const submitted = manuscriptsInSubmission.length;
 
 // Twinkling stars over the open sky (percent of the hero); k picks the rhythm.
 const stars = [[38, 6, 0], [44, 15, 1], [52, 4, 2], [57, 19, 0], [63, 9, 1], [71, 14, 2], [78, 5, 0], [84, 21, 1], [48, 24, 2], [67, 26, 0]];
 
-type WindowId = "papers" | "cv" | "duck";
-const titles: Record<WindowId, string> = { papers: "papers.exe", cv: "cv.txt", duck: "duck.exe" };
+type WindowId = "papers" | "cv" | "duck" | "photos";
+const titles: Record<WindowId, string> = { papers: "papers.exe", cv: "cv.txt", duck: "duck.exe", photos: "photos.exe" };
+// photos.exe joins the desktop once lib/photos.ts lists at least one photo.
+const windowIds = (Object.keys(titles) as WindowId[]).filter(id => id !== "photos" || trailPhotos.length);
 
 // A retro desktop over the forest desk: windows drag (pointer only), raise on click, minimise to the taskbar.
 export default function HeroDesktop() {
   const { paused, reduced } = usePortfolioMotion();
-  const [open, setOpen] = useState<Record<WindowId, boolean>>({ papers: true, cv: true, duck: true });
-  const [order, setOrder] = useState<WindowId[]>(["duck", "cv", "papers"]);
-  const [offset, setOffset] = useState<Record<WindowId, [number, number]>>({ papers: [0, 0], cv: [0, 0], duck: [0, 0] });
+  const [open, setOpen] = useState<Record<WindowId, boolean>>({ papers: true, cv: true, duck: true, photos: false });
+  const [order, setOrder] = useState<WindowId[]>(["photos", "duck", "cv", "papers"]);
+  const [offset, setOffset] = useState<Record<WindowId, [number, number]>>({ papers: [0, 0], cv: [0, 0], duck: [0, 0], photos: [0, 0] });
+  const [photo, setPhoto] = useState(0);
   const [clock, setClock] = useState("--:--");
   const drag = useRef<{ id: WindowId; x: number; y: number; start: [number, number]; bounds: DOMRect; box: DOMRect } | null>(null);
 
   // Narrow or short desktops open only papers.exe so the windows don't crowd the desk and copy.
-  useEffect(() => { if (matchMedia("(min-width: 901px) and ((max-width: 1180px) or (max-height: 800px))").matches) setOpen({ papers: true, cv: false, duck: false }); }, []);
+  useEffect(() => { if (matchMedia("(min-width: 901px) and ((max-width: 1180px) or (max-height: 800px))").matches) setOpen({ papers: true, cv: false, duck: false, photos: false }); }, []);
 
   useEffect(() => {
     const tick = () => setClock(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: false }));
@@ -139,22 +144,26 @@ export default function HeroDesktop() {
     <div className="hero-windows" data-motion={paused || reduced ? "still" : "on"}>
       {frame("papers", <>
         <ul>{published.map(paper => <li key={paper.id}><a href="#garden-publications"><b>{shortTitle[paper.id] ?? paper.title}</b><span>{paper.venue.split(" · ")[0]}</span></a></li>)}</ul>
-        <p><a href="#garden-publications">{reviewing} manuscripts under review</a></p>
+        <p><a href="#garden-publications">{submitted} manuscripts in submission</a></p>
       </>)}
       {frame("cv", <>
         <p className="hero-cv-name">Open to research internships and AI/ML engineering roles.</p>
-        <dl><div><dt>field</dt><dd>XAI · computer vision</dd></div><div><dt>papers</dt><dd>{published.length} published · {reviewing} in review</dd></div></dl>
+        <dl><div><dt>field</dt><dd>XAI · computer vision</dd></div><div><dt>papers</dt><dd>{published.length} published · {submitted} in submission</dd></div></dl>
         <p className="hero-cv-link"><a href="/HungLNG_Resume.pdf" target="_blank" rel="noreferrer">open cv.pdf <Icon name="external" size={14} /></a></p>
       </>)}
       {frame("duck", <button type="button" className="hero-duck-run" onClick={() => window.dispatchEvent(new Event("portfolio:playground"))}>
         <span className="hero-duck-sprite"><DuckSprite large /></span>
         <span className="hero-duck-label">play break?</span>
       </button>)}
+      {trailPhotos.length ? frame("photos", <>
+        <div className="hero-photo"><Image key={trailPhotos[photo].src} src={trailPhotos[photo].src} alt={trailPhotos[photo].alt} fill sizes="340px" /></div>
+        <div className="hero-photo-row"><p aria-live="polite">{trailPhotos[photo].caption}</p>{trailPhotos.length > 1 ? <button type="button" onClick={() => setPhoto(index => (index + 1) % trailPhotos.length)}>next <Icon name="right" size={14} /></button> : null}</div>
+      </>) : null}
     </div>
     <div className="hero-taskbar">
       <button type="button" className="hero-start" onClick={() => window.dispatchEvent(new Event("portfolio:command"))} aria-label="Start: open the command menu">START</button>
       <div className="hero-tasks" role="group" aria-label="Open windows">
-        {(Object.keys(titles) as WindowId[]).map(id => <button key={id} type="button" data-window={id} aria-pressed={open[id]} onClick={() => toggle(id)}>{titles[id]}</button>)}
+        {windowIds.map(id => <button key={id} type="button" data-window={id} aria-pressed={open[id]} onClick={() => toggle(id)}>{titles[id]}</button>)}
       </div>
       <time className="hero-clock" aria-label="Local time">{clock}</time>
     </div>

@@ -28,7 +28,7 @@ results. Covers have captions indicating diagram, demo interface or synthetic da
 
 - Bloom is now ACIIDS 2027, with the new title and evaluation conclusions. The
   rejected AJCAI version is history, not a second paper.
-- AISTATS 2027 device-held-out coverage is first-authored; no corresponding role
+- Device-held-out coverage (venue withheld, double-blind) is first-authored; no corresponding role
   was supplied. Health-centred alerts remain AJCAI 2026 under review, anomaly
   detection KDD 2027 under review, following the owner's clarification.
 - FCAJ certified OJT is January–May 2026. Project responsibility is AI workflows

@@ -38,7 +38,7 @@ export default function GardenExperience() {
         <p className="portfolio-work-role">FCAJ Cloud Intern · Team NeuraX</p>
         <p>I developed recipe-generation and coaching workflows for NutriTrack: user context goes in, structured responses come back to the app.</p>
         <ol className="portfolio-cloud-flow" aria-label="NutriTrack AI workflow"><li>DynamoDB<span>User context</span></li><li>Bedrock + Lambda<span>Generate & structure</span></li><li>AppSync<span>Back to the app</span></li></ol>
-        <div className="portfolio-work-actions"><Link href={cloud.href}>My work & implementation <Icon name="external" /></Link><a href="https://hei1sme.github.io/hei-FCAJ-intership-report/" target="_blank" rel="noreferrer">Internship report <Icon name="external" size={18} /></a></div>
+        <div className="portfolio-work-actions"><Link href={cloud.href}>My work & implementation <Icon name="external" /></Link><a href={cloud.source} target="_blank" rel="noreferrer">Internship report <Icon name="external" size={18} /></a></div>
         <p className="portfolio-training-note">OJT at AWS Vietnam · Certified training period, January–May 2026.</p>
       </div>
     </article>

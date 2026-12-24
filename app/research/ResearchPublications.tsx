@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useState } from "react";
 import Icon from "../components/portfolio/Icon";
-import { publicationRecords } from "../concepts/research/portfolioData";
+import { manuscriptsInSubmission, publicationRecords } from "../concepts/research/portfolioData";
 
 type Paper = (typeof publicationRecords)[number];
-const filters = ["All", "Published", "Under review"] as const;
+const filters = ["All", "Published", "In submission"] as const;
+const byFilter = (name: (typeof filters)[number]): Paper[] =>
+  name === "All" ? publicationRecords : name === "In submission" ? manuscriptsInSubmission : publicationRecords.filter(paper => paper.status === name);
 
 function CopyBibtex({ paper }: { paper: Paper }) {
   const [state, setState] = useState("");
@@ -21,16 +23,15 @@ function CopyBibtex({ paper }: { paper: Paper }) {
 
 export default function ResearchPublications() {
   const [filter, setFilter] = useState<(typeof filters)[number]>("All");
-  // Published first, then newest; under-review work follows in the same order.
-  const papers = [...publicationRecords]
-    .sort((a, b) => Number(b.status === "Published") - Number(a.status === "Published") || b.year - a.year)
-    .filter(paper => filter === "All" || paper.status === filter);
+  // Published first, then newest; submitted work and manuscripts follow in the same order.
+  const papers = [...byFilter(filter)]
+    .sort((a, b) => Number(b.status === "Published") - Number(a.status === "Published") || b.year - a.year);
 
   return <section className="portfolio-research-papers" aria-labelledby="research-papers-title">
     <div className="portfolio-research-section-head">
       <h2 id="research-papers-title"><span aria-hidden="true">02</span>Papers</h2>
       <div className="portfolio-research-filters" role="group" aria-label="Filter papers by status">
-        {filters.map(name => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}<span>{name === "All" ? publicationRecords.length : publicationRecords.filter(paper => paper.status === name).length}</span></button>)}
+        {filters.map(name => <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}<span>{byFilter(name).length}</span></button>)}
       </div>
     </div>
     <ol className="portfolio-research-list">

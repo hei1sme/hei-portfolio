@@ -1,0 +1,40 @@
+---
+title: 'Why a Daily Air Alert Misses Half the Exposure'
+date: '2026-12-24'
+author: 'Le Nguyen Gia Hung'
+excerpt: 'A perfect forecast can still miss half of the bad air. The problem is what the alert is asked to look at.'
+---
+
+{/* DRAFT for Hung to check and rewrite in his own words. Files in WIP are not published. To publish: move this file up one folder, set the date and add an imageUrl. All numbers come from the AJCAI 2026 paper. */}
+
+Imagine a forecasting model that never makes a mistake. Every evening it tells you, correctly, whether tomorrow's average PM2.5 will pass the national trigger of 25 µg/m³. If it will, people get an alert.
+
+That perfect model still misses about half of the harmful exposure.
+
+In our AJCAI 2026 paper, [Warning Before the Evening Peak](https://doi.org/10.1007/978-981-92-8964-6_70), 52.4% of the exposure above the health guideline falls on days whose average never reaches the trigger. Nobody gets an alert on those days, because by the rules nothing happened.
+
+## An average hides the evening
+
+Take Rangiora, a town in Canterbury, New Zealand. On a winter day the air is fairly clean in the early afternoon, around 6.3 µg/m³. By nine in the evening it reaches 33.9.
+
+A daily average mixes those hours together. The clean afternoon pulls the number down, and the bad evening disappears inside it. People still breathed that evening.
+
+## Moving the trigger helps, but it doesn't solve it
+
+You could lower the trigger. At 20 µg/m³ the missed share drops to 36.3%. At 30 it climbs to 64.9%. You can [move it yourself on the project page](/projects/evening-peak-air-quality-alerts#demo).
+
+At every level we report, a large part of the exposure stays out of reach. That part belongs to the definition of a bad day, so a better model cannot win it back.
+
+## What we counted instead
+
+We scored warnings by the exposure they cover: the concentration above the health guideline, added up over the hours it occurred.
+
+Counting this way changed which improvements looked worth making. Adding the archived weather forecast for the target day raised matched exposure coverage by 14.9 points at three days ahead. The alert rate rose too, from 6.5% to 8.7%, so that gain is not free.
+
+## What this doesn't show
+
+We measured air at monitoring stations, not what each person breathed. The results rest on one held-out period, and we don't estimate how many people would have avoided getting ill.
+
+What I take from it is a question to ask before training anything: if this model were perfect, what would it still miss?
+
+*This was joint work with Thu Le (first author), Gia-Bao Pham Hoang and Quoc Viet Huynh. I was second author.*

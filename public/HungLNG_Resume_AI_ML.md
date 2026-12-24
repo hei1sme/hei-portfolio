@@ -2,7 +2,7 @@
 
 AI undergraduate | Applied machine learning & AI systems
 
-First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). Second author, published in AJCAI 2026 proceedings. [DOI: 10.1007/978-981-92-8964-6_70](https://doi.org/10.1007/978-981-92-8964-6_70). Two manuscripts under review; lead author of a third under submission.
+First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). Second author, published in AJCAI 2026 proceedings. [DOI: 10.1007/978-981-92-8964-6_70](https://doi.org/10.1007/978-981-92-8964-6_70). Three manuscripts in submission; lead author of a fourth in preparation.
 
 heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam  
 github.com/hei1sme | heiisme.me | linkedin.com/in/le-nguyen-gia-hung
@@ -32,7 +32,7 @@ Aug–Oct 2026 · Scale AI platform
 Jan–May 2026 · FCAJ Cloud Intern, Team NeuraX · AWS Vietnam program
 
 - Developed recipe-generation and coaching workflows with Amazon Bedrock, AWS Lambda and DynamoDB user context; returned structured JSON for the application.
-- Collaborated on AppSync integration and timeouts; documented workshops. [Internship report](https://hei1sme.github.io/hei-FCAJ-intership-report/).
+- Collaborated on AppSync integration and timeouts; documented workshops. [Internship report](https://github.com/hei1sme/hei-FCAJ-intership-report).
 
 ## Selected Research & Projects
 
@@ -45,7 +45,7 @@ Jun–Nov 2025 · First & Corresponding Author · Published at AJCAI 2025
 
 ### Boundary Preference Sampling for Multi-Objective RL
 
-Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Under submission
+Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Manuscript in preparation
 
 - Lead a paired-seed PPO study of preference sampling on 3 environments; earlier built the course project's training/evaluation architecture and demo. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
 
@@ -84,7 +84,7 @@ Jan 2025–Present · Founder & Student Lead
 - <https://github.com/hei1sme/BioListen-VN>
 - <https://github.com/hei1sme/cosmicoptic-webapp>
 - <https://heiisme.me>
-- <https://hei1sme.github.io/hei-FCAJ-intership-report/>
+- <https://github.com/hei1sme/hei-FCAJ-intership-report>
 - <https://linkedin.com/in/le-nguyen-gia-hung>
 - <mailto:heiontheway@gmail.com>
 - <tel:+84394262651>

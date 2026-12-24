@@ -23,11 +23,13 @@ Gia-Hung Nguyen Le, Gia-Bao Pham Hoang, Tan-Phat Vo, Thu Le and Nhu Nguyen. “P
 
 Thu Le, Gia-Hung Nguyen Le, Gia-Bao Pham Hoang and Quoc Viet Huynh. “Warning Before the Evening Peak: Health-Centred Air Quality Alerts in New Zealand and Australia.” AJCAI 2026 proceedings, Springer, pp. 899–911. Second author. [DOI: 10.1007/978-981-92-8964-6_70](https://doi.org/10.1007/978-981-92-8964-6_70).
 
-**Manuscripts under review**
+**Manuscripts in submission**
 
 Gia-Hung Nguyen Le, Thu Le and Huynh Quoc Viet. “Distribution-Free Coverage of Attack Classes on Devices Absent from Training.” Under review. First author.
 
-Gia-Hung Nguyen Le, Quoc-Viet Huynh and Thu Le. “Auditing Multi-Source Cyanobacterial Bloom Forecasts under Sparse Environmental Telemetry.” ACIIDS 2027, under review. First and corresponding author.
+Gia-Hung Nguyen Le, Quoc-Viet Huynh and Thu Le. “Auditing Multi-Source Cyanobacterial Bloom Forecasts under Sparse Environmental Telemetry.” Submitted to ACIIDS 2027. First and corresponding author.
+
+Gia-Hung Nguyen Le and Quoc Viet Huynh. “When Can Confidence Certify Feed-Forward 3D Reconstruction? A Scene-Level Audit of Risk and Sample Size.” Submitted to a journal, December 2026. First and corresponding author.
 
 ## Selected Research Experience
 
@@ -41,7 +43,7 @@ Jun–Nov 2025 · First and corresponding author · Published at AJCAI 2025
 
 ### Cyanobacterial Bloom Forecast Audit
 
-Jan 2026–Present · First and corresponding author · ACIIDS 2027, under review
+Jan 2026–Present · First and corresponding author · Submitted to ACIIDS 2027
 
 - Co-authored a past-only audit across 7 New Zealand lakes, evaluating 7- and 14-day forecasts on 170 observed holdout targets per horizon.
 - Full fusion showed no significant gain over Chl-a history after Holm correction; provenance checks reduced 22 apparent episode starts to 3 eligible incidents.
@@ -54,7 +56,7 @@ First author · Manuscript under review
 
 ### Boundary Preference Sampling for Multi-Objective RL
 
-Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Under submission
+Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Manuscript in preparation
 
 - Lead a comparison of 3 preference-sampling rules in one PPO learner at matched budgets and paired seeds on Fruit Tree, Minecart and MO-LunarLander; ran the locked final test once. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
 
@@ -66,7 +68,7 @@ Jan 2026–Present · Second author · Manuscript
 
 ### SceneCRC-3D: Scene-Level Risk Control for 3D Reconstruction
 
-2026–Present · First author · SpeedyLabX · Manuscript in preparation
+2026–Present · First and corresponding author · SpeedyLabX · Submitted December 2026
 
 - Study when the share of wrong points kept by a frozen feed-forward 3D model can be certified, calibrating over whole scenes rather than treating pixels as independent samples.
 
@@ -87,7 +89,7 @@ Aug–Oct 2026 · Scale AI platform
 Jan–May 2026 · FCAJ Cloud Intern, Team NeuraX · AWS Vietnam program
 
 - Developed recipe-generation and AI-coaching workflows using Amazon Bedrock and AWS Lambda, structured JSON responses and DynamoDB user context.
-- Collaborated on AppSync integration; documented timeout handling and workshops. [Internship report](https://hei1sme.github.io/hei-FCAJ-intership-report/).
+- Collaborated on AppSync integration; documented timeout handling and workshops. [Internship report](https://github.com/hei1sme/hei-FCAJ-intership-report).
 
 ### SpeedyLabX Student Research Group
 
@@ -134,7 +136,7 @@ Oct 2025 · Frontend & Backend Developer · Hackathon participant
 - <https://github.com/hei1sme/BioListen-VN>
 - <https://github.com/hei1sme/cosmicoptic-webapp>
 - <https://heiisme.me>
-- <https://hei1sme.github.io/hei-FCAJ-intership-report/>
+- <https://github.com/hei1sme/hei-FCAJ-intership-report>
 - <https://linkedin.com/in/le-nguyen-gia-hung>
 - <https://orcid.org/0009-0003-7120-8167>
 - <https://scholar.google.com/citations?user=iGODAQYAAAAJ>

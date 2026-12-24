@@ -1,6 +1,6 @@
 import Icon from "../../components/portfolio/Icon";
 import Image from "next/image";
-import { certificationRecords, manuscriptsUnderReview } from "../research/portfolioData";
+import { certificationRecords, manuscriptsInSubmission } from "../research/portfolioData";
 import GardenToolkit from "./GardenToolkit";
 
 // Server-rendered background: depth stays available without shipping another
@@ -33,7 +33,7 @@ export default function GardenBackground() {
             <li><span>January–May 2026 · Certified OJT</span><h3>AI workflows at FCAJ.</h3><p>Took research into application workflows with Team NeuraX during certified OJT.</p><a href="#garden-experience">Experience & implementation <Icon name="external" /></a></li>
             <li><span>July 2026 · VAIC</span><h3>Listening to the forest.</h3><p>Built BioListen VN with Team NeuraX.ai; placed 6th in Round 1.</p></li>
             <li><span>December 2026 · AJCAI 2026</span><h3>Warning before the evening peak.</h3><p>I’m second author on the published study of air-quality alerts in New Zealand and Australia.</p><a href="#garden-paper-evening">Publication & contribution <Icon name="external" /></a></li>
-            <li><span>Current research · Under review</span><h3>Questions of trust.</h3><p>{manuscriptsUnderReview.length} manuscripts under review cover bloom forecasting and calibration on held-out IoT devices. I also co-authored work on multimodal anomaly detection.</p><a href="#garden-publications">Titles, authors & status <Icon name="external" /></a></li>
+            <li><span>Current research · In submission</span><h3>Questions of trust.</h3><p>{manuscriptsInSubmission.length} manuscripts in submission cover bloom forecasting, calibration on held-out IoT devices and trust in 3D reconstruction. I also co-authored work on multimodal anomaly detection.</p><a href="#garden-publications">Titles, authors & status <Icon name="external" /></a></li>
           </ol>
         </div>
       </section>

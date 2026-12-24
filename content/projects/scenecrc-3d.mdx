@@ -1,7 +1,7 @@
 ---
 title: "SceneCRC-3D: Which 3D Points Can You Trust?"
 date: "2026-12-07"
-summary: "Scene-level conformal risk control for frozen feed-forward 3D reconstruction models: certify the share of wrong points kept, or abstain. Manuscript in preparation."
+summary: "Scene-level conformal risk control for frozen feed-forward 3D reconstruction models: certify the share of wrong points kept, or abstain. Submitted to a journal in December 2026."
 image: "/images/project/scenecrc-schematic.svg"
 tags: ['Computer Vision', '3D Reconstruction', 'Conformal Risk Control']
 technologies: ['PyTorch', 'Conformal risk control', 'Feed-forward 3D models', 'Python']
@@ -19,6 +19,8 @@ A single reconstruction yields tens of thousands of error measurements, but they
 
 SceneCRC-3D treats the **scene** as the calibration unit. Risk-control rules are calibrated across whole scenes, then either certify the points a confidence gate keeps or abstain.
 
+<TrustDemo />
+
 ## Study design
 
 - The model stays frozen; nothing is retrained.
@@ -27,4 +29,4 @@ SceneCRC-3D treats the **scene** as the calibration unit. Risk-control rules are
 
 ## Status
 
-This is a manuscript in preparation. I am first author, with Quoc-Viet Huynh, at SpeedyLabX. Results are not reported here until the work is released. The code repository is private for now.
+The manuscript was submitted to a journal in December 2026 and has not been accepted or published yet. I am first and corresponding author, with Quoc Viet Huynh, at SpeedyLabX. Results are not reported here until the work is released. The code repository is private for now.

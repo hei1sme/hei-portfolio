@@ -21,6 +21,7 @@ cobalt headings and print-inspired rules. The original workspace is available at
 | Duck sprites and blog artwork provenance | [Cursor and cover](duck-cursor-and-blog-cover.md) |
 | Skippable welcome and failure handling | [Welcome intro](duck-welcome-intro.md) |
 | Ribbon and contextual evidence | [Motion/content review](motion-and-recruiter-review.md) |
+| Research demos, duck trail run and terminal | [Interactive demos](interactive-demos.md) |
 | Preserved optional 3D comparison | [Leaf trial](leaf-study-trial.md) |
 | Integrated site scope | [Full build](final-build.md) |
 | Dependency overrides | [Dependency maintenance](dependency-maintenance.md) |

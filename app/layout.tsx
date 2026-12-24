@@ -5,6 +5,7 @@ import "./concepts/garden/garden.css";
 import "./portfolio.css";
 import "./components/portfolio/intro.css";
 import "./portfolio-retro.css";
+import "./components/demos/demos.css";
 import SiteShell from "./components/SiteShell";
 import { siteUrl } from "../lib/site";
 import { introBootstrap } from "../lib/intro";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
   title: { default: "Le Nguyen Gia Hung — AI research & things in motion", template: "%s — hei" },
   description: "AI undergraduate researcher at FPT University. Explainable AI, computer vision and time-series forecasting. Publications, projects and research by Le Nguyen Gia Hung.",
   authors: [{ name: "Le Nguyen Gia Hung" }],
-  openGraph: { title: "hei — Seeing beyond the prediction", description: "Research, transparent AI systems and a curious person behind them.", type: "website", locale: "en_US" },
+  openGraph: { title: "Le Nguyen Gia Hung — AI research & things in motion", description: "Explainable AI, computer vision and time-series forecasting. Papers, case studies and small demos you can try.", type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };
 

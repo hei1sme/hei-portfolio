@@ -35,7 +35,7 @@ export const publicationRecords = [
   {
     id: "bloom",
     year: 2027,
-    status: "Under review",
+    status: "Submitted", // review not confirmed yet; decisions are due January 2027
     venue: "ACIIDS 2027",
     title:
       "Auditing Multi-Source Cyanobacterial Bloom Forecasts under Sparse Environmental Telemetry",
@@ -55,6 +55,18 @@ export const publicationRecords = [
     href: "",
     source: "https://github.com/SpeedyLabX/iot-diad-device-held-out",
     note: "The benchmark uses separate sets of IoT devices for training, conformal calibration and testing.",
+  },
+  {
+    id: "scenecrc",
+    year: 2026,
+    status: "Submitted", // journal receipt 2026-12-15; review not confirmed yet
+    venue: "", // journal withheld until its review model is confirmed
+    title: "When Can Confidence Certify Feed-Forward 3D Reconstruction? A Scene-Level Audit of Risk and Sample Size",
+    role: "First & corresponding author",
+    authors: "Gia-Hung Nguyen Le, Quoc Viet Huynh",
+    href: "",
+    caseStudy: "/projects/scenecrc-3d",
+    note: "Asks when a frozen 3D model’s confidence can certify the points it keeps, counting whole scenes rather than pixels as evidence.",
   },
   {
     id: "evening",
@@ -101,13 +113,16 @@ export const publicationRecords = [
   },
 ];
 
-export const manuscriptsUnderReview = publicationRecords.filter(paper => paper.status === "Under review");
+// Sent to a venue, no decision yet. Each paper still shows its own exact status.
+export const manuscriptsInSubmission = publicationRecords.filter(paper => paper.status === "Under review" || paper.status === "Submitted");
 
 export type ResearchProject = {
   id: string; name: string; category: string; status: string; role: string; question: string; description: string;
   image: string; stack: string[]; metrics: { value: string; label: string }[]; contributions: string[];
   evaluation: string; limitation: string; href: string; paper: string; source: string;
   visualCaption?: string; visualLabel?: string; demo?: string;
+  /** Name of the interactive demo on the case page (its anchor is #demo). */
+  interactive?: string;
 };
 
 // The four selected projects on the homepage.
@@ -161,6 +176,7 @@ export const projectRecords: ResearchProject[] = [
     evaluation: "Training to 2022, tuning and calibration on 2023, reporting from 2024 onward.",
     limitation: "One held-out period; exposure is measured at the monitor, not for a person.",
     href: "/projects/evening-peak-air-quality-alerts",
+    interactive: "Move the alert level",
     paper: "https://doi.org/10.1007/978-981-92-8964-6_70",
     source: "", // repository not public yet (GitHub could not resolve it on 2026-12-07)
   },
@@ -168,7 +184,7 @@ export const projectRecords: ResearchProject[] = [
     id: "morl",
     name: "Preference MORL",
     category: "Research",
-    status: "Under submission",
+    status: "Manuscript in preparation",
     role: "Lead & corresponding author · SpeedyLabX",
     question: "When does sampling boundary preferences help an on-policy multi-objective learner?",
     description:
@@ -189,8 +205,9 @@ export const projectRecords: ResearchProject[] = [
     evaluation:
       "Paired seeds and matched budgets on Fruit Tree, Minecart and MO-LunarLander. The analysis was frozen after six pilot runs, before the main sweep, and the locked final test was run once. In the earlier course project, every fresh PPO seed made 10/10 Minecart deliveries and Lunar landings.",
     limitation:
-      "Final-test results accompany the submission and are not summarised here. The earlier course study did not establish an advantage for adaptive preference allocation; its failed PCQN gates are kept as negative results.",
+      "Final-test results will be reported with the paper and are not summarised here. The earlier course study did not establish an advantage for adaptive preference allocation; its failed PCQN gates are kept as negative results.",
     href: "/projects/adaptive-preference-morl",
+    interactive: "Try the sampling rules",
     paper: "",
     source: "https://github.com/SpeedyLabX/adaptive-preference-morl",
   },
@@ -198,8 +215,8 @@ export const projectRecords: ResearchProject[] = [
     id: "scenecrc",
     name: "SceneCRC-3D",
     category: "Research",
-    status: "Manuscript in preparation",
-    role: "First author · with Quoc-Viet Huynh",
+    status: "Submitted · December 2026",
+    role: "First & corresponding author · with Quoc Viet Huynh",
     question: "When can a 3D reconstruction tell you which points to trust?",
     description:
       "Scene-level conformal risk control for frozen feed-forward 3D reconstruction models: certify the share of wrong points kept, or abstain.",
@@ -212,14 +229,15 @@ export const projectRecords: ResearchProject[] = [
       { value: "Certify / abstain", label: "Decision for each scene" },
     ],
     contributions: [
-      "Lead the study as first author, with Quoc-Viet Huynh.",
+      "Lead the study as first and corresponding author, with Quoc Viet Huynh.",
       "Compare scene-level risk-control rules with pixel-count bounds in simulation and on grouped development splits.",
     ],
     evaluation:
-      "Draft stage: a simulation with within-scene clustering, then scene-grouped development splits. Results are not reported publicly yet.",
+      "A simulation with within-scene clustering, then scene-grouped development splits. Results are not reported publicly yet.",
     limitation:
-      "An unsubmitted manuscript; the code repository is private until the work is released.",
+      "Submitted, not yet accepted or published; the code repository is private until the work is released.",
     href: "/projects/scenecrc-3d",
+    interactive: "Which points would you trust?",
     paper: "",
     source: "",
   },

@@ -19,7 +19,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { PostMetadata } from "../../../lib/posts";
 import { academicLinks, projectRecords } from "../research/portfolioData";
-import TerminalWorkspaceDrawing, { terminalWorkspaceDescription } from "./TerminalWorkspaceDrawing";
+import TerminalWorkspaceDrawing, { terminalDeskImage, terminalWorkspaceDescription } from "./TerminalWorkspaceDrawing";
 
 const BotanicalScene = dynamic(() => import("./BotanicalScene"), {
   ssr: false,
@@ -38,18 +38,22 @@ const WorkspaceIllustration = dynamic(() => import("./WorkspaceIllustration"), {
   loading: () => <div className="garden-scene-poster" role="status"><Image src="/images/personal/workspace-poster.svg" alt="" fill sizes="(max-width: 900px) 100vw, 57vw" priority /><span className="sr-only">Preparing the workspace illustration</span></div>,
 });
 function TerminalWorkspacePoster() {
-  return <div className="terminal-workspace-poster" role="img" aria-label={terminalWorkspaceDescription}><TerminalWorkspaceDrawing /></div>;
+  return <div className="terminal-workspace-poster" role="img" aria-label={terminalWorkspaceDescription}>
+    <link rel="preload" as="image" href={terminalDeskImage} media="(max-width: 900px)" fetchPriority="high" />
+    <div className="terminal-workspace-desk" />
+    <TerminalWorkspaceDrawing />
+  </div>;
 }
 const TerminalWorkspaceIllustration = dynamic(() => import("./WorkspaceIllustration").then(module => module.TerminalWorkspaceIllustration), {
   ssr: false,
 });
-const NeuralBreach = dynamic(() => import("../../components/NeuralBreach"), { ssr: false });
+const DuckTrail = dynamic(() => import("../../components/portfolio/DuckTrail"), { ssr: false });
 
 const projectEvidence = {
   smokenet: ["Next-day PM₂.₅ forecasts", "Published · AJCAI 2025 · Chronological evaluation"],
   evening: ["Half of harmful exposure below the daily trigger", "Published · AJCAI 2026 · Exposure-scored warnings"],
-  morl: ["3 sampling rules, paired seeds", "Under submission · Lead author · Final test run once"],
-  scenecrc: ["Scene-level risk control for 3D", "Manuscript in preparation · No results claimed yet"],
+  morl: ["3 sampling rules, paired seeds", "Manuscript in preparation · Lead author · Final test run once"],
+  scenecrc: ["Scene-level risk control for 3D", "Submitted December 2026 · First author · No results claimed yet"],
 };
 // Figures drawn as schematics rather than taken from a paper or repository.
 const schematic = new Set(["scenecrc"]);
@@ -85,7 +89,6 @@ export default function GardenPortfolio({ posts, background, publications, exper
   const inspectorToggleRef = useRef<HTMLButtonElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const [playground, setPlayground] = useState(false);
-  const [playgroundOrigin, setPlaygroundOrigin] = useState({ x: 0, y: 0 });
   const project = projectRecords.find(record => record.id === projectId)!;
   const onSceneReady = useCallback(() => setSceneReady(true), []);
   const onSceneUnavailable = useCallback(() => setSceneReady(false), []);
@@ -96,9 +99,8 @@ export default function GardenPortfolio({ posts, background, publications, exper
     window.dispatchEvent(new Event("portfolio:intro-replay"));
   };
 
-  const openPlayground = useCallback((origin?: { x: number; y: number }) => {
+  const openPlayground = useCallback(() => {
     if (playgroundRef.current?.open) return;
-    setPlaygroundOrigin(origin || { x: window.innerWidth / 2, y: window.innerHeight / 2 });
     setPlayground(true);
     playgroundRef.current?.showModal();
   }, []);
@@ -111,6 +113,9 @@ export default function GardenPortfolio({ posts, background, publications, exper
     const play = () => paletteActions.current.openPlayground();
     window.addEventListener("portfolio:replay-welcome", replay);
     window.addEventListener("portfolio:playground", play);
+    // “run duck” typed in the terminal on another page lands here.
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("play") === "duck") { url.searchParams.delete("play"); window.history.replaceState(window.history.state, "", url); play(); }
     return () => { window.removeEventListener("portfolio:replay-welcome", replay); window.removeEventListener("portfolio:playground", play); };
   }, []);
 
@@ -242,7 +247,7 @@ export default function GardenPortfolio({ posts, background, publications, exper
             {projectRecords.map(record => <article key={record.id} data-selected={inspectorOpen && projectId === record.id} id={`garden-overview-${record.id}`}>
               <div className="garden-index-name"><div className="garden-index-thumb" aria-hidden="true">{record.image ? <Image src={record.image} alt="" fill sizes="140px" /> : <svg viewBox="0 0 160 96"><g fill="none" stroke="currentColor" strokeWidth="2">{record.id === "asr" ? <>{Array.from({ length: 8 }, (_, i) => { const halfHeight = 10 + Math.sin(i * 1.1) ** 2 * 18; return <path key={i} d={`M${17 + i * 7} ${(47 - halfHeight).toFixed(2)}v${(halfHeight * 2).toFixed(2)}`} />; })}<path d="M81 48h18m-6-6 6 6-6 6" /></> : <><rect x="15" y="16" width="56" height="60" rx="4" /><rect x="25" y="25" width="35" height="28" rx="3" /><path d="M81 48h18m-6-6 6 6-6 6" /></>}</g><text x="104" y="54" fill="currentColor" fontSize="17" fontWeight="600">{record.id === "asr" ? "CTC" : "PPE"}</text></svg>}{!record.image || schematic.has(record.id) ? <span>Schematic</span> : null}</div><div><h3>{record.name}</h3><p>{record.status}</p></div></div>
               <div className="garden-index-work"><p>{record.description}</p><span>{record.role}</span><small>{record.stack.join(" · ")}</small></div>
-              <div className="garden-index-evidence"><strong>{projectEvidence[record.id][0]}</strong><span>{projectEvidence[record.id][1]}</span><div className="garden-index-actions">{record.href ? <Link href={record.href} className="garden-index-case" aria-label={`${record.name} case study`}>Case study <Arrow diagonal /></Link> : null}<button type="button" className="garden-index-action" aria-label={`Quick look at ${record.name} project`} aria-controls="garden-project-focus" aria-pressed={inspectorOpen && projectId === record.id} onClick={() => inspectProject(record.id)}>Quick look <Arrow /></button>{record.source ? <a href={record.source} target="_blank" rel="noreferrer" className="garden-index-case" aria-label={`${record.name} research repository`}>Code <Arrow diagonal /></a> : null}</div></div>
+              <div className="garden-index-evidence"><strong>{projectEvidence[record.id][0]}</strong><span>{projectEvidence[record.id][1]}</span><div className="garden-index-actions">{record.href ? <Link href={record.href} className="garden-index-case" aria-label={`${record.name} case study`}>Case study <Arrow diagonal /></Link> : null}{record.interactive ? <Link href={`${record.href}#demo`} className="garden-index-case" aria-label={`${record.interactive}: ${record.name} demo`}>Demo <Arrow /></Link> : null}<button type="button" className="garden-index-action" aria-label={`Quick look at ${record.name} project`} aria-controls="garden-project-focus" aria-pressed={inspectorOpen && projectId === record.id} onClick={() => inspectProject(record.id)}>Quick look <Arrow /></button>{record.source ? <a href={record.source} target="_blank" rel="noreferrer" className="garden-index-case" aria-label={`${record.name} research repository`}>Code <Arrow diagonal /></a> : null}</div></div>
             </article>)}
           </div>
           <button className="portfolio-explorer-toggle" type="button" ref={inspectorToggleRef} aria-expanded={inspectorOpen} aria-controls="portfolio-project-explorer" onClick={() => setInspectorOpen(value => !value)}>{inspectorOpen ? "Close project explorer" : "Open the project explorer"} <span aria-hidden="true">{inspectorOpen ? "−" : "+"}</span></button>
@@ -276,7 +281,7 @@ export default function GardenPortfolio({ posts, background, publications, exper
         {experience}
         <MotionStrip paused={paused} reduced={reduced} />
         <section id="garden-person" className="garden-person" aria-labelledby="garden-person-title" ref={personRef}>
-          <div className="garden-person-image"><Image src="/profile.jpg" alt="Le Nguyen Gia Hung" fill sizes="(max-width: 900px) 65vw, 30vw" /><button type="button" ref={aboutDuckRef} data-duck-state="idle" className="garden-running-duck" aria-label="Open the playground with my running duck" onClick={(event) => { const bounds = event.currentTarget.getBoundingClientRect(); openPlayground({ x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }); }}><span className="garden-duck-motion"><DuckSprite large /></span><span className="garden-duck-label">Play break?</span></button></div>
+          <div className="garden-person-image"><Image src="/profile.jpg" alt="Le Nguyen Gia Hung" fill sizes="(max-width: 900px) 65vw, 30vw" /><button type="button" ref={aboutDuckRef} data-duck-state="idle" className="garden-running-duck" aria-label="Play break? Run a trail with my duck" onClick={openPlayground}><span className="garden-duck-motion"><DuckSprite large /></span><span className="garden-duck-label">Play break?</span></button></div>
           <div className="garden-person-copy"><h2 id="garden-person-title">Researcher.<br />Runner.<br />Duck person.</h2><p>I founded SpeedyLabX at FPT University. Outside research, I run, train at the gym and take photos. I also have a soft spot for ducks.</p><div className="garden-person-links"><a href="#garden-journey">The journey <Arrow /></a><a href="/HungLNG_Resume.pdf" target="_blank" rel="noreferrer">My CV <Arrow diagonal /></a></div></div>
         </section>
         {background}
@@ -290,9 +295,9 @@ export default function GardenPortfolio({ posts, background, publications, exper
         </section>
       </main>
       <nav className="garden-sitemap" aria-label="Portfolio sections"><a href="#garden-publications">Publications</a><a href="#garden-work">Projects</a><a href="#garden-experience">Experience</a><a href="#garden-journey">Journey</a><a href="#garden-education">Education</a><a href="#garden-toolkit">Toolkit</a><a href="#garden-writing">Writing</a><a href="#garden-contact">Contact</a></nav>
-      <footer className="garden-footer"><p>Le Nguyen Gia Hung <span>Keep asking. Keep moving.</span></p><button type="button" className="garden-playground-link" onClick={(event) => { const bounds = event.currentTarget.getBoundingClientRect(); openPlayground({ x: bounds.x + bounds.width / 2, y: bounds.y + bounds.height / 2 }); }}>Something to play with <Icon name="spark" size={27} className="portfolio-brand-mark" /></button></footer>
+      <footer className="garden-footer"><p>Le Nguyen Gia Hung <span>Keep asking. Keep moving.</span></p><button type="button" className="garden-playground-link" onClick={openPlayground}>Run with the duck <Icon name="spark" size={27} className="portfolio-brand-mark" /></button></footer>
       {!production ? <aside className="garden-comparison" aria-label="Compare design explorations"><span>Compare openings</span><button type="button" aria-pressed={!photographic} onClick={() => chooseOpening(false)}>Sculpture</button><button type="button" aria-pressed={photographic} onClick={() => chooseOpening(true)}>Photograph</button><Link href="/">Main website <Arrow diagonal /></Link></aside> : null}
-      <dialog className="garden-playground" ref={playgroundRef} onCancel={() => setPlayground(false)} aria-label="NeuralBreach playground"><button type="button" className="garden-playground-close" onClick={closePlayground}>Close playground</button>{playground ? <NeuralBreach onClose={closePlayground} buttonPosition={playgroundOrigin} allowSkip /> : null}</dialog>
+      <dialog className="garden-playground" ref={playgroundRef} onCancel={() => setPlayground(false)} aria-label="Duck trail run">{playground ? <DuckTrail onClose={closePlayground} /> : null}</dialog>
     </div>
   );
 }

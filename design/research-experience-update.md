@@ -27,10 +27,10 @@ results. Covers have captions indicating diagram, demo interface or synthetic da
 ## Facts and boundaries
 
 - Bloom is now ACIIDS 2027, with the new title and evaluation conclusions. The
-  rejected AJCAI version is history, not a second paper.
+  earlier version is history, not a second paper.
 - Device-held-out coverage (venue withheld, double-blind) is first-authored; no corresponding role
   was supplied. Health-centred alerts remain AJCAI 2026 under review, anomaly
-  detection KDD 2027 under review, following the owner's clarification.
+  detection is a manuscript with no current venue, following the owner's clarification.
 - FCAJ certified OJT is January–May 2026. Project responsibility is AI workflows
   in Team NeuraX, not a claim of current AWS employment. Use report-backed
   Bedrock/Lambda/AppSync/DynamoDB work; do not promote proposal user/cost targets

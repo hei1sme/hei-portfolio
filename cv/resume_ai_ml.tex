@@ -1,65 +1,68 @@
 \documentclass[11pt,a4paper]{article}
 \newcommand{\CvKind}{AI/ML resume}
 \input{cv-style.tex}
-\titlespacing{\section}{0pt}{2pt}{2pt}
+\titlespacing{\section}{0pt}{5pt}{3pt}
+\setlength{\entryGap}{3pt}
 \begin{document}
 \cvHeader{AI undergraduate\enspace|\enspace Applied machine learning \& AI systems}
-{First \& corresponding author, AJCAI 2025 (Springer LNAI). \href{https://doi.org/10.1007/978-981-95-4969-6_34}{Paper}.\\ Second author, published in AJCAI 2026 proceedings. \href{https://doi.org/10.1007/978-981-92-8964-6_70}{DOI: 10.1007/978-981-92-8964-6\_70}.\\ Three manuscripts in submission; lead author of a fourth in preparation.}
+{Published at AJCAI 2025 (first \& corresponding author) and AJCAI 2026 (second author), with three first-author manuscripts in submission. Open to research internships and AI/ML engineering roles.}
 
-\section{Education}
-\textbf{FPT University} --- B.Eng. in Artificial Intelligence \hfill 2023--Present\\
-GPA: \textbf{8.62/10}. Certificate of Merit: semesters 3, 4, 5 and 6.
+\cvSection{Education}
+\textbf{FPT University} --- B.Eng. in Artificial Intelligence \hfill{\small\textcolor{Muted}{2023 -- Present}}\\
+GPA: \textbf{8.62/10}. Certificates of Merit: Spring, Summer and Fall 2025.
 
-\section{Technical Skills}
+\cvSection{Technical Skills}
+\textbf{Machine learning:} PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV, SHAP, DiCE.\\
 \textbf{Languages \& frameworks:} Python, SQL/PostgreSQL, TypeScript, React, FastAPI.\\
-\textbf{Machine learning:} PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV; SHAP, Integrated Gradients, chronological evaluation.\\
-\textbf{Cloud \& tools:} Bedrock, Lambda, DynamoDB, AppSync; Git, Docker, Linux, Pandas, NumPy.
+\textbf{Cloud \& tools:} Amazon Bedrock, Lambda, DynamoDB, AppSync; Docker, Git, Linux, Pandas, NumPy.
 
-\section{Experience}
+\cvSection{Research}
+\projectEntry{SmokeNet: Air Quality Forecasting}{First \& corresponding author, AJCAI 2025}{Jun -- Nov 2025}
+\begin{highlights}
+\item Built a \textbf{PyTorch Transformer} that forecasts next-day mean PM\textsubscript{2.5} from 48 hours of history, with SHAP, Integrated Gradients and DiCE explanations.
+\item Published result on the held-out 2024 test year: \textbf{MAE 0.7470} $\mu$g/m$^3$, $R^2$ \textbf{0.9545}. \href{https://doi.org/10.1007/978-981-95-4969-6_34}{Paper} \textbar{} \href{https://github.com/SpeedyLabX/melbourne-air-quality-forecast}{Code}.
+\end{highlights}
+\projectEntry{Warning Before the Evening Peak}{Second author, AJCAI 2026 proceedings}{Published Dec 2026}
+\begin{highlights}
+\item Co-authored a study of alert coverage: about half of above-guideline PM\textsubscript{2.5} exposure fell on days that daily-mean alerts never flagged. \href{https://doi.org/10.1007/978-981-92-8964-6_70}{Paper}.
+\end{highlights}
+\projectEntry{Device-Held-Out Conformal Prediction}{First author, manuscript under review}{}
+\begin{highlights}
+\item Co-authored a \textbf{5-classifier} benchmark with separate training and test IoT devices; Extra Trees benign coverage was \textbf{90.4\%} over packets but \textbf{88.4\%} with devices weighted equally. \href{https://github.com/SpeedyLabX/iot-diad-device-held-out}{Code}.
+\end{highlights}
+\projectEntry{Preference Sampling for Multi-Objective RL}{Lead author, in preparation}{Oct 2026 -- Present}
+\begin{highlights}
+\item Lead a paired-seed study of 3 sampling rules in \textbf{PPO}, with frozen analysis plans. \href{https://github.com/SpeedyLabX/adaptive-preference-morl}{Code}.
+\end{highlights}
+
+\cvSection{Experience \& Leadership}
 \resumeEntry{Outlier}{Scale AI platform}
 {AI Evaluation Contributor}{Aug -- Oct 2026}
 \begin{highlights}
-\item Compared two voice models in live Vietnamese interactions; rated naturalness, engagement, audio quality, helpfulness and conversational dynamics; wrote rationales in English.
+\item Compared two voice models in live Vietnamese conversations and wrote rationales in English.
 \end{highlights}
-\resumeEntry{First Cloud AI Journey --- NutriTrack}{AWS Vietnam program}
+\resumeEntry{First Cloud AI Journey --- NutriTrack}{On-the-job training, AWS Vietnam}
 {FCAJ Cloud Intern, Team NeuraX}{Jan -- May 2026}
 \begin{highlights}
-\item Developed recipe-generation and coaching workflows with \textbf{Amazon Bedrock, AWS Lambda} and DynamoDB user context; returned structured JSON for the application.
-\item Collaborated on AppSync integration and timeouts; documented workshops. \href{https://github.com/hei1sme/hei-FCAJ-intership-report}{Report}.
+\item Developed recipe-generation and coaching workflows with \textbf{Amazon Bedrock}, \textbf{AWS Lambda} and DynamoDB user context, returning structured JSON; collaborated on AppSync integration. \href{https://github.com/hei1sme/hei-FCAJ-intership-report}{Report}.
 \end{highlights}
-
-\section{Selected Research \& Projects}
-\resumeEntry{SmokeNet: Air Quality Forecasting}{}
-{First \& Corresponding Author; published at AJCAI 2025}{Jun -- Nov 2025}
-\begin{highlights}
-\item Designed a Transformer for next-day PM\textsubscript{2.5} from 48 h of history, explained with SHAP, IG and DiCE.
-\item Published result: \textbf{MAE 0.7470} $\mu$g/m$^3$, $R^2$ \textbf{0.9545} on the held-out 2024 test year. \href{https://github.com/SpeedyLabX/melbourne-air-quality-forecast}{Code}.
-\end{highlights}
-\resumeEntry{Boundary Preference Sampling for Multi-Objective RL}{SpeedyLabX}
-{Lead \& Corresponding Author; manuscript in preparation}{Oct 2026 -- Present}
-\begin{highlights}
-\item Lead a paired-seed PPO study of preference sampling on 3 environments; earlier built the course project's training/evaluation architecture and demo. \href{https://github.com/SpeedyLabX/adaptive-preference-morl}{Code}.
-\end{highlights}
-\resumeEntry{AgroTwin --- NASA Space Apps Challenge 2026}{NeuraX}
-{Team Lead; hackathon participant}{Nov 2026}
-\begin{highlights}
-\item Led product scope and data/AI work for a \textbf{NASA POWER} crop-rotation prototype. \href{https://github.com/NeuraX-Lab/AgroTwin}{Code} \textbar{} \href{https://agrotwin-fieldshift.vercel.app/}{Demo}.
-\end{highlights}
-\resumeEntry{BioListen VN --- Vietnam AI Innovation Challenge}{Team NeuraX.ai}
-{UI \& LLM; placed 6th in Round 1}{Jul 2026}
-\begin{highlights}
-\item Built \textbf{Next.js/TypeScript} audio, spectrogram and alert views and Groq LLM ranger reports. \href{https://github.com/hei1sme/BioListen-VN}{Code}.
-\end{highlights}
-\resumeEntry{CosmicOptic --- NASA Space Apps Challenge}{}
-{Frontend \& Backend Developer}{Oct 2025}
-\begin{highlights}
-\item Built \textbf{React/D3} light-curve views and a \textbf{FastAPI} backend; demo on synthetic signals. \href{https://github.com/hei1sme/cosmicoptic-webapp}{Code}.
-\end{highlights}
-
-\section{Leadership}
-\resumeEntry{SpeedyLabX, FPT University}{}{Founder \& Student Lead}{Jan 2025 -- Present}
+\resumeEntry{SpeedyLabX, student AI research group}{FPT University}{Founder \& Student Lead}{Jun 2025 -- Present}
 \begin{highlights}
 \item Lead a \textbf{10-member} undergraduate group through workshops, paper reading and submissions.
+\end{highlights}
+
+\cvSection{Hackathon Projects}
+\projectEntry{AgroTwin}{Team Lead, NASA Space Apps Challenge 2026}{Nov 2026}
+\begin{highlights}
+\item Led product scope and contributed to data and AI integration for a \textbf{NASA POWER} crop-rotation prototype. \href{https://github.com/NeuraX-Lab/AgroTwin}{Code} \textbar{} \href{https://agrotwin-fieldshift.vercel.app/}{Demo}.
+\end{highlights}
+\projectEntry{BioListen VN}{UI \& LLM, 6th in Round 1, Vietnam AI Innovation Challenge}{Jul 2026}
+\begin{highlights}
+\item Built \textbf{Next.js/TypeScript} audio and alert views; wrote LLM ranger-report prompts. \href{https://github.com/hei1sme/BioListen-VN}{Code}.
+\end{highlights}
+\projectEntry{CosmicOptic}{Frontend \& Backend Developer, NASA Space Apps Challenge 2025}{Oct 2025}
+\begin{highlights}
+\item Built \textbf{React/D3} light-curve views and a \textbf{FastAPI} backend, demonstrated on synthetic signals. \href{https://github.com/hei1sme/cosmicoptic-webapp}{Code}.
 \end{highlights}
 
 \end{document}

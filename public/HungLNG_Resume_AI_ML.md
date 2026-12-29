@@ -2,89 +2,86 @@
 
 AI undergraduate | Applied machine learning & AI systems
 
-First & corresponding author, AJCAI 2025 (Springer LNAI). [Paper](https://doi.org/10.1007/978-981-95-4969-6_34). Second author, published in AJCAI 2026 proceedings. [DOI: 10.1007/978-981-92-8964-6_70](https://doi.org/10.1007/978-981-92-8964-6_70). Three manuscripts in submission; lead author of a fourth in preparation.
-
 heiontheway@gmail.com | +84 394 262 651 | Ho Chi Minh City, Vietnam  
 github.com/hei1sme | heiisme.me | linkedin.com/in/le-nguyen-gia-hung
+
+Published at AJCAI 2025 (first & corresponding author) and AJCAI 2026 (second author), with three first-author manuscripts in submission. Open to research internships and AI/ML engineering roles.
 
 ## Education
 
 **FPT University** · B.Eng. in Artificial Intelligence · 2023–Present
 
-GPA 8.62/10. Certificate of Merit: semesters 3, 4, 5 and 6.
+GPA 8.62/10. Certificates of Merit: Spring, Summer and Fall 2025.
 
 ## Technical Skills
 
+- **Machine learning:** PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV, SHAP, DiCE.
 - **Languages & frameworks:** Python, SQL/PostgreSQL, TypeScript, React, FastAPI.
-- **Machine learning:** PyTorch, Transformers, TensorFlow/Keras, Scikit-learn, OpenCV; SHAP, Integrated Gradients, chronological evaluation.
-- **Cloud & tools:** Bedrock, Lambda, DynamoDB, AppSync; Git, Docker, Linux, Pandas, NumPy.
+- **Cloud & tools:** Amazon Bedrock, Lambda, DynamoDB, AppSync; Docker, Git, Linux, Pandas, NumPy.
 
-## Experience
+## Research
+
+### SmokeNet: Air Quality Forecasting
+
+Jun–Nov 2025 · First & corresponding author, AJCAI 2025
+
+- Built a PyTorch Transformer that forecasts next-day mean PM2.5 from 48 hours of history, with SHAP, Integrated Gradients and DiCE explanations.
+- Published result on the held-out 2024 test year: MAE 0.7470 µg/m3, R2 0.9545. [Paper](https://doi.org/10.1007/978-981-95-4969-6_34) · [Code](https://github.com/SpeedyLabX/melbourne-air-quality-forecast)
+
+### Warning Before the Evening Peak
+
+Published Dec 2026 · Second author, AJCAI 2026 proceedings
+
+- Co-authored a study of alert coverage: about half of above-guideline PM2.5 exposure fell on days that daily-mean alerts never flagged. [Paper](https://doi.org/10.1007/978-981-92-8964-6_70)
+
+### Device-Held-Out Conformal Prediction
+
+First author, manuscript under review
+
+- Co-authored a 5-classifier benchmark with separate training and test IoT devices; Extra Trees benign coverage was 90.4% over packets but 88.4% with devices weighted equally. [Code](https://github.com/SpeedyLabX/iot-diad-device-held-out)
+
+### Preference Sampling for Multi-Objective RL
+
+Oct 2026–Present · Lead author, in preparation
+
+- Lead a paired-seed study of 3 sampling rules in PPO, with frozen analysis plans. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl)
+
+## Experience & Leadership
 
 ### Outlier · AI Evaluation Contributor
 
 Aug–Oct 2026 · Scale AI platform
 
-- Compared two voice models in live Vietnamese interactions; rated naturalness, engagement, audio quality, helpfulness and conversational dynamics; wrote rationales in English.
+- Compared two voice models in live Vietnamese conversations and wrote rationales in English.
 
 ### First Cloud AI Journey · NutriTrack
 
-Jan–May 2026 · FCAJ Cloud Intern, Team NeuraX · AWS Vietnam program
+Jan–May 2026 · FCAJ Cloud Intern, Team NeuraX · On-the-job training, AWS Vietnam
 
-- Developed recipe-generation and coaching workflows with Amazon Bedrock, AWS Lambda and DynamoDB user context; returned structured JSON for the application.
-- Collaborated on AppSync integration and timeouts; documented workshops. [Internship report](https://github.com/hei1sme/hei-FCAJ-intership-report).
+- Developed recipe-generation and coaching workflows with Amazon Bedrock, AWS Lambda and DynamoDB user context, returning structured JSON; collaborated on AppSync integration. [Report](https://github.com/hei1sme/hei-FCAJ-intership-report)
 
-## Selected Research & Projects
+### SpeedyLabX, student AI research group
 
-### SmokeNet: Air Quality Forecasting
-
-Jun–Nov 2025 · First & Corresponding Author · Published at AJCAI 2025
-
-- Designed a Transformer for next-day PM2.5 from 48 h of history, explained with SHAP, IG and DiCE.
-- Published result: MAE 0.7470 µg/m3, R2 0.9545 on the held-out 2024 test year. [Code](https://github.com/SpeedyLabX/melbourne-air-quality-forecast).
-
-### Boundary Preference Sampling for Multi-Objective RL
-
-Oct 2026–Present · Lead and corresponding author · SpeedyLabX · Manuscript in preparation
-
-- Lead a paired-seed PPO study of preference sampling on 3 environments; earlier built the course project's training/evaluation architecture and demo. [Code](https://github.com/SpeedyLabX/adaptive-preference-morl).
-
-### AgroTwin — NASA Space Apps Challenge 2026
-
-Nov 2026 · Team Lead · NeuraX · Participant, 14–15 November 2026
-
-- Led product scope and data/AI work for a NASA POWER crop-rotation prototype.
-- [Code](https://github.com/NeuraX-Lab/AgroTwin) · [Demo](https://agrotwin-fieldshift.vercel.app/)
-
-### BioListen VN — Vietnam AI Innovation Challenge
-
-Jul 2026 · UI & LLM · Team NeuraX.ai · Placed 6th in Round 1
-
-- Built Next.js/TypeScript audio, spectrogram and alert views and Groq LLM ranger reports. [Code](https://github.com/hei1sme/BioListen-VN).
-
-### CosmicOptic — NASA Space Apps Challenge
-
-Oct 2025 · Frontend & Backend Developer
-
-- Built React/D3 light-curve views and a FastAPI backend; demo on synthetic signals. [Code](https://github.com/hei1sme/cosmicoptic-webapp).
-
-## Leadership
-
-### SpeedyLabX, FPT University
-
-Jan 2025–Present · Founder & Student Lead
+Jun 2025–Present · Founder & Student Lead · FPT University
 
 - Lead a 10-member undergraduate group through workshops, paper reading and submissions.
 
-## Source and profile links
+## Hackathon Projects
 
-- <https://doi.org/10.1007/978-981-95-4969-6_34>
-- <https://github.com/SpeedyLabX/melbourne-air-quality-forecast>
-- <https://github.com/hei1sme>
-- <https://github.com/hei1sme/BioListen-VN>
-- <https://github.com/hei1sme/cosmicoptic-webapp>
-- <https://heiisme.me>
-- <https://github.com/hei1sme/hei-FCAJ-intership-report>
-- <https://linkedin.com/in/le-nguyen-gia-hung>
-- <mailto:heiontheway@gmail.com>
-- <tel:+84394262651>
+### AgroTwin
+
+Nov 2026 · Team Lead, NASA Space Apps Challenge 2026
+
+- Led product scope and contributed to data and AI integration for a NASA POWER crop-rotation prototype. [Code](https://github.com/NeuraX-Lab/AgroTwin) · [Demo](https://agrotwin-fieldshift.vercel.app/)
+
+### BioListen VN
+
+Jul 2026 · UI & LLM, 6th in Round 1, Vietnam AI Innovation Challenge
+
+- Built Next.js/TypeScript audio and alert views; wrote LLM ranger-report prompts. [Code](https://github.com/hei1sme/BioListen-VN)
+
+### CosmicOptic
+
+Oct 2025 · Frontend & Backend Developer, NASA Space Apps Challenge 2025
+
+- Built React/D3 light-curve views and a FastAPI backend, demonstrated on synthetic signals. [Code](https://github.com/hei1sme/cosmicoptic-webapp)

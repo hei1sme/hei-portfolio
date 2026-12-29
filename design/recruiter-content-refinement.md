@@ -75,10 +75,10 @@ FCAJ OJT period); Markdown CV runs repaired.
 Not applied, with reasons: Evening Peak stays "Published" (DOI resolves; Springer lists the
 volume's chapters as published 5 Dec 2026). CosmicOptic and FCAJ links stay (repositories are
 public). SceneCRC-3D stays "manuscript in preparation" (owner-confirmed draft, first author).
-Left for the owner: double-blind anonymity on public pages, the current KDD status, AI/ML resume
+Left for the owner: double-blind anonymity on public pages, the current anomaly-paper status, AI/ML resume
 reordering and the blog rewrite.
 
-Owner follow-up (2026-12-07): the KDD 2027 anomaly-detection paper was not accepted, so it is
+Owner follow-up (2026-12-07): the anomaly-detection paper has no current venue, so it is
 listed as a manuscript with no venue and its 94.3% figure is dropped; it no longer counts as
 under review. The device-coverage submission keeps its title but shows no venue while under double-blind
 review. The AI/ML resume moves Technical Skills above Experience, following the

@@ -10,7 +10,7 @@
   RawFeature={-kern,-liga,-clig},
   Ligatures=TeX
 ]
-\usepackage{titlesec,enumitem,ragged2e,xcolor,fancyhdr,lastpage}
+\usepackage{titlesec,enumitem,ragged2e,xcolor,fancyhdr,lastpage,needspace}
 \definecolor{Accent}{HTML}{2446B3}
 \definecolor{Muted}{HTML}{475569}
 \ifdefined\PrintEdition
@@ -40,16 +40,26 @@
 \titlespacing{\section}{0pt}{6pt}{4pt}
 \newenvironment{highlights}{\begin{itemize}[topsep=1pt,parsep=0pt,partopsep=0pt,itemsep=0pt,leftmargin=12pt]}{\end{itemize}}
 \renewcommand\labelitemi{\textbullet}
+% Space between entries; the first entry after a heading does not need it.
+% \needspace keeps a heading on the same page as its first bullet.
+\newlength{\entryGap}
+\setlength{\entryGap}{4pt}
+\newif\iffirstentry
+\newcommand{\cvSection}[1]{\section{#1}\firstentrytrue}
+\newcommand{\entrySpace}{\par\needspace{2.1\baselineskip}\iffirstentry\firstentryfalse\else\vspace{\entryGap}\fi}
 \newcommand{\resumeEntry}[4]{%
-  \par\noindent\textbf{#1}\hfill{\small\textcolor{Muted}{#4}}\par
+  \entrySpace\noindent\textbf{#1}\hfill{\small\textcolor{Muted}{#4}}\par
   {\small\textit{#3}\hfill\textcolor{Muted}{#2}}\par\vspace{1pt}}
+% One-line heading for projects: name, role or status, date.
+\newcommand{\projectEntry}[3]{%
+  \entrySpace\noindent\textbf{#1}\enspace{\small\textit{#2}}\hfill{\small\textcolor{Muted}{#3}}\par\vspace{1pt}}
 \newcommand{\paperGap}{\par\vspace{3pt}}
+% #1 headline, #2 optional profile line below the contact details.
 \newcommand{\cvHeader}[2]{%
   \ifdefined\PrintEdition\begin{minipage}[t]{0.83\linewidth}\vspace{0pt}\fi
   {\fontsize{25}{28}\selectfont\bfseries\textcolor{Accent}{Le Nguyen Gia Hung}}\par\vspace{3pt}
-  {\fontsize{11}{13}\selectfont #1}\par\vspace{2pt}
-  {\fontsize{10}{12}\selectfont #2}\par\vspace{5pt}
-  {\fontsize{10}{12}\selectfont
+  {\fontsize{11}{13}\selectfont\bfseries #1}\par\vspace{4pt}
+  {\fontsize{10}{12.5}\selectfont
     \href{mailto:heiontheway@gmail.com}{heiontheway@gmail.com}\enspace|\enspace
     \href{tel:+84394262651}{+84 394 262 651}\enspace|\enspace Ho Chi Minh City, Vietnam\par
     \href{https://github.com/hei1sme}{github.com/hei1sme}\enspace|\enspace
@@ -62,5 +72,5 @@
     {\fontsize{9}{11}\selectfont Portfolio}
     \end{minipage}\par
   \fi
-  \vspace{4pt}
+  \vspace{4pt}{\fontsize{10.5}{13}\selectfont #2\par}\vspace{2pt}
 }

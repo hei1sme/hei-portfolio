@@ -10,11 +10,11 @@ export const education = {
   location: "Ho Chi Minh City, Vietnam",
   period: "2023–Present",
   gpa: "8.62 / 10",
-  honours: "Certificate of Merit · Semesters 3, 4, 5 & 6",
+  honours: "Certificate of Merit · Spring, Summer & Fall 2025",
 };
 
 const experience = [
-  { organization: "SpeedyLabX", role: "Founder & Student Lead", period: "Jan 2025–Present", summary: "Student-led AI research group at FPT University, Vietnam." },
+  { organization: "SpeedyLabX", role: "Founder & Student Lead", period: "Jun 2025–Present", summary: "Student-led AI research group at FPT University, Vietnam." },
   { organization: "Outlier (Scale AI platform)", role: "AI Evaluation Contributor", period: "Aug–Oct 2026", summary: "Compared two voice models in live Vietnamese conversations and wrote rationales in English." },
   { organization: "First Cloud AI Journey (FCAJ)", role: "FCAJ Cloud Intern · Team NeuraX", period: "Jan–May 2026", summary: "Certified on-the-job training: recipe-generation and coaching workflows for NutriTrack." },
 ];

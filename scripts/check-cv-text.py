@@ -22,17 +22,20 @@ KEYWORDS = [
     "Le Nguyen Gia Hung", "heiontheway@gmail.com", "+84 394 262 651",
     "github.com/hei1sme", "linkedin.com/in/le-nguyen-gia-hung",
     "PyTorch", "TensorFlow/Keras", "Scikit-learn", "OpenCV",
-    "Education", "2023–Present", "0.7470", "0.9545", "8.62",
-    "AJCAI 2026 proceedings", "10.1007/978-981-92-8964-6_70",
+    "Education", "2023 – Present", "Jun 2025 – Present", "Spring, Summer and Fall 2025", "0.7470", "0.9545", "8.62",
+    "AJCAI 2026 proceedings", "On-the-job training, AWS Vietnam",
     "Bedrock", "Lambda", "DynamoDB", "AppSync", "BioListen", "CosmicOptic",
-    "AgroTwin", "NASA POWER", "Team Lead", "6th in Round 1", "Outlier", "AI Evaluation Contributor", "Vietnamese interactions", "rationales in English",
+    "AgroTwin", "NASA POWER", "Team Lead", "6th in Round 1", "Outlier", "AI Evaluation Contributor", "Vietnamese conversations", "rationales in English",
 ]
 RESEARCH_KEYWORDS = [
     "WavLM + Compact Conformer", "BERT/RoBERTa", "33.09%", "15.28%",
     "Under review", "ACIIDS 2027", "AJCAI 2026",
+    "10.1007/978-981-95-4969-6_34", "10.1007/978-981-92-8964-6_70",
     "Distribution-Free Coverage", "Scene-Level Audit", "Sparse Environmental Telemetry", "Holm correction",
 ]
-INDUSTRY_KEYWORDS = ["Three manuscripts in submission", "synthetic signals"]
+INDUSTRY_KEYWORDS = ["three first-author manuscripts in submission", "Open to research internships and AI/ML engineering roles"]
+# Superseded facts that must not return.
+SUPERSEDED = ["Jan 2025", "semesters 3, 4, 5 and 6"]
 
 
 def normalize(text):
@@ -58,6 +61,8 @@ def check(path, expected_pages, keywords=None):
     for mode, text in texts.items():
         missing = [word for word in expected_keywords if word not in text]
         assert not missing, f"{path.name} / {mode}: missing or split words: {missing}"
+        stale = [word for word in SUPERSEDED if word in text]
+        assert not stale, f"{path.name} / {mode}: superseded text: {stale}"
         assert "\ufffd" not in text, f"{path.name} / {mode}: invalid Unicode"
         assert re.search(r"1\s*/\s*" + str(expected_pages) + r"\b", text), "Missing page counter"
     uris = {

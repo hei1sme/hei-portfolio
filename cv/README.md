@@ -56,3 +56,12 @@ November 2026 update: AgroTwin adds NASA Space Apps participation and the owner-
 December 2026 update: *Warning Before the Evening Peak* is listed as a published
 AJCAI 2026 proceedings paper, with second-author credit and a linked
 [DOI](https://doi.org/10.1007/978-981-92-8964-6_70) in both CV variants.
+
+29 December 2026 update: the owner confirmed Founder & Student Lead of SpeedyLabX
+from June 2025. Contact details now sit directly under the name, projects use a
+one-line heading (`\projectEntry`) and entries have visible gaps (`\entryGap`).
+The AI/ML resume gains the device-held-out benchmark and *Warning Before the
+Evening Peak*. Merit certificates are listed by term, following the three
+documents the owner named (Spring, Summer and Fall 2025). Statements without
+project evidence were narrowed. `check-cv-text.py` now also rejects the
+superseded dates.

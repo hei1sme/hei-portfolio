@@ -834,7 +834,7 @@ export default function TechnicalPortfolio() {
                     </details>
                   </div>
                   <div className="r-paper-action">
-                    <span>{paper.year}</span>
+                    <span>{paper.status === "Published" ? paper.year : null}</span>
                     {paper.href ? (
                       <a
                         href={paper.href}
@@ -892,7 +892,7 @@ export default function TechnicalPortfolio() {
               <span className="r-context">Education / 2023–Present</span>
               <h3>B.Eng. in Artificial Intelligence</h3>
               <p>FPT University · Ho Chi Minh City</p>
-              <p>Certificate of Merit — Semesters 3, 4, 5 &amp; 6</p>
+              <p>Certificate of Merit — Spring, Summer &amp; Fall 2025</p>
               <p className="r-coursework">
                 Data structures &amp; algorithms · Linear algebra · Deep
                 learning · Statistical analysis

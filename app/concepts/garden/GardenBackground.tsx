@@ -29,7 +29,7 @@ export default function GardenBackground() {
             </figcaption>
           </figure>
           <ol className="garden-milestones">
-            <li><span>January 2025</span><h3>Starting SpeedyLabX.</h3><p>I founded the group at FPT University. Our public projects cover air-quality forecasting, speech emotion recognition, evaluation on unseen IoT devices, and multi-objective reinforcement learning.</p></li>
+            <li><span>June 2025</span><h3>Starting SpeedyLabX.</h3><p>I founded the group at FPT University. Our public projects cover air-quality forecasting, speech emotion recognition, evaluation on unseen IoT devices, and multi-objective reinforcement learning.</p></li>
             <li><span>November 2025 · AJCAI 2025</span><h3>The first paper.</h3><p>SmokeNet became the foundation for the environmental forecasting research that followed.</p><a href="#garden-published-paper">Publication & contribution <Icon name="external" /></a></li>
             <li><span>January–May 2026 · Certified OJT</span><h3>AI workflows at FCAJ.</h3><p>Took research into application workflows with Team NeuraX during certified OJT.</p><a href="#garden-experience">Experience & implementation <Icon name="external" /></a></li>
             <li><span>July 2026 · VAIC</span><h3>Listening to the forest.</h3><p>Built BioListen VN with Team NeuraX.ai; placed 6th in Round 1.</p></li>

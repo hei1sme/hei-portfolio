@@ -39,7 +39,7 @@ export default function ResearchPublications() {
         <div className="portfolio-research-meta">
           <span className={paper.status === "Published" ? "portfolio-research-published" : "portfolio-research-review"}>{paper.status}</span>
           <p>{paper.venue}</p>
-          <p>{paper.year}</p>
+          <p>{paper.status === "Published" ? paper.year : null}</p>
         </div>
         <div>
           <h3>{paper.title}</h3>

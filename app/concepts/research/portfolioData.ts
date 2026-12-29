@@ -103,7 +103,7 @@ export const publicationRecords = [
     id: "anomaly",
     year: 2027,
     status: "Manuscript",
-    venue: "", // not accepted at KDD 2027 (owner, 2026-12-07); no current venue
+    venue: "", // no current venue
     title:
       "Trustworthy Multimodal Anomaly Detection in Time Series with Conformal Calibration and Counterfactual Attribution",
     role: "Second author",

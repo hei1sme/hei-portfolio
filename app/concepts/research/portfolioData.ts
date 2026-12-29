@@ -250,7 +250,7 @@ export const archivedProjectRecords: ResearchProject[] = [
     name: "MERR-GAT",
     category: "Research",
     status: "In progress",
-    role: "Second & corresponding author",
+    role: "Contributor · Text modeling & research writing", // author order not final (owner, 2026-12-29)
     question:
       "Can a multimodal model make its emotion predictions more interpretable?",
     description:

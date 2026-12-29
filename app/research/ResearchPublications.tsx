@@ -49,7 +49,7 @@ export default function ResearchPublications() {
           <div className="portfolio-research-links">
             {paper.href ? <a href={paper.href} target="_blank" rel="noreferrer">DOI <Icon name="external" size={16} /></a> : null}
             {paper.caseStudy ? <Link href={paper.caseStudy}>Case study <Icon name="right" size={16} /></Link> : null}
-            {paper.source ? <a href={paper.source} target="_blank" rel="noreferrer">Code <Icon name="external" size={16} /></a> : null}
+            {paper.source ? <a href={paper.source} target="_blank" rel="noreferrer">{paper.sourceLabel ?? "Code"} <Icon name="external" size={16} /></a> : null}
             <CopyBibtex paper={paper} />
           </div>
           {paper.bibtex ? <details className="portfolio-research-bibtex"><summary>Show BibTeX</summary><pre><code>{paper.bibtex}</code></pre></details> : null}

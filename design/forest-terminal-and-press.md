@@ -48,9 +48,8 @@ and brand kit.
     and a "n of 25" counter. Brand logos were removed for consistency.
   - Both published papers render from the same record fields (headline, summary,
     methods, figure). The AJCAI 2026 figure is the paper's pipeline (`fig_pipeline.pdf`
-    from SpeedyLabX/warning-before-the-evening-peak); facts come from the camera-ready v2
-    abstract. Its one-day MAE is omitted while text (3.19) and figure (3.18) disagree,
-    and its code link waits until that repository is public. No personal contribution
+    from SpeedyLabX/warning-before-the-evening-peak); facts come from the published
+    paper. Its repository link was added on 29 December 2026, when it became public. No personal contribution
     statement is shown for it until the owner supplies one.
   - Night trail footer (`NightTrail`): the forest at night with parallax pixel pines,
     a pixel moon, cursor-shy fireflies on a canvas and the duck jogging along the trail

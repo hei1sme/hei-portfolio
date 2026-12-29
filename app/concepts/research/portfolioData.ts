@@ -14,6 +14,7 @@ export const publicationRecords = [
     href: "https://doi.org/10.1007/978-981-95-4969-6_34",
     caseStudy: "/projects/smokenet-air-quality",
     source: "https://github.com/SpeedyLabX/melbourne-air-quality-forecast",
+    sourceLabel: "Data & notebooks",
     // BibTeX from doi.org content negotiation (Crossref), fetched 2026-12-06.
     bibtex: `@inbook{le2025proactive,
   title     = {Proactive Air Quality Forecasting and Health Alert System for Melbourne},
@@ -89,14 +90,13 @@ export const publicationRecords = [
   isbn      = {9789819289646}
 }`,
     note: "Scores PM₂.₅ warnings by the exposure they cover. About half of above-guideline exposure falls on days a daily-mean trigger never flags.",
-    // Facts from the camera-ready v2 abstract and §1 (SpeedyLabX/warning-before-the-evening-peak, sources/).
-    // The one-day MAE is left out: the text says 3.19 and the benchmark figure 3.18 (poster/errata-camera-ready-v2.md).
+    // Facts from the published paper.
     headline: "Half the harmful exposure falls on days a daily alert never flags.",
     summary: "Ten years of hourly data at eight Canterbury stations and four years across Melbourne. Scored by exposure covered, 56% and 50% of above-guideline exposure fell on days whose daily mean never reached the trigger.",
     methods: "Five estimators · Isotonic calibration · Four attribution methods · Exposure & day coverage",
     caseStudy: "/projects/evening-peak-air-quality-alerts",
-    // Owner-provided repository; it returned 404 on 2026-12-06 and goes live when made public.
-    source: "", // repository not public yet (GitHub could not resolve it on 2026-12-07)
+    source: "https://github.com/SpeedyLabX/warning-before-the-evening-peak",
+    sourceLabel: "Poster & results",
     figure: { src: "/images/project/evening-peak-pipeline.webp", width: 2382, height: 916, alt: "Warning pipeline from the paper: monitors, reanalysis, forecasts and network data feed a daily panel; five estimators, calibration and attribution issue or hold a warning and its reasons, scored by exposure, days and fidelity", label: "Inspect the pipeline", name: "Evening peak", caption: "From four data streams to a warning scored by the exposure it covers." },
   },
   {
@@ -119,7 +119,7 @@ export const manuscriptsInSubmission = publicationRecords.filter(paper => paper.
 export type ResearchProject = {
   id: string; name: string; category: string; status: string; role: string; question: string; description: string;
   image: string; stack: string[]; metrics: { value: string; label: string }[]; contributions: string[];
-  evaluation: string; limitation: string; href: string; paper: string; source: string;
+  evaluation: string; limitation: string; href: string; paper: string; source: string; sourceLabel?: string;
   visualCaption?: string; visualLabel?: string; demo?: string;
   /** Name of the interactive demo on the case page (its anchor is #demo). */
   interactive?: string;
@@ -155,6 +155,7 @@ export const projectRecords: ResearchProject[] = [
     href: "/projects/smokenet-air-quality",
     paper: "https://doi.org/10.1007/978-981-95-4969-6_34",
     source: "https://github.com/SpeedyLabX/melbourne-air-quality-forecast",
+    sourceLabel: "Data & notebooks",
   },
   {
     id: "evening",
@@ -178,7 +179,8 @@ export const projectRecords: ResearchProject[] = [
     href: "/projects/evening-peak-air-quality-alerts",
     interactive: "Move the alert level",
     paper: "https://doi.org/10.1007/978-981-92-8964-6_70",
-    source: "", // repository not public yet (GitHub could not resolve it on 2026-12-07)
+    source: "https://github.com/SpeedyLabX/warning-before-the-evening-peak",
+    sourceLabel: "Poster & results",
   },
   {
     id: "morl",

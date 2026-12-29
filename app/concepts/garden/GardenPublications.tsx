@@ -42,7 +42,7 @@ function PublishedPaper({ paper }: { paper: Paper }) {
         <a href={paper.href} target="_blank" rel="noreferrer">Read published paper <Icon name="external" /></a>
         {paper.caseStudy && <Link href={paper.caseStudy}>Methods & results <Icon name="right" /></Link>}
         {demo && <Link href={`${paper.caseStudy}#demo`}>{demo} <Icon name="play" /></Link>}
-        {paper.source && <a href={paper.source} target="_blank" rel="noreferrer">Research code <Icon name="external" /></a>}
+        {paper.source && <a href={paper.source} target="_blank" rel="noreferrer">{paper.sourceLabel ?? "Research code"} <Icon name="external" /></a>}
       </div>
       {paper.contribution && <p className="garden-paper-contribution">{paper.contribution}</p>}
       {paper.methods && <p className="garden-paper-methods">{paper.methods}</p>}

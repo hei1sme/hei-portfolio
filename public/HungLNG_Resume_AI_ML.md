@@ -25,8 +25,8 @@ GPA 8.62/10. Certificates of Merit: Spring, Summer and Fall 2025.
 
 Jun–Nov 2025 · First & corresponding author, AJCAI 2025
 
-- Built a PyTorch Transformer that forecasts next-day mean PM2.5 from 48 hours of history, with SHAP, Integrated Gradients and DiCE explanations.
-- Published result on the held-out 2024 test year: MAE 0.7470 µg/m3, R2 0.9545. [Paper](https://doi.org/10.1007/978-981-95-4969-6_34) · [Code](https://github.com/SpeedyLabX/melbourne-air-quality-forecast)
+- Co-developed a PyTorch Transformer that forecasts next-day mean PM2.5 from 48 hours of history, with SHAP, Integrated Gradients and DiCE explanations.
+- Published 2024 hold-out result: MAE 0.7470 µg/m3, R2 0.9545. [Paper](https://doi.org/10.1007/978-981-95-4969-6_34) · [Data & notebooks](https://github.com/SpeedyLabX/melbourne-air-quality-forecast)
 
 ### Warning Before the Evening Peak
 

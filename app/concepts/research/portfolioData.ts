@@ -28,7 +28,7 @@ export const publicationRecords = [
     note: "Transformer-based PM₂.₅ forecasting with interpretable health alerts.",
     headline: "48 hours of history. A forecast for the next day.",
     summary: "Melbourne PM₂.₅ modelling, chronological evaluation and explanations of individual predictions.",
-    contribution: "I designed the model and chronological evaluation pipeline, then used attribution and counterfactual analysis to inspect its forecasts.",
+    contribution: "I co-developed the model and its chronological evaluation with the team, and used attribution and counterfactual analysis to inspect the forecasts.",
     methods: "PyTorch · Seasonal embeddings · SHAP · Integrated Gradients · DiCE",
     figure: { src: "/images/project/SmokeNet_architecture.jpeg", width: 4000, height: 1896, alt: "SmokeNet architecture: environmental data, preprocessing, transformer forecast and interpretable health alerts", label: "Inspect the architecture", name: "SmokeNet", caption: "From environmental observations to interpretable air-quality alerts." },
   },
@@ -144,14 +144,14 @@ export const projectRecords: ResearchProject[] = [
       { value: "2024", label: "Held-out test year" },
     ],
     contributions: [
-      "Designed and implemented the transformer architecture with seasonal embeddings and reconstruction loss.",
-      "Built a chronological evaluation pipeline on 4+ years of OpenWeather data.",
+      "Co-developed the transformer, with seasonal embeddings and a reconstruction loss, together with the team.",
+      "Worked with the team on a chronological evaluation over 4+ years of OpenWeather data.",
       "Integrated SHAP, Integrated Gradients and counterfactual analysis for interpretable alerts.",
     ],
     evaluation:
       "Chronological training and validation precede a held-out 2024 test year. The May 2024 smoke-event backtest is a separate evaluation. Numerical results are reported in the published paper.",
     limitation:
-      "The original evaluation logs are not linked here, and a baseline-table consistency check is pending. Published metrics should be read with their protocol, not treated as an independently reproduced benchmark or evidence of deployment.",
+      "The linked repository holds early data and preprocessing notebooks, not the model code. The original evaluation logs are not linked here, and a baseline-table consistency check is pending. Published metrics should be read with their protocol, not treated as an independently reproduced benchmark or evidence of deployment.",
     href: "/projects/smokenet-air-quality",
     paper: "https://doi.org/10.1007/978-981-95-4969-6_34",
     source: "https://github.com/SpeedyLabX/melbourne-air-quality-forecast",

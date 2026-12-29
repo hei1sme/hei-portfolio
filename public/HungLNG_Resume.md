@@ -37,9 +37,9 @@ Gia-Hung Nguyen Le and Quoc Viet Huynh. “When Can Confidence Certify Feed-Forw
 
 Jun–Nov 2025 · First & corresponding author, AJCAI 2025
 
-- Built a PyTorch Transformer that forecasts next-day mean PM2.5 from 48 hours of history, with seasonal embeddings and a reconstruction loss.
+- Co-developed a PyTorch Transformer that forecasts next-day mean PM2.5 from 48 hours of history, with seasonal embeddings and a reconstruction loss.
 - Published result on a chronological 2024 hold-out: MAE 0.7470 µg/m3, R2 0.9545.
-- Explained individual forecasts with SHAP, Integrated Gradients and DiCE. [Code](https://github.com/SpeedyLabX/melbourne-air-quality-forecast)
+- Explained individual forecasts with SHAP, Integrated Gradients and DiCE. [Data & notebooks](https://github.com/SpeedyLabX/melbourne-air-quality-forecast)
 
 ### Device-Held-Out Conformal Prediction
 

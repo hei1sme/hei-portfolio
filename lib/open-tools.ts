@@ -77,6 +77,33 @@ export const openTools: OpenTool[] = [
     stack: ["Python", "JavaScript", "PyTorch (optional)"],
     source: "https://github.com/hei1sme/neural-telemetry",
   },
+  {
+    id: "strangertest",
+    name: "strangertest",
+    description: "An acceptance test for binary classifiers: runs the pipeline again without whole groups, looks for leaks and gives a verdict with reasons.",
+    result: "On three public datasets, 17 of 61 models that scored at least 0.95 AUC on their own test split fell below 0.90 on groups they had not seen; 5 of them clearly.",
+    limitation: "Not a rate for models in general, and passing does not prove a model is safe: 54 of 270 pipelines with a planted fault were accepted in the final test.",
+    stack: ["Python", "scikit-learn", "pandas", "NumPy"],
+    source: "https://github.com/hei1sme/strangertest",
+  },
+  {
+    id: "jobtrace",
+    name: "JobTrace",
+    description: "A data pipeline that collects job postings every day and marks a job closed only when the source says so; failed downloads and missing jobs become uncertain.",
+    result: "In a seven-day study on a home server, 6 of 7 daily runs succeeded, 1 failed and 0 were missed.",
+    limitation: "Three small sources with 51 distinct postings. It tests the pipeline and says nothing about the job market or scale.",
+    stack: ["Apache Airflow", "PostgreSQL", "dbt", "Python", "Docker"],
+    source: "https://github.com/hei1sme/jobtrace",
+  },
+  {
+    id: "lostfeed",
+    name: "lostfeed",
+    description: "Wraps a model that reads several sources, leaves out the ones that look broken and stops when too little is left.",
+    result: "On motion data where half of the cases had a broken sensor, errors fell from 35.9% to 24.8% with 87.9% of cases still answered. A few-line rule gets most of the way.",
+    limitation: "The damage is simulated, and there is no guarantee for new kinds. Signals swapped between people mostly go unseen.",
+    stack: ["Python", "NumPy"],
+    source: "https://github.com/hei1sme/lostfeed",
+  },
 ];
 
 export const featuredTools = openTools.filter(tool => tool.image);

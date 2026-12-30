@@ -7,10 +7,12 @@ import PortfolioIntro from "./portfolio/PortfolioIntro";
 import PortfolioInteractions from "./portfolio/PortfolioInteractions";
 import PortfolioMotion from "./portfolio/PortfolioMotion";
 import PortfolioReveal from "./portfolio/PortfolioReveal";
+import PageErrorBoundary from "./portfolio/PageErrorBoundary";
 import PortfolioCommand from "./portfolio/PortfolioCommand";
 
-export default function SiteShell({ children }: { children: React.ReactNode }) {
+export default function SiteShell({ children: page }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const children = <PageErrorBoundary>{page}</PageErrorBoundary>;
   const isConcept =
     pathname === "/concepts" || pathname.startsWith("/concepts/");
   if (isConcept) return children;

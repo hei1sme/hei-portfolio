@@ -1,5 +1,6 @@
 import { academicLinks, archivedProjectRecords, certificationRecords, projectRecords, publicationRecords, skillGroups, type ResearchProject } from "../app/concepts/research/portfolioData";
 import { appliedProjects } from "./applied-work";
+import { openTools, type OpenTool } from "./open-tools";
 import { siteUrl } from "./site";
 
 // Facts that are not already a publication, project or skill record.
@@ -34,6 +35,21 @@ const publicProject = (project: ResearchProject) => ({
   paper: absolute(project.paper),
   code: absolute(project.source),
   demo: absolute(project.demo),
+});
+
+const publicTool = (tool: OpenTool) => ({
+  id: tool.id,
+  name: tool.name,
+  category: "Open-source tool",
+  status: "Public repository · MIT licence",
+  myRole: "Author",
+  summary: `${tool.description} ${tool.result}`,
+  limitation: tool.limitation,
+  stack: tool.stack,
+  page: null,
+  paper: null,
+  code: tool.source,
+  demo: null,
 });
 
 /** The public profile other sites, repositories and agents read. Fields are listed one by one, so new internal fields never leak. */
@@ -76,7 +92,7 @@ export function getPublicProfile() {
       code: paper.source || null,
       page: absolute(paper.caseStudy),
     })),
-    projects: [...projectRecords, ...archivedProjectRecords, ...appliedProjects].map(publicProject),
+    projects: [...[...projectRecords, ...archivedProjectRecords, ...appliedProjects].map(publicProject), ...openTools.map(publicTool)],
     skills: Object.fromEntries(skillGroups.map(group => [group.title, group.items])),
     certifications: certificationRecords.map(([title, provider]) => ({ title, provider })),
   };

@@ -176,8 +176,9 @@ body::before, body::after { display: none; }
 .portfolio-applied-heading > p { font-size: 17px; line-height: 1.75; }
 .portfolio-cloud-work { display: grid; grid-template-columns: 1.05fr 1fr; gap: 6%; align-items: center; }
 .portfolio-cloud-figure { min-width: 0; }
-.portfolio-cloud-image { display: block; position: relative; aspect-ratio: 1.25; background: white; overflow: hidden; border-radius: 8px; }
-.portfolio-cloud-image img { object-fit: contain; padding: 20px 20px 65px; }
+.portfolio-cloud-image { display: block; position: relative; aspect-ratio: 1.25; background: #214ce8; color: #edf1f5; overflow: hidden; border-radius: 8px; }
+.portfolio-cloud-image img { object-fit: contain; padding: 0 0 50px; }
+.portfolio-site .portfolio-cloud-image > span { color: #edf1f5; }
 .portfolio-cloud-image > span { position: absolute; left: 22px; right: 22px; bottom: 18px; display: flex; align-items: center; justify-content: space-between; gap: 15px; font-size: 14px; font-weight: 650; }
 .portfolio-cloud-figure figcaption { display: flex; align-items: start; justify-content: space-between; gap: 15px; padding-top: 15px; font-size: 14px; font-weight: 650; }
 .portfolio-cloud-figure figcaption > span { font-size: 12px; font-weight: 450; max-width: 27ch; text-align: right; }
@@ -210,6 +211,11 @@ body::before, body::after { display: none; }
 .portfolio-build-copy h4 { margin-top: 8px !important; font-size: 35px; font-weight: 550; letter-spacing: -.035em; }
 .portfolio-build-tools { display: flex; flex-wrap: wrap; list-style: none; gap: 6px 17px; margin: 17px 0 0; padding: 0; }
 .portfolio-build-tools li { font-size: 12px; line-height: 1.8; font-weight: 650; }
+.portfolio-tools { row-gap: 52px; }
+.portfolio-tools .portfolio-build-visual { aspect-ratio: 16 / 9; }
+.portfolio-tools .portfolio-build-copy h4 { margin-top: 0 !important; font-size: 29px; }
+.portfolio-build-copy > .portfolio-tool-result { font-size: 14px; line-height: 1.7; font-weight: 600; margin-top: 12px !important; max-width: 60ch; }
+.portfolio-build-copy > .portfolio-tool-limit { font-size: 13px; line-height: 1.7; margin-top: 8px !important; color: #435578; max-width: 60ch; }
 .portfolio-more-competitions { display: grid; grid-template-columns: 1fr 1.7fr; gap: 30px; margin-top: 42px; padding-top: 30px; border-top: 1px solid #15234426; }
 .portfolio-more-competitions h3 { font-size: 21px; font-weight: 550; letter-spacing: -.02em; }
 .portfolio-more-competitions dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
@@ -235,6 +241,7 @@ body::before, body::after { display: none; }
   .portfolio-cloud-flow li { font-size: 12px; }
   .portfolio-cloud-flow li span { font-size: 11px; }
   .portfolio-builds { grid-template-columns: 1fr; gap: 38px; }
+  .portfolio-tools .portfolio-build-visual { aspect-ratio: 16 / 9; }
   .portfolio-builds-heading > p { max-width: none; }
   .portfolio-build-visual { aspect-ratio: 1.4; }
   .portfolio-build-copy h4 { font-size: 32px; }
@@ -290,6 +297,10 @@ body::before, body::after { display: none; }
 .portfolio-case-figure { background: white; border-radius: 12px; overflow: hidden; }
 .portfolio-case-figure > a { display: block; }
 .portfolio-case-figure img { width: 100%; height: auto; max-height: 650px; object-fit: contain; padding: 40px; }
+/* Images drawn in a brand kit carry their own ground; screenshots and paper figures keep the white mat. */
+.portfolio-case-figure:is(.portfolio-case-smokenet, .portfolio-case-morl, .portfolio-case-scenecrc, .portfolio-case-merr) { background: #0a0a0a; }
+.portfolio-case-figure.portfolio-case-cosmicoptic { background: #214ce8; }
+.portfolio-case-figure:is(.portfolio-case-smokenet, .portfolio-case-morl, .portfolio-case-scenecrc, .portfolio-case-merr, .portfolio-case-cosmicoptic) img { padding: 0; }
 .portfolio-case-figure .garden-method-drawing { display: block; height: 520px; min-height: 0; padding: 30px; }
 .portfolio-case-asr { background: #d7ed91; }
 .portfolio-case-ppe { background: #dce8ff; }

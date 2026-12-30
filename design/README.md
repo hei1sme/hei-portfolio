@@ -18,6 +18,7 @@ cobalt headings and print-inspired rules. The original workspace is available at
 | Recruiter-facing content and deferred evidence | [Content refinement](recruiter-content-refinement.md) |
 | CV editions, typography and print QR | [Digital and print](cv-digital-and-print.md), [import history](cv-update.md) |
 | iPad SVG icons, motion control and copy | [Icons and copy](ipad-icons-and-copy.md) |
+| Project images, brand kits and how to redraw them | [Project images](project-images.md) |
 | Duck sprites and blog artwork provenance | [Cursor and cover](duck-cursor-and-blog-cover.md) |
 | Skippable welcome and failure handling | [Welcome intro](duck-welcome-intro.md) |
 | Ribbon and contextual evidence | [Motion/content review](motion-and-recruiter-review.md) |

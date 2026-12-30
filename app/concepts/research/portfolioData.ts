@@ -31,7 +31,7 @@ export const publicationRecords = [
     summary: "Melbourne PM₂.₅ modelling, chronological evaluation and explanations of individual predictions.",
     contribution: "I co-developed the model and its chronological evaluation with the team, and used attribution and counterfactual analysis to inspect the forecasts.",
     methods: "PyTorch · Seasonal embeddings · SHAP · Integrated Gradients · DiCE",
-    figure: { src: "/images/project/SmokeNet_architecture.jpeg", width: 4000, height: 1896, alt: "SmokeNet architecture: environmental data, preprocessing, transformer forecast and interpretable health alerts", label: "Inspect the architecture", name: "SmokeNet", caption: "From environmental observations to interpretable air-quality alerts." },
+    figure: { src: "/images/project/smokenet-system.webp", width: 2400, height: 1350, alt: "SmokeNet system: environmental data, preprocessing, transformer forecast and interpretable health alerts", label: "Inspect the architecture", name: "SmokeNet", caption: "From environmental observations to interpretable air-quality alerts." },
   },
   {
     id: "bloom",
@@ -120,6 +120,8 @@ export type ResearchProject = {
   id: string; name: string; category: string; status: string; role: string; question: string; description: string;
   image: string; stack: string[]; metrics: { value: string; label: string }[]; contributions: string[];
   evaluation: string; limitation: string; href: string; paper: string; source: string; sourceLabel?: string;
+  /** Framed version of `image` for cards and thumbnails; the case page keeps the original. */
+  cover?: string;
   visualCaption?: string; visualLabel?: string; demo?: string;
   /** Name of the interactive demo on the case page (its anchor is #demo). */
   interactive?: string;
@@ -136,7 +138,8 @@ export const projectRecords: ResearchProject[] = [
     question: "How do we forecast poor air quality and explain the warning?",
     description:
       "A transformer forecasting pipeline for Melbourne’s PM₂.₅, pairing temporal modelling with interpretable health alerts.",
-    image: "/images/project/SmokeNet_architecture.jpeg",
+    image: "/images/project/smokenet-system.webp",
+    visualCaption: "SmokeNet system, redrawn from the original project diagram · Open to inspect",
     stack: ["PyTorch", "Transformers", "SHAP", "Integrated Gradients", "DiCE"],
     metrics: [
       { value: "48 h", label: "Input history" },
@@ -166,6 +169,7 @@ export const projectRecords: ResearchProject[] = [
     question: "How much of the exposure people breathe does an air-quality warning actually cover?",
     description: "PM₂.₅ warnings for New Zealand and Australia, scored by the exposure they cover rather than by forecast error.",
     image: "/images/project/evening-peak-pipeline.webp",
+    cover: "/images/project/evening-peak-cover.webp",
     visualCaption: "Warning pipeline from the paper (Fig. 2) · Open to inspect",
     stack: ["Gradient boosting", "Sequence models", "Isotonic calibration", "Tree SHAP"],
     metrics: [
@@ -191,8 +195,8 @@ export const projectRecords: ResearchProject[] = [
     question: "When does sampling boundary preferences help an on-policy multi-objective learner?",
     description:
       "A controlled comparison of three preference-sampling rules inside one PPO learner, at matched budgets and paired seeds, with the analysis frozen before the main runs.",
-    image: "/images/project/morl-architecture.svg",
-    visualCaption: "Implemented training, evaluation and demo paths (repository figure) · Open to inspect",
+    image: "/images/project/morl-training-paths.webp",
+    visualCaption: "Implemented training, evaluation and demo paths, redrawn from the repository figure · Open to inspect",
     stack: ["PyTorch", "PPO", "MO-Gymnasium", "pymoo", "Kaggle / RTX 4060"],
     metrics: [
       { value: "3", label: "Preference-sampling rules compared" },
@@ -222,7 +226,7 @@ export const projectRecords: ResearchProject[] = [
     question: "When can a 3D reconstruction tell you which points to trust?",
     description:
       "Scene-level conformal risk control for frozen feed-forward 3D reconstruction models: certify the share of wrong points kept, or abstain.",
-    image: "/images/project/scenecrc-schematic.svg",
+    image: "/images/project/scenecrc-method.webp",
     visualCaption: "Method schematic · not model output",
     stack: ["PyTorch", "Conformal risk control", "Feed-forward 3D models", "Python"],
     metrics: [
@@ -257,7 +261,7 @@ export const archivedProjectRecords: ResearchProject[] = [
       "Can a multimodal model make its emotion predictions more interpretable?",
     description:
       "WavLM and Compact Conformer audio features fused with BERT/RoBERTa text through dual-channel graph attention.",
-    image: "/images/project/merr-conformer-architecture.svg",
+    image: "/images/project/merr-gat-architecture.webp",
     stack: ["WavLM", "Compact Conformer", "BERT / RoBERTa", "GAT", "PyTorch"],
     metrics: [
       { value: "Audio + text", label: "Multimodal inputs" },

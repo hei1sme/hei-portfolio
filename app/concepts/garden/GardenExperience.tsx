@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon from "../../components/portfolio/Icon";
 import { appliedProjects } from "../../../lib/applied-work";
+import { featuredTools } from "../../../lib/open-tools";
 
 export default function GardenExperience() {
   const cloud = appliedProjects[0];
@@ -27,7 +28,7 @@ export default function GardenExperience() {
     <article className="portfolio-cloud-work">
       <figure className="portfolio-cloud-figure">
         <Link href={cloud.href} className="portfolio-cloud-image" aria-label="Explore NutriTrack AI workflows">
-          <Image src={cloud.image} alt="NutriTrack workshop architecture linking AppSync, Lambda, Bedrock and DynamoDB" fill sizes="(max-width: 900px) 90vw, 46vw" />
+          <Image src={cloud.cover || cloud.image} alt="NutriTrack workshop architecture linking AppSync, Lambda, Bedrock and DynamoDB" fill sizes="(max-width: 900px) 90vw, 46vw" />
           <span>Explore the architecture <Icon name="external" size={18} /></span>
         </Link>
         <figcaption>NutriTrack <span>Architecture from the internship workshop</span></figcaption>
@@ -43,11 +44,21 @@ export default function GardenExperience() {
       </div>
     </article>
 
+    <div className="portfolio-builds-heading"><h3>Open-source tools.</h3><p>Small tools I made and tested. Each one lists its limits.</p></div>
+    <div className="portfolio-builds portfolio-tools">
+      {featuredTools.map(tool => <article key={tool.id} className="portfolio-build">
+        <a href={tool.source} target="_blank" rel="noreferrer" className="portfolio-build-visual" aria-label={`${tool.name} on GitHub`}>
+          <Image src={tool.image!} alt={tool.imageAlt!} fill sizes="(max-width: 760px) 90vw, 46vw" />
+        </a>
+        <div className="portfolio-build-copy"><h4><a href={tool.source} target="_blank" rel="noreferrer">{tool.name}</a></h4><p>{tool.description}</p><p className="portfolio-tool-result">{tool.result}</p><p className="portfolio-tool-limit">{tool.limitation}</p><ul className="portfolio-build-tools" aria-label={`${tool.name} stack`}>{tool.stack.map(item => <li key={item}>{item}</li>)}</ul><div className="portfolio-work-actions"><a href={tool.source} target="_blank" rel="noreferrer">Code & results <Icon name="external" size={18} /></a></div></div>
+      </article>)}
+    </div>
+
     <div className="portfolio-builds-heading"><h3>Built with a team.</h3><p>Crop rotations, acoustic monitoring and stellar light curves.</p></div>
     <div className="portfolio-builds">
       {builds.map(project => <article key={project.id} className={`portfolio-build portfolio-build-${project.id}`}>
         <Link href={project.href} className="portfolio-build-visual" aria-label={`Explore ${project.name}`}>
-          <Image src={project.image} alt={project.visualCaption!} fill sizes="(max-width: 760px) 90vw, 46vw" />
+          <Image src={project.cover || project.image} alt={project.visualCaption!} fill sizes="(max-width: 760px) 90vw, 46vw" />
           <span>{project.visualLabel || (project.id === "biolisten" ? "Hackathon demo interface" : "Synthetic light-curve illustration")}<Icon name="external" size={18} /></span>
         </Link>
         <div className="portfolio-build-copy"><p className="portfolio-build-status">{project.status}</p><h4><Link href={project.href}>{project.name}</Link></h4><p className="portfolio-work-role">{project.role}</p><p>{project.description}</p><ul className="portfolio-build-tools" aria-label={`${project.name} tools`}>{project.stack.map(tool => <li key={tool}>{tool}</li>)}</ul><div className="portfolio-work-actions"><Link href={project.href}>Inside {project.name} <Icon name="external" /></Link><a href={project.source} target="_blank" rel="noreferrer">Code <Icon name="external" size={18} /></a>{project.demo ? <a href={project.demo} target="_blank" rel="noreferrer">Live demo <Icon name="external" size={18} /></a> : null}</div></div>

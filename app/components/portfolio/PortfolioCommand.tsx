@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { academicLinks, archivedProjectRecords, projectRecords } from "../../concepts/research/portfolioData";
+import { openTools } from "../../../lib/open-tools";
 import { usePortfolioMotion } from "./PortfolioMotion";
 import { parseShell, shellCommands } from "./shell";
 
@@ -50,7 +51,7 @@ export default function PortfolioCommand() {
     const list: Command[] = [
       section("Publications & manuscripts", "garden-publications", "papers research ajcai"),
       section("Selected projects", "garden-work", projectRecords.map(project => project.name).join(" ")),
-      section("Experience & team builds", "garden-experience", "outlier nutritrack fcaj agrotwin biolisten cosmicoptic"),
+      section("Experience & team builds", "garden-experience", "outlier nutritrack fcaj agrotwin biolisten cosmicoptic open source tools"),
       section("About me", "garden-person", "runner duck photography"),
       section("Research journey", "garden-journey", "speedylabx timeline"),
       section("Education & certifications", "garden-education", "fpt gpa degree"),
@@ -64,6 +65,7 @@ export default function PortfolioCommand() {
       // Generated from the project data, so new work is always searchable.
       ...[...projectRecords, ...archivedProjectRecords].map(project => ({ group: "Case studies", label: project.name, hint: project.category, keywords: `${project.id} ${project.question} ${project.stack.join(" ")}`, run: () => router.push(project.href) })),
       ...projectRecords.filter(project => project.interactive).map(project => ({ group: "Try a demo", label: project.interactive!, hint: project.name, keywords: `demo interactive play ${project.id}`, run: () => router.push(`${project.href}#demo`) })),
+      ...openTools.map(tool => external("Open-source tools", tool.name, tool.source, `${tool.description} ${tool.stack.join(" ")}`)),
       external("Profiles", "GitHub", "https://github.com/hei1sme/", "code repositories"),
       external("Profiles", "SpeedyLabX on GitHub", "https://github.com/SpeedyLabX", "lab code"),
       external("Profiles", "LinkedIn", "https://linkedin.com/in/le-nguyen-gia-hung/"),

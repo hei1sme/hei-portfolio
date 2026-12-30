@@ -12,6 +12,7 @@ export const appliedProjects: ResearchProject[] = [
     question: "How can nutrition features turn user context into useful, structured AI responses?",
     description: "Recipe-generation and coaching workflows using Amazon Bedrock, Lambda and DynamoDB context, connected to the application through AppSync.",
     image: "/images/project/nutritrack-architecture.png",
+    cover: "/images/project/nutritrack-cover.webp",
     visualCaption: "NutriTrack solution architecture from the internship workshop, showing the wider team system.",
     stack: ["Amazon Bedrock", "AWS Lambda", "DynamoDB", "AppSync"],
     metrics: [
@@ -39,6 +40,7 @@ export const appliedProjects: ResearchProject[] = [
     question: "What evidence does a farmer need before changing a crop rotation?",
     description: "A bilingual crop-rotation prototype combining NASA POWER climate context, farm constraints and cited agricultural evidence, with uncertainty and missing information kept visible.",
     image: "/images/project/agrotwin-dashboard.png",
+    cover: "/images/project/agrotwin-cover.webp",
     visualCaption: "AgroTwin's public v4 dashboard: a study boundary, regional climate context and three reference rotations. Sensor readings are unavailable in this capture; this is not a field deployment.",
     stack: ["NASA POWER", "Python", "FastAPI", "React", "TypeScript", "Evidence retrieval"],
     metrics: [
@@ -68,6 +70,7 @@ export const appliedProjects: ResearchProject[] = [
     question: "How can acoustic model outputs become a usable monitoring interface for a ranger?",
     description: "Audio input, spectrograms, alerts and Vietnamese ranger reports for a biodiversity-monitoring hackathon prototype.",
     image: "/images/project/biolisten-interface.jpg",
+    cover: "/images/project/biolisten-cover.webp",
     visualCaption: "The team's public hackathon demo interface. Displayed stations and telemetry are demo data, not measured field deployment.",
     stack: ["Next.js", "TypeScript", "FastAPI", "Groq"],
     metrics: [
@@ -94,7 +97,7 @@ export const appliedProjects: ResearchProject[] = [
     role: "Frontend & backend developer",
     question: "How can someone explore a stellar light curve and inspect a possible planetary transit?",
     description: "A React/D3 interface and FastAPI backend for exploring stellar light curves, demonstrated with synthetic signals.",
-    image: "/images/project/cosmicoptic-lightcurve.svg",
+    image: "/images/project/cosmicoptic-cover.webp",
     visualCaption: "Illustrative synthetic light curve and interface flow. This is not an observed stellar signal or a trained model's result.",
     stack: ["React", "D3", "FastAPI", "Pydantic"],
     metrics: [

@@ -10,7 +10,7 @@ function StripFrames() {
     <span className="portfolio-strip-type">Keep asking.</span>
     <div className="portfolio-strip-duck"><DuckSprite large /></div>
     <span className="portfolio-strip-type">Keep moving.</span>
-    <figure className="portfolio-strip-frame portfolio-strip-paper"><Image src="/images/project/SmokeNet_architecture.jpeg" alt="" fill sizes="260px" draggable={false} /><figcaption>SmokeNet · AJCAI 2025</figcaption></figure>
+    <figure className="portfolio-strip-frame portfolio-strip-paper"><Image src="/images/project/smokenet-system.webp" alt="" fill sizes="260px" draggable={false} /><figcaption>SmokeNet · AJCAI 2025</figcaption></figure>
     <span className="portfolio-strip-type portfolio-strip-outline">Stay curious.</span>
     <figure className="portfolio-strip-frame portfolio-strip-person"><Image src="/profile.jpg" alt="" fill sizes="180px" draggable={false} /><figcaption>The person, too.</figcaption></figure>
     <figure className="portfolio-strip-frame portfolio-strip-conference"><Image src="/images/experience/2_SmokeNet/2_1_SN.jpg" alt="" fill sizes="260px" draggable={false} /><figcaption>The first paper.</figcaption></figure>

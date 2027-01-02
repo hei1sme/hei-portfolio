@@ -40,8 +40,8 @@ const publicProject = (project: ResearchProject) => ({
 const publicTool = (tool: OpenTool) => ({
   id: tool.id,
   name: tool.name,
-  category: "Open-source tool",
-  status: "Public repository · MIT licence",
+  category: tool.demo ? "Independent demo" : "Open-source tool",
+  status: tool.demo ? "Public repository" : `Public repository · ${tool.licence ?? "MIT licence"}`,
   myRole: "Author",
   summary: `${tool.description} ${tool.result}`,
   limitation: tool.limitation,
@@ -49,7 +49,8 @@ const publicTool = (tool: OpenTool) => ({
   page: null,
   paper: null,
   code: tool.source,
-  demo: null,
+  demo: tool.play ?? null,
+  ...(tool.model && { model: tool.model }),
 });
 
 /** The public profile other sites, repositories and agents read. Fields are listed one by one, so new internal fields never leak. */

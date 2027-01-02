@@ -16,7 +16,7 @@ The script reads fonts and the lab symbol from the brand skills on the owner's c
 | `smokenet-system`, `morl-training-paths`, `scenecrc-method`, `merr-gat-architecture` | SpeedyLabX | Redrawn from the earlier diagrams, which stay in `public/images/project/` as history |
 | `evening-peak-cover` | SpeedyLabX frame | Fig. 2 of the paper, unaltered |
 | `noopgate-cover` | hei | Counts for the five public loops in noopgate `docs/REPORT.md`; one dot is one kept change |
-| `firstfork-`, `docdefer-`, `warnworth-`, `agrotwin-`, `biolisten-cover` | hei frame | Real screenshots, cropped, not recoloured |
+| `firstfork-`, `docdefer-`, `warnworth-`, `toneless-`, `nenbench-`, `placebit-`, `halfsure-`, `quackdream-`, `hetquan-`, `agent-lab-`, `agrotwin-`, `biolisten-cover` | hei frame | Real screenshots, cropped, not recoloured |
 | `nutritrack-cover` | hei frame | The team's workshop diagram, unaltered |
 | `cosmicoptic-cover` | hei | The earlier synthetic illustration, set in Manrope |
 

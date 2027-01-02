@@ -1,8 +1,16 @@
-// hei's own public repositories. Text and numbers come from each README as of 31 December 2026;
+// hei's own public repositories. Text and numbers come from each README as of 2 January 2027;
 // change them there first. `image` marks the tools shown on the homepage; all are in /profile.json.
 export type OpenTool = {
   id: string; name: string; description: string; result: string; limitation: string;
   stack: string[]; source: string; image?: string; imageAlt?: string;
+  /** A demo of my own rather than an open-source tool: its repository has no licence yet. */
+  demo?: true;
+  /** A page where the project can be played in the browser. */
+  play?: string;
+  /** Model files on Hugging Face. */
+  model?: string;
+  /** Only when it differs from "MIT licence". */
+  licence?: string;
 };
 
 export const openTools: OpenTool[] = [
@@ -10,7 +18,7 @@ export const openTools: OpenTool[] = [
     id: "firstfork",
     name: "firstfork",
     description: "Compares repeated runs of two AI agent versions and finds the first step where they part.",
-    result: "With 5 runs per version it named the exact faulty step in 40% of 64 held-out cases. When it named a step, it was right 98.9% of the time.",
+    result: "With 5 runs per version it named the exact faulty step in 31.5% of 82 held-out cases, and in 40% of the 64 where the fault changes a recorded step. In those 64, when it named a step, it was right 98.9% of the time.",
     limitation: "Tested with faults injected into one small agent, not with natural regressions.",
     stack: ["Python", "SciPy", "FastAPI", "PostgreSQL", "Docker"],
     source: "https://github.com/hei1sme/firstfork",
@@ -54,7 +62,7 @@ export const openTools: OpenTool[] = [
     id: "staleline",
     name: "staleline",
     description: "Tells you when a model's alarm threshold can no longer be trusted and which few items a person should check.",
-    result: "On held-out product images a new threshold needed a median of 8 human checks instead of 34. False alarms fell from 51.2% to 3.4%, while missed defects rose from 7.6% to 46.2%.",
+    result: "On held-out product images a new threshold needed a median of 9 human checks instead of 35. False alarms fell from 51.2% to 3.1%, while missed defects rose from 7.7% to 47.6%.",
     limitation: "Its first prediction failed on all three held-out sets, because it often refuses or does not notice a change in time.",
     stack: ["Python", "NumPy", "SciPy"],
     source: "https://github.com/hei1sme/staleline",
@@ -104,6 +112,102 @@ export const openTools: OpenTool[] = [
     stack: ["Python", "NumPy"],
     source: "https://github.com/hei1sme/lostfeed",
   },
+  {
+    id: "toneless",
+    name: "toneless",
+    description: "Tests whether safety filters still work when Vietnamese is typed without diacritics, in teencode or mixed with English.",
+    result: "Without diacritics, four open filters let through 54% of 132 unsafe messages instead of 4%. Restoring the diacritics first brought that down to 11%.",
+    limitation: "An AI wrote the messages and labels, and no native speaker has checked them yet. The typing styles come from fixed rules, not real chats.",
+    stack: ["Python", "llama.cpp", "Qwen3Guard", "Granite Guardian"],
+    source: "https://github.com/hei1sme/toneless",
+    image: "/images/project/toneless-cover.webp",
+    imageAlt: "toneless page: share of unsafe messages that four safety filters let through, by Vietnamese typing style",
+  },
+  {
+    id: "nenbench",
+    name: "nenbench",
+    description: "Checks which local language models still work in Vietnamese after compression, with 70 paired tasks in Vietnamese and English.",
+    result: "From 8-bit to 2-bit files, two small models lost 40 points in Vietnamese and 23 in English. The 17-point gap has a 95% interval of 7 to 27.",
+    limitation: "Two small models and one run each. The Vietnamese text still waits for review by a native speaker.",
+    stack: ["Python", "llama.cpp", "GGUF"],
+    source: "https://github.com/hei1sme/nenbench",
+    image: "/images/project/nenbench-cover.webp",
+    imageAlt: "nenbench page: Vietnamese and English scores of two small models from 8-bit down to 2-bit files",
+  },
+  {
+    id: "placebit",
+    name: "placebit",
+    description: "Swaps the quantum layer of a hybrid neural network for a plain layer of the same size and tells you whether the score changed.",
+    result: "In four of six published models the quantum layer had no clear effect, in one it helped, and one could not be decided.",
+    limitation: "Simulator only, with small circuits from three papers. It says nothing about quantum hardware or the whole field.",
+    stack: ["Python", "PyTorch", "PennyLane"],
+    source: "https://github.com/hei1sme/placebit",
+    image: "/images/project/placebit-cover.webp",
+    imageAlt: "placebit result page: on a model for photos of ants and bees, the quantum layer scores the same as a plain layer",
+  },
+  {
+    id: "halfsure",
+    name: "halfsure",
+    description: "Puts Vietnamese diacritics back inside the browser and marks the words it is not sure about.",
+    result: "On our test with four unseen sources, a 3.8 MB model got 96.4% of the words right and marked 4.5% of all words as unsure.",
+    limitation: "About half of its errors carry no mark, and the goal of 99% right among unmarked words did not hold (97.9% to 98.9%).",
+    stack: ["JavaScript", "WebAssembly", "PyTorch"],
+    licence: "MIT licence for code, CC BY-SA 4.0 for model files",
+    source: "https://github.com/hei1sme/halfsure",
+    model: "https://huggingface.co/heiismee/halfsure",
+    image: "/images/project/halfsure-cover.webp",
+    imageAlt: "halfsure page: a typed line gets its diacritics back, and a menu offers chỗ or chợ for the word it marked",
+  },
+  {
+    id: "hazeodds",
+    name: "hazeodds",
+    description: "Gives the odds that the next hours of PM2.5 pass a limit you choose, for stations the model never saw. The 0.47 MB model runs in a browser.",
+    result: "On 773 held-out stations its Brier score was 0.0352 (lower is better), against 0.0358 for LightGBM and 0.0418 for repeating the last 24 hours.",
+    limitation: "The lead over LightGBM is small and not clear in Southeast Asia. It sees no weather, and it is not an official warning or medical advice.",
+    stack: ["Python", "NumPy", "PyTorch", "JavaScript"],
+    source: "https://github.com/hei1sme/hazeodds",
+    model: "https://huggingface.co/heiismee/hazeodds",
+  },
+  {
+    id: "quackdream",
+    name: "quackdream",
+    description: "A tiny neural network paints a duck game frame by frame, next to the real game with the same keys. It measures which rule breaks first.",
+    result: "With 1.1M weights and longer training, 99.5% of the dreams kept every rule for 2,000 steps. With 0.4M weights, 0.5% did.",
+    limitation: "One small game and three training runs per size. The longer training was added after development results, and situations it never saw still break the dream.",
+    stack: ["Python", "PyTorch", "JavaScript"],
+    source: "https://github.com/hei1sme/quackdream",
+    model: "https://huggingface.co/heiismee/quackdream",
+    play: "https://hei1sme.github.io/quackdream/",
+    image: "/images/project/quackdream-cover.webp",
+    imageAlt: "quackdream page: the real duck game on the left and the network's dream of it on the right, with the same score",
+  },
+  {
+    id: "hetquan",
+    name: "hetquan",
+    description: "A small network that learned the Vietnamese game ô ăn quan only by playing itself, checked against exact endgame answers.",
+    result: "In 22,304 endgames with a known answer, it lost points in 16.3% alone and in 6.3% with 200 search steps. Counting each of the 16,158 distinct boards once, 19.9% and 7.8%.",
+    limitation: "The full game is not solved. A classic search that looks 8 turns ahead is still stronger, at 2.4%.",
+    stack: ["Python", "PyTorch", "C++", "JavaScript"],
+    source: "https://github.com/hei1sme/hetquan",
+    model: "https://huggingface.co/heiismee/hetquan",
+    play: "https://hei1sme.github.io/hetquan/",
+    image: "/images/project/hetquan-cover.webp",
+    imageAlt: "hetquan page: an ô ăn quan board with stones, ready to play against the network",
+  },
+  {
+    id: "nutritrack-agent-lab",
+    name: "NutriTrack Agent Lab",
+    demo: true,
+    description: "A small recipe agent you can inspect: every tool call is visible, and nothing is saved until you approve it. My own follow-on demo, separate from the NutriTrack team project.",
+    result: "With one small local model it passed 54 of 60 live trials. The same two wordings failed every time.",
+    limitation: "All recipes and nutrition figures are synthetic and not dietary advice. It was measured with one model only.",
+    stack: ["Python", "FastAPI", "SQLite", "React", "TypeScript"],
+    source: "https://github.com/hei1sme/nutritrack-agent-lab",
+    image: "/images/project/agent-lab-cover.webp",
+    imageAlt: "NutriTrack Agent Lab: a chat, two synthetic recipe cards and the trace of the tool call behind them",
+  },
 ];
 
-export const featuredTools = openTools.filter(tool => tool.image);
+export const featuredTools = openTools.filter(tool => tool.image && !tool.demo && !tool.play);
+export const playableTools = openTools.filter(tool => tool.image && tool.play);
+export const featuredDemos = openTools.filter(tool => tool.image && tool.demo);

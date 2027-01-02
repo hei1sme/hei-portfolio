@@ -2,7 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import Icon from "../../components/portfolio/Icon";
 import { appliedProjects } from "../../../lib/applied-work";
-import { featuredTools } from "../../../lib/open-tools";
+import { featuredDemos, featuredTools, playableTools, type OpenTool } from "../../../lib/open-tools";
+
+function ToolCard({ tool }: { tool: OpenTool }) {
+  return <article className="portfolio-build">
+    <a href={tool.source} target="_blank" rel="noreferrer" className="portfolio-build-visual" aria-label={`${tool.name} on GitHub`}>
+      <Image src={tool.image!} alt={tool.imageAlt!} fill sizes="(max-width: 760px) 90vw, 46vw" />
+    </a>
+    <div className="portfolio-build-copy"><h4><a href={tool.source} target="_blank" rel="noreferrer">{tool.name}</a></h4><p>{tool.description}</p><p className="portfolio-tool-result">{tool.result}</p><p className="portfolio-tool-limit">{tool.limitation}</p><ul className="portfolio-build-tools" aria-label={`${tool.name} stack`}>{tool.stack.map(item => <li key={item}>{item}</li>)}</ul><div className="portfolio-work-actions">{tool.play && <a href={tool.play} target="_blank" rel="noreferrer" aria-label={`Play ${tool.name} in the browser`}>Play in the browser <Icon name="external" size={18} /></a>}<a href={tool.source} target="_blank" rel="noreferrer">Code & results <Icon name="external" size={18} /></a>{tool.model && <a href={tool.model} target="_blank" rel="noreferrer" aria-label={`${tool.name} model on Hugging Face`}>Model <Icon name="external" size={18} /></a>}</div></div>
+  </article>;
+}
 
 export default function GardenExperience() {
   const cloud = appliedProjects[0];
@@ -46,12 +55,17 @@ export default function GardenExperience() {
 
     <div className="portfolio-builds-heading"><h3>Open-source tools.</h3><p>Small tools I made and tested. Each one lists its limits.</p></div>
     <div className="portfolio-builds portfolio-tools">
-      {featuredTools.map(tool => <article key={tool.id} className="portfolio-build">
-        <a href={tool.source} target="_blank" rel="noreferrer" className="portfolio-build-visual" aria-label={`${tool.name} on GitHub`}>
-          <Image src={tool.image!} alt={tool.imageAlt!} fill sizes="(max-width: 760px) 90vw, 46vw" />
-        </a>
-        <div className="portfolio-build-copy"><h4><a href={tool.source} target="_blank" rel="noreferrer">{tool.name}</a></h4><p>{tool.description}</p><p className="portfolio-tool-result">{tool.result}</p><p className="portfolio-tool-limit">{tool.limitation}</p><ul className="portfolio-build-tools" aria-label={`${tool.name} stack`}>{tool.stack.map(item => <li key={item}>{item}</li>)}</ul><div className="portfolio-work-actions"><a href={tool.source} target="_blank" rel="noreferrer">Code & results <Icon name="external" size={18} /></a></div></div>
-      </article>)}
+      {featuredTools.map(tool => <ToolCard key={tool.id} tool={tool} />)}
+    </div>
+
+    <div className="portfolio-builds-heading"><h3>Two you can play.</h3><p>Both networks run in your own browser.</p></div>
+    <div className="portfolio-builds portfolio-tools">
+      {playableTools.map(tool => <ToolCard key={tool.id} tool={tool} />)}
+    </div>
+
+    <div className="portfolio-builds-heading"><h3>An agent you can inspect.</h3><p>My own follow-on to NutriTrack. It shares no code or data with the team project.</p></div>
+    <div className="portfolio-builds portfolio-tools">
+      {featuredDemos.map(tool => <ToolCard key={tool.id} tool={tool} />)}
     </div>
 
     <div className="portfolio-builds-heading"><h3>Built with a team.</h3><p>Crop rotations, acoustic monitoring and stellar light curves.</p></div>

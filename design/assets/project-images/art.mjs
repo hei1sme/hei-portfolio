@@ -63,6 +63,13 @@ export const art = ({ image, svg, logo }) => ({
   "firstfork-cover": hei(1600, 900, HEI.cobalt, plant(1500, 960, 1.6, "#1A3EC4", "#214CE8") + plant(30, 980, 1.15, "#1A3EC4", "#214CE8", 20), shot(image("firstfork-report.webp"), 1200, 170, 90, 1500, 900, 0, 0, 1.52)),
   "docdefer-cover": hei(1600, 900, HEI.leaf, plant(60, 960, 1.5, "#C3DC74", "#D7ED91", 10) + plant(1560, 330, 1.2, "#C3DC74", "#D7ED91", -60), shot(image("docdefer-review.webp"), 1360, 90, 100, 690, 720, 18, 8, 1, 12) + shot(image("docdefer-review.webp"), 1360, 640, 170, 890, 640, 730, 252, 1.42)),
   "warnworth-cover": hei(1600, 900, HEI.haze, plant(1530, 980, 1.7, "#8FAEE0", "#A8C2EB") + plant(40, 300, 1, "#8FAEE0", "#A8C2EB", 60), shot(image("warnworth-page.webp"), 960, 150, 90, 1300, 900, 12, 8, 1.4)),
+  "toneless-cover": hei(1600, 900, HEI.cobalt, plant(1540, 970, 1.5, "#1A3EC4", "#214CE8") + plant(40, 330, 1.05, "#1A3EC4", "#214CE8", 60), shot(image("toneless-page.webp"), 1200, 150, 90, 1300, 900, 60, 20, 1.2)),
+  "nenbench-cover": hei(1600, 900, HEI.leaf, plant(60, 970, 1.5, "#C3DC74", "#D7ED91", 10) + plant(1560, 340, 1.1, "#C3DC74", "#D7ED91", -60), shot(image("nenbench-page.webp"), 1180, 150, 90, 1300, 900, 16, 6, 1.14)),
+  "placebit-cover": hei(1600, 900, HEI.haze, plant(1560, 940, 1.5, "#8FAEE0", "#A8C2EB", -10) + plant(40, 330, 1.05, "#8FAEE0", "#A8C2EB", 60), shot(image("placebit-page.webp"), 1000, 150, 90, 1300, 900, 0, 20, 1.3)),
+  "halfsure-cover": hei(1600, 900, HEI.leaf, plant(60, 970, 1.5, "#C3DC74", "#D7ED91", 10) + plant(1560, 340, 1.1, "#C3DC74", "#D7ED91", -60), shot(image("halfsure-page.webp"), 1200, 150, 90, 1300, 900, 20, 24, 1.13)),
+  "quackdream-cover": hei(1600, 900, HEI.cobalt, plant(1540, 970, 1.5, "#1A3EC4", "#214CE8") + plant(40, 330, 1.05, "#1A3EC4", "#214CE8", 60), shot(image("quackdream-page.webp"), 1200, 130, 90, 1340, 900, 0, 0, 1340 / 1200)),
+  "hetquan-cover": hei(1600, 900, HEI.mist, plant(1560, 960, 1.5, "#DCE5EF", "#EDF1F5", -8) + plant(40, 330, 1.05, "#DCE5EF", "#EDF1F5", 60), shot(image("hetquan-page.webp"), 1200, 150, 80, 1300, 900, 102, 62, 1.3)),
+  "agent-lab-cover": hei(1600, 900, HEI.haze, plant(1570, 600, 1.4, "#8FAEE0", "#A8C2EB", -50) + plant(30, 620, 1.3, "#8FAEE0", "#A8C2EB", 50), shot(image("agent-lab-live.webp"), 1440, 140, 75, 1320, 900, 0, 0, 1320 / 1440)),
   "noopgate-cover": hei(1600, 900, HEI.mist, plant(1560, 960, 1.5, "#DCE5EF", "#EDF1F5", -8), (() => {
     // kept changes per public loop: held up, not enough evidence, did not hold up (noopgate docs/REPORT.md)
     const rows = [["autoresearch-ladder, level 2", 5, 0, 0], ["autoresearch-ladder, level 3", 7, 1, 0], ["autoresearch-cpu", 4, 1, 0], ["autoresearch-and-micrograd", 2, 2, 0], ["mnist-autoresearch", 4, 2, 1]];
